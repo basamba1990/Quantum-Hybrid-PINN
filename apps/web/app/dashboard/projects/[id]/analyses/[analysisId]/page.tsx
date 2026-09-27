@@ -281,7 +281,7 @@ export default function AnalysisDetailPage() {
           <span className="text-xs font-mono text-cyan-700">CFD mesh connects only when the versioned artifact is present and validated</span>
         </div>
         <div className="h-[600px] rounded-[40px] overflow-hidden border border-white/10 bg-slate-900/50">
-          <CFDViewer dataset={certifiedCfd.buffers} className="min-h-[600px]" />
+          <CFDViewer dataset={certifiedCfd.buffers} projectId={analysis.project_id} analysisId={analysis.id} className="min-h-[600px]" />
         </div>
       </section>
 

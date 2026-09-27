@@ -1,14 +1,22 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { strToU8 } from "fflate";
 import type { CfdBufferDataset } from "@/lib/cfd/cfd-contract";
 import { validateCfdBufferDataset } from "@/lib/cfd/cfd-validation";
+import { cfdFrameImageName, createCfdFrameExportManifest, createCfdFrameZip } from "@/lib/cfd/frame-export";
 import { createCfdScene, type CfdSceneHandle } from "./CFDScene";
 import CFDControls from "./CFDControls";
 import CFDScalarLegend from "./CFDScalarLegend";
 import ExportButtonsImproved from "@/components/export-buttons-improved";
 
-export type CFDViewerProps = { dataset: CfdBufferDataset | null; artifactPresent?: boolean; className?: string };
+export type CFDViewerProps = {
+  dataset: CfdBufferDataset | null;
+  artifactPresent?: boolean;
+  className?: string;
+  projectId?: string;
+  analysisId?: string;
+};
 
 function downloadText(fileName: string, content: string, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -19,7 +27,7 @@ function downloadText(fileName: string, content: string, type: string) {
   URL.revokeObjectURL(url);
 }
 
-export default function CFDViewer({ dataset, artifactPresent = false, className }: CFDViewerProps) {
+export default function CFDViewer({ dataset, artifactPresent = false, className, projectId, analysisId }: CFDViewerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<CfdSceneHandle | null>(null);
@@ -27,6 +35,9 @@ export default function CFDViewer({ dataset, artifactPresent = false, className 
   const [fieldName, setFieldName] = useState<string | undefined>(undefined);
   const [isoValue, setIsoValue] = useState<number | undefined>(undefined);
   const [playing, setPlaying] = useState(false);
+  const [exportingFrames, setExportingFrames] = useState(false);
+  const [exportProgress, setExportProgress] = useState("");
+  const [exportError, setExportError] = useState<string | null>(null);
   const report = useMemo(() => dataset ? validateCfdBufferDataset(dataset) : null, [dataset]);
   const frame = useMemo(() => {
     if (!dataset || !dataset.frames.length) return null;
@@ -93,6 +104,124 @@ export default function CFDViewer({ dataset, artifactPresent = false, className 
       issues: report?.issues ?? [],
     },
   } : null, [dataset, fields, report, times]);
+
+  const exportAllFramesZip = async () => {
+    if (!dataset || !report?.canRender || dataset.frames.length === 0 || exportingFrames) return;
+    setPlaying(false);
+    setExportingFrames(true);
+    setExportError(null);
+    const renderWidth = 1600;
+    const renderHeight = 900;
+    const imageWidth = 1600;
+    const imageHeight = 990;
+    const files: Record<string, Uint8Array> = {};
+    let renderHost: HTMLDivElement | null = null;
+    let exportCanvas: HTMLCanvasElement | null = null;
+    let exportScene: CfdSceneHandle | null = null;
+    try {
+      renderHost = document.createElement("div");
+      Object.assign(renderHost.style, {
+        position: "fixed",
+        left: "-10000px",
+        top: "0",
+        width: `${renderWidth}px`,
+        height: `${renderHeight}px`,
+        overflow: "hidden",
+        pointerEvents: "none",
+      });
+      document.body.appendChild(renderHost);
+      exportCanvas = document.createElement("canvas");
+      exportCanvas.width = renderWidth;
+      exportCanvas.height = renderHeight;
+      Object.assign(exportCanvas.style, { display: "block", width: `${renderWidth}px`, height: `${renderHeight}px` });
+      renderHost.appendChild(exportCanvas);
+      exportScene = createCfdScene(exportCanvas, dataset.frames[0], fieldName, isoValue);
+
+      const exportedAt = new Date().toISOString();
+      const manifest = createCfdFrameExportManifest(dataset, {
+        projectId,
+        analysisId,
+        selectedField: fieldName,
+        isoValue,
+        imageWidth,
+        imageHeight,
+        exportedAt,
+        validation: {
+          canRender: report.canRender,
+          canClaimValidated: report.canClaimValidated,
+          issues: report.issues,
+        },
+      });
+      for (let index = 0; index < dataset.frames.length; index += 1) {
+        const sourceFrame = dataset.frames[index];
+        setExportProgress(`Rendering frame ${index + 1}/${dataset.frames.length}`);
+        const availableFrameFields = [...sourceFrame.pointData.keys(), ...sourceFrame.cellData.keys()];
+        const selectedFrameField = fieldName && availableFrameFields.includes(fieldName)
+          ? fieldName
+          : availableFrameFields[0];
+        if (!selectedFrameField) throw new Error(`Frame ${sourceFrame.frameId} has no renderable field.`);
+        const selectedDescriptor = sourceFrame.pointData.get(selectedFrameField) ?? sourceFrame.cellData.get(selectedFrameField);
+
+        if (!exportScene || !exportCanvas) throw new Error("The off-screen CFD renderer is unavailable.");
+        exportScene.setFrame(sourceFrame, selectedFrameField, isoValue);
+        exportScene.renderer.render(exportScene.scene, exportScene.camera);
+        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        exportScene.renderer.render(exportScene.scene, exportScene.camera);
+
+        const imageCanvas = document.createElement("canvas");
+        imageCanvas.width = imageWidth;
+        imageCanvas.height = imageHeight;
+        const context = imageCanvas.getContext("2d");
+        if (!context) throw new Error("This browser could not create a 2D canvas for PNG export.");
+        context.fillStyle = "#050b14";
+        context.fillRect(0, 0, imageWidth, imageHeight);
+        context.fillStyle = "#e2e8f0";
+        context.font = "700 28px Inter, Arial, sans-serif";
+        context.fillText(`${dataset.meshRevision} · ${sourceFrame.frameId}`, 36, 42);
+        context.fillStyle = "#67e8f9";
+        context.font = "600 20px Inter, Arial, sans-serif";
+        context.fillText(`${selectedFrameField}${selectedDescriptor?.unit ? ` [${selectedDescriptor.unit}]` : ""} · t = ${sourceFrame.time} s · ${index + 1}/${dataset.frames.length}`, 36, 74);
+        context.drawImage(exportCanvas, 0, 90, renderWidth, renderHeight);
+        const pngBlob = await new Promise<Blob>((resolve, reject) => {
+          imageCanvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error(`PNG encoding failed for frame ${sourceFrame.frameId}.`)), "image/png");
+        });
+        files[cfdFrameImageName(index, sourceFrame.time)] = new Uint8Array(await pngBlob.arrayBuffer());
+      }
+
+      files["manifest.json"] = strToU8(JSON.stringify(manifest, null, 2));
+      files["README.txt"] = strToU8([
+        "CFD visualization frame export",
+        `Mesh revision: ${dataset.meshRevision}`,
+        `Frames: ${dataset.frames.length}`,
+        `Scalar field displayed: ${fieldName ?? "first available field per frame"}`,
+        "Each PNG is a browser-rendered snapshot of one source frame. See manifest.json for frame times, field names, units, associations, extrema, provenance, and validation status.",
+        "This package contains visualization PNGs and metadata only; it does not contain original VTU files or certify physical validation.",
+      ].join("\n"));
+
+      setExportProgress("Building ZIP archive");
+      const zipBytes = createCfdFrameZip(files);
+      const zipBlob = new Blob([zipBytes.slice().buffer as ArrayBuffer], { type: "application/zip" });
+      const safeRevision = dataset.meshRevision.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9_.-]+/g, "-").replace(/^-+|-+$/g, "") || "cfd-export";
+      const url = URL.createObjectURL(zipBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `cfd-${safeRevision}-frames-${dataset.frames.length}.zip`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setExportProgress(`Exported ${dataset.frames.length} frames`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Frame ZIP export failed.";
+      setExportError(message);
+      setExportProgress("");
+    } finally {
+      exportScene?.dispose();
+      if (exportCanvas) { exportCanvas.width = 1; exportCanvas.height = 1; }
+      renderHost?.remove();
+      setExportingFrames(false);
+    }
+  };
 
   useEffect(() => {
     if (!fieldName && fields.length) setFieldName(fields[0]);
@@ -177,8 +306,13 @@ export default function CFDViewer({ dataset, artifactPresent = false, className 
             <div className="text-[10px] text-slate-500">Evidence status: {report.canClaimValidated ? "complete" : "incomplete; no certification claimed"}</div>
             <div className="flex flex-wrap gap-2">
               <ExportButtonsImproved containerRef={containerRef} canvasRef={canvasRef} fileName={`cfd-${dataset.meshRevision}`} jsonData={exportMetadata} showPDF showPNG showJSON showAnimation={canAnimate} onExportAnimation={exportAnimation} />
+              <button type="button" onClick={exportAllFramesZip} disabled={exportingFrames || dataset.frames.length === 0} title="Download all rendered frame images and metadata as a ZIP (original VTU files are not included)" className="rounded-lg border border-cyan-400/40 bg-cyan-400/15 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-cyan-200 disabled:cursor-not-allowed disabled:opacity-50">
+                {exportingFrames ? exportProgress || "Building ZIP…" : `ZIP · ${dataset.frames.length} frames`}
+              </button>
               <button type="button" onClick={exportFieldCsv} disabled={!scalarField} className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-emerald-300 disabled:cursor-not-allowed disabled:opacity-40">CSV field</button>
             </div>
+            {exportError && <p role="alert" className="basis-full text-xs text-red-300">{exportError}</p>}
+            {exportProgress && <p role="status" aria-live="polite" className="basis-full text-xs text-cyan-200">{exportProgress}</p>}
           </div>
         </div>
         <aside className="space-y-4 rounded-xl border border-white/10 bg-white/[0.025] p-4">

@@ -564,6 +564,8 @@ export default function ProjectDetailClient({ id, project }: any) {
                     <CFDViewer
                       dataset={viewerCfd}
                       artifactPresent={Boolean(explicitCfdResult || latestAnalysis?.results?.cfd_dataset || cfdAnalysisId)}
+                      projectId={id}
+                      analysisId={cfdAnalysisId ?? latestAnalysis?.id}
                       className="min-h-[600px]"
                     />
                   </div>
