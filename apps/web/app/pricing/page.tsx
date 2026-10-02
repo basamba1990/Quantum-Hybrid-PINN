@@ -1,246 +1,189 @@
 'use client'
 
-import React, { useState } from 'react'
+import { FormEvent, useState } from 'react'
 import Link from 'next/link'
-import { Check, X, ArrowRight, Zap } from 'lucide-react'
-import { PaddleCheckout } from '@/components/paddle-checkout'
+import { ArrowRight, CheckCircle2, FlaskConical, Lightbulb, Rocket, ShieldCheck } from 'lucide-react'
+
+const requestTypes = [
+  {
+    value: 'test',
+    title: 'Test technique',
+    description: 'Évaluer rapidement une fonctionnalité ou un cas de calcul.',
+    icon: FlaskConical,
+  },
+  {
+    value: 'demo',
+    title: 'Démonstration',
+    description: 'Voir QuantumPinn sur un besoin concret de votre équipe.',
+    icon: Lightbulb,
+  },
+  {
+    value: 'pilot',
+    title: 'Cas pilote',
+    description: 'Cadrer une expérimentation avec vos données et objectifs.',
+    icon: Rocket,
+  },
+] as const
+
+type FormState = {
+  firstName: string
+  lastName: string
+  email: string
+  phone: string
+  profession: string
+  organization: string
+  requestType: string
+  subject: string
+  details: string
+  timeline: string
+  website: string
+  consent: boolean
+}
+
+const initialForm: FormState = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+  profession: '',
+  organization: '',
+  requestType: 'demo',
+  subject: '',
+  details: '',
+  timeline: '',
+  website: '',
+  consent: false,
+}
 
 export default function PricingPage() {
-  const [userEmail, setUserEmail] = React.useState('');
+  const [form, setForm] = useState<FormState>(initialForm)
+  const [showForm, setShowForm] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [message, setMessage] = useState('')
 
-  React.useEffect(() => {
-    const fetchUser = async () => {
-      try {
-        const { createClient: createBrowserClient } = await import('@/lib/supabase/client');
-        const supabase = createBrowserClient();
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user) {
-          setUserEmail(user.email || '');
-          console.log('✅ User email detected for Paddle:', user.email);
-        }
-      } catch (e) {
-        console.error('Failed to fetch user in PricingPage:', e);
-      }
-    };
-    fetchUser();
-  }, []);
+  function updateField(field: keyof FormState, value: string | boolean) {
+    setForm((current) => ({ ...current, [field]: value }))
+  }
 
-  const plans = [
-    {
-      name: 'Researcher',
-      price: '$99',
-      period: '/month',
-      description: 'For independent researchers and consultants',
-      features: [
-        { text: 'Up to 10 custom simulations/month', included: true },
-        { text: '3D visualization (interactive)', included: true },
-        { text: 'Scientific audit reports', included: true },
-        { text: 'Basic parametric analysis', included: true },
-        { text: 'REST API access (100 req/day)', included: true },
-        { text: 'Email support (48h response)', included: true },
-        { text: 'Data export (CSV only)', included: true },
-        { text: 'Advanced parametric analysis', included: false },
-        { text: 'Custom EOS models', included: false },
-        { text: 'Priority support', included: false },
-      ],
-      highlight: false,
-      badge: null,
-    },
-    {
-      name: 'Professional',
-      price: '$499',
-      period: '/month',
-      description: 'For engineering teams and R&D departments',
-      features: [
-        { text: 'Unlimited custom simulations', included: true },
-        { text: '3D visualization (interactive)', included: true },
-        { text: 'Scientific audit with certification', included: true },
-        { text: 'Advanced parametric analysis', included: true },
-        { text: 'REST API access (10k req/day)', included: true },
-        { text: 'Email support (24h response)', included: true },
-        { text: 'Data export (CSV, JSON, Excel)', included: true },
-        { text: 'Batch processing (up to 100 jobs)', included: true },
-        { text: 'Custom EOS models', included: false },
-        { text: 'Phone support', included: false },
-      ],
-      highlight: true,
-      badge: 'Most Popular',
-    },
-    {
-      name: 'Enterprise',
-      price: '$2,499',
-      period: '/month',
-      description: 'For large organizations and multinationals',
-      features: [
-        { text: 'Everything in Professional', included: true },
-        { text: 'Unlimited API requests', included: true },
-        { text: 'Dedicated infrastructure', included: true },
-        { text: 'Custom EOS models & validation', included: true },
-        { text: '24/7 phone & email support', included: true },
-        { text: 'Custom integrations (SAP, ANSYS)', included: true },
-        { text: 'On-premise deployment option', included: true },
-        { text: 'Advanced security & compliance', included: true },
-        { text: 'SLA guarantee (99.9% uptime)', included: true },
-        { text: 'Dedicated account manager', included: true },
-      ],
-      highlight: false,
-      badge: null,
-    },
-  ]
+  async function submitRequest(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setStatus('sending')
+    setMessage('')
+
+    try {
+      const response = await fetch('/api/service-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || 'Impossible d’envoyer la demande.')
+      setStatus('success')
+      setMessage('Votre demande a bien été reçue. QuantumPinn vous recontactera prochainement.')
+      setForm(initialForm)
+    } catch (error) {
+      setStatus('error')
+      setMessage(error instanceof Error ? error.message : 'Une erreur est survenue.')
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-blue-500/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" className="text-xl font-bold text-blue-400">
-            Quantum-Hybrid PINN
-          </Link>
-          <div className="flex gap-4">
-            <Link href="/" className="hover:text-blue-400 transition">Back to Home</Link>
-          </div>
+    <main className="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-950 text-white">
+      <nav className="sticky top-0 z-20 border-b border-blue-400/20 bg-slate-950/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="text-lg font-bold text-cyan-300">QuantumPinn</Link>
+          <Link href="/" className="text-sm text-slate-300 transition hover:text-cyan-300">Retour à l’accueil</Link>
         </div>
       </nav>
 
-      {/* Header */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
-            Simple, Transparent
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent"> Pricing</span>
+      <section className="px-4 pb-16 pt-20 sm:px-6 sm:pt-28">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.28em] text-cyan-300">QuantumPinn · Demande de service</p>
+          <h1 className="text-4xl font-bold leading-tight sm:text-6xl">
+            Parlons de votre besoin,
+            <span className="block bg-gradient-to-r from-blue-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">pas d’un tarif standard.</span>
           </h1>
-          <p className="text-xl text-slate-300 mb-4">
-            Choose the plan that fits your industrial needs. All plans include our core PINN V8.1 simulation engine.
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
+            Décrivez votre objectif de test, de démonstration ou de pilote. Nous adaptons la réponse à votre contexte scientifique, industriel et métier.
           </p>
-          <p className="text-sm text-slate-400 mb-8">
-            * All prices are in USD. Taxes may apply and will be calculated at checkout based on your billing country.
-          </p>
+          <button
+            type="button"
+            onClick={() => { setShowForm(true); setStatus('idle'); setMessage('') }}
+            className="mt-9 inline-flex items-center gap-3 rounded-xl bg-cyan-400 px-7 py-4 font-bold text-slate-950 shadow-lg shadow-cyan-950/40 transition hover:-translate-y-0.5 hover:bg-cyan-300"
+          >
+            Demander un service <ArrowRight size={19} />
+          </button>
         </div>
       </section>
 
-      {/* Plans Grid */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8" id="plans">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8">
-            {plans.map((plan, idx) => (
-              <div
-                key={idx}
-                className={`relative rounded-2xl p-8 border transition-all duration-300 ${
-                  plan.highlight
-                    ? 'bg-slate-800/80 border-blue-500 shadow-[0_0_30px_rgba(59,130,246,0.2)] scale-105 z-10'
-                    : 'bg-slate-900/50 border-slate-700 hover:border-blue-500/50'
-                }`}
-              >
-                {plan.badge && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-blue-500 text-white text-xs font-bold rounded-full uppercase tracking-wider">
-                    {plan.badge}
-                  </div>
-                )}
+      <section className="mx-auto grid max-w-6xl gap-5 px-4 pb-16 sm:px-6 md:grid-cols-3">
+        {requestTypes.map(({ value, title, description, icon: Icon }) => (
+          <button
+            key={value}
+            type="button"
+            onClick={() => { updateField('requestType', value); setShowForm(true) }}
+            className={`rounded-2xl border p-6 text-left transition hover:-translate-y-1 hover:border-cyan-300/60 hover:bg-white/10 ${form.requestType === value ? 'border-cyan-300/60 bg-cyan-400/10' : 'border-white/10 bg-white/[0.04]'}`}
+          >
+            <Icon className="mb-5 text-cyan-300" size={27} />
+            <h2 className="text-xl font-bold">{title}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-400">{description}</p>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300">Choisir ce besoin <ArrowRight size={15} /></span>
+          </button>
+        ))}
+      </section>
 
-                <div className="mb-8">
-                  <h3 className="text-2xl font-bold text-white mb-2">{plan.name}</h3>
-                  <p className="text-slate-400 text-sm mb-4">{plan.description}</p>
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-4xl font-bold text-white">{plan.price}</span>
-                    {plan.price !== 'Custom' && <span className="text-slate-400">{plan.period}</span>}
-                  </div>
-                </div>
+      {showForm && (
+        <section id="service-request" className="mx-auto max-w-4xl scroll-mt-24 px-4 pb-20 sm:px-6">
+          <div className="rounded-3xl border border-cyan-300/25 bg-slate-900/80 p-6 shadow-2xl shadow-blue-950/30 sm:p-9">
+            <div className="mb-8 flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-widest text-cyan-300">Votre demande</p>
+                <h2 className="mt-2 text-3xl font-bold">Dites-nous comment QuantumPinn peut vous aider</h2>
+              </div>
+              <button type="button" onClick={() => setShowForm(false)} className="text-sm text-slate-400 hover:text-white">Fermer</button>
+            </div>
 
-                <div className="mb-8">
-                  <PaddleCheckout
-                    planId={
-                      plan.name === 'Researcher' ? (process.env.NEXT_PUBLIC_PADDLE_PRICE_ID_RESEARCHER || '') :
-                      plan.name === 'Professional' ? (process.env.NEXT_PUBLIC_PADDLE_PRICE_ID_PROFESSIONAL || '') :
-                      (process.env.NEXT_PUBLIC_PADDLE_PRICE_ID_ENTERPRISE || '')
-                    }
-                    planName={plan.name}
-                    price={plan.price === 'Custom' ? 2499 : parseInt(plan.price.replace('$', '').replace(',', ''))}
-                    email={userEmail}
-                    onSuccess={() => {
-                      window.location.href = '/dashboard?success=true'
-                    }}
-                  />
-                </div>
-
-                <ul className="space-y-4">
-                  {plan.features.map((feature, fidx) => (
-                    <li key={fidx} className="flex items-start gap-3 text-sm">
-                      {feature.included ? (
-                        <Check className="w-5 h-5 text-blue-400 flex-shrink-0" />
-                      ) : (
-                        <X className="w-5 h-5 text-slate-600 flex-shrink-0" />
-                      )}
-                      <span className={feature.included ? 'text-slate-200' : 'text-slate-500'}>
-                        {feature.text}
-                      </span>
-                    </li>
+            {status === 'success' ? (
+              <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-6 text-emerald-100">
+                <CheckCircle2 className="mb-3 text-emerald-300" size={28} />
+                <p className="font-semibold">{message}</p>
+                <button type="button" onClick={() => { setStatus('idle'); setMessage('') }} className="mt-5 text-sm underline">Envoyer une autre demande</button>
+              </div>
+            ) : (
+              <form onSubmit={submitRequest} className="space-y-6">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {([
+                    ['firstName', 'Prénom', 'Jean', true],
+                    ['lastName', 'Nom', 'Dupont', true],
+                    ['email', 'Email professionnel', 'jean@entreprise.com', true],
+                    ['phone', 'Téléphone', '+33 6 00 00 00 00', true],
+                    ['profession', 'Profession / fonction', 'Ingénieur R&D', true],
+                    ['organization', 'Organisation', 'Nom de votre organisation', false],
+                  ] as const).map(([field, label, placeholder, required]) => (
+                    <label key={field} className="space-y-2 text-sm text-slate-300">
+                      <span>{label}{required ? ' *' : ''}</span>
+                      <input required={Boolean(required)} type={field === 'email' ? 'email' : 'text'} value={String(form[field as keyof FormState])} onChange={(event) => updateField(field as keyof FormState, event.target.value)} placeholder={String(placeholder)} className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/70" />
+                    </label>
                   ))}
-                </ul>
-              </div>
-            ))}
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <label className="space-y-2 text-sm text-slate-300"><span>Type de besoin *</span><select required value={form.requestType} onChange={(event) => updateField('requestType', event.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-white outline-none focus:border-cyan-300/70">{requestTypes.map((item) => <option key={item.value} value={item.value}>{item.title}</option>)}</select></label>
+                  <label className="space-y-2 text-sm text-slate-300"><span>Délai ou échéance souhaitée</span><input value={form.timeline} onChange={(event) => updateField('timeline', event.target.value)} placeholder="Ex. ce mois-ci, avant juillet…" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/70" /></label>
+                </div>
+                <label className="block space-y-2 text-sm text-slate-300"><span>Objet de la demande *</span><input required value={form.subject} onChange={(event) => updateField('subject', event.target.value)} placeholder="Ex. Pilote de simulation thermique LH₂" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/70" /></label>
+                <label className="block space-y-2 text-sm text-slate-300"><span>Décrivez votre besoin *</span><textarea required minLength={20} rows={5} value={form.details} onChange={(event) => updateField('details', event.target.value)} placeholder="Contexte, données disponibles, résultat attendu, contraintes…" className="w-full resize-y rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/70" /></label>
+                <input aria-hidden="true" tabIndex={-1} autoComplete="off" value={form.website} onChange={(event) => updateField('website', event.target.value)} className="hidden" />
+                <label className="flex items-start gap-3 text-sm text-slate-400"><input required type="checkbox" checked={form.consent} onChange={(event) => updateField('consent', event.target.checked)} className="mt-1 accent-cyan-400" /> <span>J’accepte que QuantumPinn utilise ces informations pour traiter ma demande et me recontacter au sujet de ce service. *</span></label>
+                {status === 'error' && <p className="rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">{message}</p>}
+                <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center"><p className="flex items-center gap-2 text-xs text-slate-500"><ShieldCheck size={16} className="text-cyan-300" /> Vos informations restent liées à cette demande.</p><button disabled={status === 'sending'} className="rounded-xl bg-cyan-400 px-6 py-3 font-bold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-wait disabled:opacity-60">{status === 'sending' ? 'Envoi en cours…' : 'Envoyer ma demande'}</button></div>
+              </form>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* FAQ Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl font-bold mb-12 text-center">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            {[
-              {
-                q: 'Can I change plans anytime?',
-                a: 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately, and we prorate charges accordingly.'
-              },
-              {
-                q: 'What payment methods do you accept?',
-                a: 'We accept credit cards (Visa, Mastercard), PayPal, and Apple Pay via Paddle.'
-              },
-              {
-                q: 'How does billing work?',
-                a: 'Billing is monthly by default. Annual plans include a 20% discount.'
-              },
-              {
-                q: 'Is my data secure?',
-                a: 'All data is encrypted at rest and in transit. We comply with GDPR and ISO 27001 standards.'
-              },
-            ].map((item, idx) => (
-              <div key={idx} className="border border-blue-500/20 rounded-lg p-6 hover:border-blue-500/50 transition">
-                <h3 className="text-lg font-semibold mb-2 text-blue-400">{item.q}</h3>
-                <p className="text-slate-300">{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-cyan-600">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-4">Ready to Get Started?</h2>
-          <p className="text-blue-100 mb-8">
-            Join engineering teams worldwide who are transforming their simulation workflows with Quantum-Hybrid PINN.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/demo" className="px-8 py-4 rounded-lg border border-white text-white hover:bg-white/10 font-semibold transition flex items-center justify-center gap-2">
-              <Zap className="w-5 h-5" />
-              Try Demo First
-            </Link>
-            <a href="#plans" className="px-8 py-4 rounded-lg bg-white text-blue-600 font-semibold hover:bg-slate-100 transition flex items-center justify-center gap-2">
-              <ArrowRight className="w-5 h-5" />
-              Select a Plan
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-blue-500/20 py-12 px-4 sm:px-6 lg:px-8 bg-slate-900">
-        <div className="max-w-6xl mx-auto text-center text-slate-400 text-sm">
-          <p>© 2026 Quantum-Hybrid PINN. All rights reserved. Secure payments via Paddle. By subscribing, you agree to our Terms of Service and Privacy Policy.</p>
-        </div>
-      </footer>
-    </div>
+      <footer className="border-t border-blue-400/20 bg-slate-950 px-4 py-10 text-center text-sm text-slate-500"><p>© 2026 QuantumPinn. Une réponse adaptée à chaque besoin.</p></footer>
+    </main>
   )
 }
