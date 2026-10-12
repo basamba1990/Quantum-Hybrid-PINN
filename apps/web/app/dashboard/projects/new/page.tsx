@@ -34,6 +34,11 @@ export default function NewProjectPage() {
     hydrogenForm: string
     temperatureK: string
     pressureBar: string
+    heatFluxInitialWm2: string
+    heatFluxFinalWm2: string
+    heatFluxDurationS: string
+    pressureLimitBar: string
+    safetyAction: string
     video?: FileList
     transcription?: string
     pinn: PinnTrainingProfile
@@ -44,6 +49,11 @@ export default function NewProjectPage() {
       hydrogenForm: 'PARAHYDROGEN_PENDING_APPROVAL',
       temperatureK: '20.28',
       pressureBar: '1.01325',
+      heatFluxInitialWm2: '',
+      heatFluxFinalWm2: '',
+      heatFluxDurationS: '',
+      pressureLimitBar: '',
+      safetyAction: '',
       pinn: defaultPinnProfile,
     }
   })
@@ -95,7 +105,7 @@ export default function NewProjectPage() {
     return project.id
   }
 
-  const onSubmit = async (formData: { name: string; description: string; scenario: string; solver: string; hydrogenForm: string; temperatureK: string; pressureBar: string; video?: FileList; transcription?: string; pinn: PinnTrainingProfile }) => {
+  const onSubmit = async (formData: { name: string; description: string; scenario: string; solver: string; hydrogenForm: string; temperatureK: string; pressureBar: string; heatFluxInitialWm2: string; heatFluxFinalWm2: string; heatFluxDurationS: string; pressureLimitBar: string; safetyAction: string; video?: FileList; transcription?: string; pinn: PinnTrainingProfile }) => {
     setLoading(true)
     setErrorMsg(null)
     
@@ -200,37 +210,46 @@ export default function NewProjectPage() {
 
           if (newAnalysis) {
           try {
-            const { data: { session } } = await supabase.auth.getSession();
-            // ✅ CORRECTIF V8.3 : Utiliser l'API principale pour garantir l'unicité et le traitement réel
+            // Le contrat Pydantic de production exige project_id, et non projectId.
+            // La requête est attendue avant la redirection afin d’éviter un projet
+            // affiché sans analyse alors que la soumission a été rejetée.
             const industrialApiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://quantum-pinn-api-qef2.onrender.com';
-            
-            fetch(`${industrialApiUrl}/v2/submit-analysis`, {
+            const optionalNumber = (value: string) => value.trim() === '' ? undefined : Number(value);
+            const scenarioInputs = {
+              heat_flux_initial_W_m2: optionalNumber(formData.heatFluxInitialWm2),
+              heat_flux_final_W_m2: optionalNumber(formData.heatFluxFinalWm2),
+              heat_flux_duration_s: optionalNumber(formData.heatFluxDurationS),
+              initial_temperature_K: Number(formData.temperatureK),
+              initial_pressure_bar_abs: Number(formData.pressureBar),
+              pressure_limit_bar_abs: optionalNumber(formData.pressureLimitBar),
+              safety_action: formData.safetyAction.trim() || undefined,
+              fluid: formData.hydrogenForm,
+              state_action_contract: 'x_t_plus_delta_t = F_theta(x_t, a_t, delta_t) + epsilon_t',
+              evidence_status: 'INCONCLUSIVE_UNTIL_SOLVER_AND_VALIDATION',
+            };
+            const submissionResponse = await fetch(`${industrialApiUrl}/v2/submit-analysis`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                projectId: newProject.id,
+                project_id: newProject.id,
                 analysisId: newAnalysis.id,
                 name: `Automatic analysis: ${formData.name}`,
                 transcription: formData.transcription,
                 userId: user.id,
-                predictions3d: jsonData?.analysis?.results?.predictions3d || null,
-                modelConfig: {
-                  ...parsedPinn.data.modelConfig,
-                  sampling: parsedPinn.data.sampling,
-                  lossWeights: parsedPinn.data.lossWeights,
-                  schedule: parsedPinn.data.schedule,
-                  acceptance: parsedPinn.data.acceptance,
-                  pinnProfile: parsedPinn.data,
-                },
-                pinnProfile: parsedPinn.data,
-                pinnProfileHash: profileHash,
-                validationStatus: parsedPinn.data.projectStatusRequired,
+                description: formData.description || null,
+                scenario_type: formData.scenario,
+                scenario_inputs: scenarioInputs,
               })
-            }).catch(err => console.error("Auto-analysis trigger failed:", err));
+            });
+            const submissionPayload = await submissionResponse.json().catch(() => ({}));
+            if (!submissionResponse.ok) {
+              throw new Error(`Soumission PINN refusée (${submissionResponse.status}) : ${JSON.stringify(submissionPayload)}`);
+            }
             
             toast.info('PINN physics analysis started in the background...');
           } catch (err) {
             console.error("Failed to trigger auto-analysis:", err);
+            throw err;
           }
         }
         }
@@ -360,6 +379,19 @@ export default function NewProjectPage() {
               <div className="space-y-2">
                 <label htmlFor="pressureBar" className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Reference p (bar)</label>
                 <input id="pressureBar" type="number" step="0.00001" {...register('pressureBar')} className="w-full border border-white/10 bg-white/5 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+              </div>
+              <div className="sm:col-span-2 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 space-y-3">
+                <div>
+                  <h3 className="text-xs font-black uppercase tracking-widest text-blue-200">State–action contract</h3>
+                  <p className="mt-1 text-[10px] leading-relaxed text-blue-100/60">Saisir l’intervention contrôlée et le seuil d’action. Aucun résultat n’est inventé si ces données ou la référence CFD manquent.</p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label className="text-[10px] uppercase tracking-widest text-gray-400">Flux initial (W/m²)<input type="number" step="any" {...register('heatFluxInitialWm2')} className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-xs text-white" /></label>
+                  <label className="text-[10px] uppercase tracking-widest text-gray-400">Flux final (W/m²)<input type="number" step="any" {...register('heatFluxFinalWm2')} className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-xs text-white" /></label>
+                  <label className="text-[10px] uppercase tracking-widest text-gray-400">Durée (s)<input type="number" min="0" step="any" {...register('heatFluxDurationS')} className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-xs text-white" /></label>
+                  <label className="text-[10px] uppercase tracking-widest text-gray-400">Seuil pression abs. (bar)<input type="number" min="0" step="any" {...register('pressureLimitBar')} className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-xs text-white" /></label>
+                  <label className="sm:col-span-2 text-[10px] uppercase tracking-widest text-gray-400">Action opératoire si seuil atteint<input {...register('safetyAction')} className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 p-3 text-xs text-white" placeholder="Ex. réduire le flux, isoler la source, ouvrir la voie de décharge selon procédure approuvée" /></label>
+                </div>
               </div>
             </div>
 
