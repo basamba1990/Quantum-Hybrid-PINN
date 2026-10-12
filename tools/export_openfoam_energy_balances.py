@@ -77,7 +77,7 @@ def run(case: Path, output: Path) -> dict[str, object]:
     rows: list[dict[str, float]] = []
     for t in times(case):
         fluid = case / t / "fluid"
-        if not (fluid / "Vc").exists():
+        if not all((fluid / name).exists() for name in ("Vc", "rho", "rhoh", "alpha.liquid", "T", "U", "p", "qEvap", "qCond")) or not all((case / t / region / name).exists() for region in ("aluminium", "insulation") for name in ("Vc", "T")):
             continue
         aluminium = case / t / "aluminium"
         insulation = case / t / "insulation"
