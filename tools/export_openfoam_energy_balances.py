@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import re
+import math
 from pathlib import Path
 
 import numpy as np
@@ -139,8 +140,17 @@ def run(case: Path, output: Path) -> dict[str, object]:
         "integrated": {"external_input_energy_J": input_energy, "total_energy_closure_J": closure},
         "flux_sources": fluxes,
     }
+    def clean(value):
+        if isinstance(value, float) and not math.isfinite(value):
+            return None
+        if isinstance(value, dict):
+            return {k: clean(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [clean(v) for v in value]
+        return value
+    result = clean(result)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2) + "\n")
+    output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     with output.with_suffix(".csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
         writer.writeheader()
