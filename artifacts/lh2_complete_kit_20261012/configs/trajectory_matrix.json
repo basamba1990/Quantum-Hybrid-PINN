@@ -1,0 +1,32 @@
+{
+  "schema": "lh2-oracle-trajectory-matrix.v1",
+  "composition": "ParaHydrogen",
+  "eos": "CoolProp HEOS Helmholtz",
+  "status": "BLOCKED_OPENFOAM_UNAVAILABLE",
+  "required_solver": "OpenFOAM Foundation 12 + compiled ParaHydrogen phase/thermo libraries",
+  "domain": {
+    "subcritical": {"temperature_max_K": 32.5, "pressure_max_Pa": 1200000},
+    "supercritical_probe": {"temperature_min_K": 35.0, "pressure_min_Pa": 1400000}
+  },
+  "factors": {
+    "heat_flux_W_m2": [50.0, 100.0, 160.0, 250.0],
+    "duration_s": [60.0, 300.0, 600.0, 1200.0],
+    "initial_pressure_Pa": [100000.0, 300000.0, 800000.0, 1100000.0],
+    "initial_temperature_K": [20.0, 25.0, 30.0, 32.5],
+    "fill_fraction": [0.3, 0.5, 0.7],
+    "insulation_thickness_m": [0.01, 0.02, 0.03],
+    "external_convection_W_m2_K": [5.0, 9.5, 20.0],
+    "geometry": ["axisymmetric_bowled_3d_reference", "axisymmetric_wedge_2deg_comparison"]
+  },
+  "special_cases": [
+    "initial_near_saturation",
+    "critical_approach_subcritical_stop",
+    "step_heat_flux",
+    "insulation_loss",
+    "missing_measurement",
+    "out_of_domain_rejection",
+    "rapid_phase_change"
+  ],
+  "execution_status": "NOT_EXECUTED_NO_OPENFOAM_BINARY",
+  "promotion": "FORBIDDEN_UNTIL_ORACLE_AND_REVIEW"
+}

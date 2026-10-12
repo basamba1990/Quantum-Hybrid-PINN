@@ -1,0 +1,18 @@
+{
+  "run_id": "lh2-reduced-oracle-20261012-001",
+  "model_status": "REDUCED_THERMO_CHT_NOT_OPENFOAM",
+  "training_allowed": false,
+  "independent_review_required": true,
+  "files": [
+    {
+      "file": "results.json",
+      "sha256": "e5d007aae974aad9cde504d662a69d784b88d9ff18b28474e6ff863896fb847d",
+      "bytes": 60089
+    },
+    {
+      "file": "summary.csv",
+      "sha256": "67f78b479a249a590ca2ea3966c2e35c8ba9b86b30bef0e2975019269203741c",
+      "bytes": 1174
+    }
+  ]
+}

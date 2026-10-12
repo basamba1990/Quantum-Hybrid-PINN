@@ -1,0 +1,87 @@
+{
+  "schema": "lh2-complete-kit-manifest.v1",
+  "kit_id": "lh2-complete-kit-20261012-001",
+  "composition": "ParaHydrogen",
+  "openfoam_status": "BLOCKED_OPENFOAM_UNAVAILABLE",
+  "eos_status": "CODE_VERIFIED",
+  "reduced_run_id": "lh2-reduced-oracle-20261012-001",
+  "training_allowed": false,
+  "independent_review_required": true,
+  "files": [
+    {
+      "file": "README_KIT_FR.md",
+      "bytes": 4805,
+      "sha256": "a32ce75ed5d109065a82577eefbad593b6ab1a2220ae2ee68328894bb117f063"
+    },
+    {
+      "file": "approvals/independent_review.template.json",
+      "bytes": 846,
+      "sha256": "259c28a3a9f81be572a6416ad55f33b1dab08d2ef7d520a35e6efe46fb7c6554"
+    },
+    {
+      "file": "configs/trajectory_matrix.json",
+      "bytes": 1246,
+      "sha256": "751aacf6e09780deabbe2dfcae1f727666a535401e0589708548c9e222fb169b"
+    },
+    {
+      "file": "docs/lh2_state_action_validation_fr.md",
+      "bytes": 3266,
+      "sha256": "517b732d31baa4c4253b5ba0727be7d3842732799950f2cc12b8f89b92fd4b8c"
+    },
+    {
+      "file": "runs/lh2_cht_reduced_oracle_20261012/MANIFEST.json",
+      "bytes": 482,
+      "sha256": "120bb95fa8e9ee84c13c3f1ebc11a5d747249f01f3089220ade5e29201dbe5b7"
+    },
+    {
+      "file": "runs/lh2_cht_reduced_oracle_20261012/results.json",
+      "bytes": 60089,
+      "sha256": "e5d007aae974aad9cde504d662a69d784b88d9ff18b28474e6ff863896fb847d"
+    },
+    {
+      "file": "runs/lh2_cht_reduced_oracle_20261012/summary.csv",
+      "bytes": 1174,
+      "sha256": "67f78b479a249a590ca2ea3966c2e35c8ba9b86b30bef0e2975019269203741c"
+    },
+    {
+      "file": "src/cfd_gate_service.py",
+      "bytes": 16525,
+      "sha256": "275784fe0d7a971879277dfe92e129c642cfa8e4b4436014e1782c4babd8fda8"
+    },
+    {
+      "file": "src/lh2_supercritical_eos.py",
+      "bytes": 5058,
+      "sha256": "0b9b4b0d2d2609d740a653ffe525a89d843600007a32c0dbab3020d14b93fe8a"
+    },
+    {
+      "file": "src/lh2_thermo_contract.py",
+      "bytes": 8513,
+      "sha256": "02ea1834c98a6c0931a8581a4f57222ff7e8dc675ba46b894ebfbb00da32de8f"
+    },
+    {
+      "file": "src/run_independent_lh2_solver.py",
+      "bytes": 11128,
+      "sha256": "413e3302de7eedddff2c14429a84bc600452d5227f525590cb4200f7b2c1bf72"
+    },
+    {
+      "file": "src/run_lh2_cht_reduced_model.py",
+      "bytes": 7616,
+      "sha256": "7b64b83571422ab1a58ff25f14fdba0da50d2755cc755ae2d2da69bfca25ce72"
+    },
+    {
+      "file": "src/state_action_validation.py",
+      "bytes": 6832,
+      "sha256": "fbfb19a28e9671ddbcb83b0cbc114a6485f515a591c847684496158508ab1b3a"
+    },
+    {
+      "file": "tests/test_lh2_supercritical_eos.py",
+      "bytes": 911,
+      "sha256": "959ce643d3e097e403067d2ef39f2ce679f7a3f232f5ff498c53f114db5829a5"
+    },
+    {
+      "file": "tests/test_state_action_validation.py",
+      "bytes": 2442,
+      "sha256": "3b60fbdf157a89e2ff0de6075a98e77e66276ec5150d5b074d34e5006b5a3ef4"
+    }
+  ]
+}

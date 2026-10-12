@@ -1,0 +1,25 @@
+{
+  "schema": "lh2-independent-review.v1",
+  "decision": "PENDING_HUMAN_REVIEW",
+  "reviewer_name": null,
+  "reviewer_role": null,
+  "organization": null,
+  "review_date": null,
+  "oracle_run_ids_reviewed": [],
+  "checks": {
+    "thermodynamic_domain_checked": false,
+    "mesh_and_geometry_checked": false,
+    "mass_balance_checked": false,
+    "energy_balance_checked": false,
+    "momentum_balance_checked": false,
+    "phase_change_balance_checked": false,
+    "pressure_absolute_units_checked": false,
+    "uncertainty_calibration_checked": false,
+    "ood_cases_checked": false,
+    "action_thresholds_approved": false
+  },
+  "approved_rule_id": null,
+  "approved_rule_version": null,
+  "comments": "Must be completed by an independent qualified reviewer. Automated code must not fill this file.",
+  "signature_or_external_record": null
+}
