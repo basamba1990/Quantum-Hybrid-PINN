@@ -1,0 +1,62 @@
+{
+  "schema": "openfoam-independent-balances.v1",
+  "status": "EXPORTED_FROM_SOLVER_FIELDS",
+  "case": "/home/ubuntu/openfoam_runs/lh2_reconstruction_para_smoke/cases/ArticleAxisym50L",
+  "assumptions": {
+    "fluid_energy": "integral(rhoh dV) from solver field",
+    "solid_energy": "rho*Cv*T integrated with physicalProperties constants",
+    "latent_heat": "integral(qEvap-qCond dV) instantaneous source; cumulative integration requires all output times",
+    "pressure": "absolute p field, not p_rgh"
+  },
+  "rows": [
+    {
+      "time_s": 0.5,
+      "mass_fluid_kg": 0.010546361102346153,
+      "energy_fluid_rhoh_J": -14.62971549556,
+      "energy_aluminium_J": 657.7933975541871,
+      "energy_insulation_J": 59.77671166255585,
+      "temperature_fluid_mean_K": 20.324166053887126,
+      "pressure_abs_mean_Pa": 100037.52244558145,
+      "liquid_volume_fraction": 0.49999621082552725,
+      "momentum_x_kg_m_s": -1.1961658672877876e-08,
+      "momentum_y_kg_m_s": -1.8217315129090845e-07,
+      "momentum_z_kg_m_s": 2.574083174117946e-25,
+      "latent_source_W": -7.87111675747517e-06,
+      "flux_fluid_to_wall_W": NaN,
+      "flux_wall_to_fluid_W": NaN,
+      "flux_ambient_W": NaN
+    },
+    {
+      "time_s": 1.0,
+      "mass_fluid_kg": 0.010546340272791862,
+      "energy_fluid_rhoh_J": -14.629739564307943,
+      "energy_aluminium_J": 657.7934021672218,
+      "energy_insulation_J": 63.69936814842539,
+      "temperature_fluid_mean_K": 20.32416277358159,
+      "pressure_abs_mean_Pa": 100037.47501616889,
+      "liquid_volume_fraction": 0.4999951906318892,
+      "momentum_x_kg_m_s": 9.232286651558839e-08,
+      "momentum_y_kg_m_s": -1.1114777974807036e-07,
+      "momentum_z_kg_m_s": 3.3959136235347297e-25,
+      "latent_source_W": -2.1422070869945087e-06,
+      "flux_fluid_to_wall_W": NaN,
+      "flux_wall_to_fluid_W": NaN,
+      "flux_ambient_W": NaN
+    }
+  ],
+  "integrated": {
+    "external_input_energy_J": NaN,
+    "total_energy_closure_J": NaN
+  },
+  "flux_sources": {
+    "fluid_to_wall_W": {
+      "0.0": 0.0
+    },
+    "wall_to_fluid_W": {
+      "0.0": 0.0
+    },
+    "ambient_W": {
+      "0.0": 0.0
+    }
+  }
+}
