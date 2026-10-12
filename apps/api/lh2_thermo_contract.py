@@ -12,7 +12,10 @@ Phase = Literal["subcooled", "saturated_liquid", "saturated_vapor", "two_phase",
 @dataclass(frozen=True)
 class LH2Domain:
     pressure_min_pa: float = 10_000.0
-    pressure_max_pa: float = 2_000_000.0
+    # ParaHydrogen CoolProp critical pressure is 1,285,776.1785 Pa.
+    # Keep the production contract strictly below it until a validated
+    # supercritical transition model is available.
+    pressure_max_pa: float = 1_200_000.0
     temperature_min_k: float = 13.8033
     temperature_max_k: float = 32.50
     density_min_kg_m3: float = 0.001
@@ -48,6 +51,10 @@ class LH2ThermoContract:
     """
 
     fluid = "ParaHydrogen"
+    composition = "ParaHydrogen"
+    critical_temperature_k = 32.93785506891549
+    critical_pressure_pa = 1_285_776.1785274085
+    validity = "SUBCRITICAL_ONLY"
 
     def __init__(self, domain: LH2Domain | None = None) -> None:
         self.domain = domain or LH2Domain()
@@ -169,6 +176,10 @@ class LH2ThermoContract:
         return {
             "contractVersion": "lh2-thermo.v1",
             "fluid": self.fluid,
+            "composition": self.composition,
+            "criticalTemperatureK": self.critical_temperature_k,
+            "criticalPressurePa": self.critical_pressure_pa,
+            "validity": self.validity,
             "domain": asdict(self.domain),
             "states": phases,
             "status": "CODE_VERIFIED",

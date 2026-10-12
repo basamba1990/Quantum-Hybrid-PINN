@@ -260,8 +260,13 @@ def evaluate_cfd_gates(dataset: Dict[str, Any], artifact_manifest: Dict[str, Any
 
     references = dataset.get("references")
     comparison = _mapping(dataset.get("validationComparison"))
+    state_action = _mapping(dataset.get("stateActionValidation"))
     g5_reasons: List[str] = []
-    g5_evidence = {"referenceCount": len(references) if isinstance(references, list) else 0, "comparison": comparison}
+    g5_evidence = {
+        "referenceCount": len(references) if isinstance(references, list) else 0,
+        "comparison": comparison,
+        "stateActionValidation": state_action,
+    }
     if not isinstance(references, list) or not references or any(not isinstance(item, dict) or not item.get("comparisonHash") for item in references):
         g5_reasons.append("Independent reference with comparison hash is missing.")
     for key in ("metric", "acceptanceThreshold", "uncertainty", "alignmentMethod", "reviewer"):
@@ -269,6 +274,14 @@ def evaluate_cfd_gates(dataset: Dict[str, Any], artifact_manifest: Dict[str, Any
             g5_reasons.append(f"Validation comparison field missing: {key}.")
     if comparison.get("decision") != "VALIDATED":
         g5_reasons.append("No attributable independent comparison decision is persisted.")
+    if state_action.get("status") != "VALIDATED":
+        g5_reasons.append("State-action validation evidence is not complete; promotion is blocked.")
+    if state_action.get("decision") != "ACTION_ELIGIBLE":
+        g5_reasons.append("No calibrated state-action decision is eligible for an approved action.")
+    required_state_action = ("oracle_run_id", "calibration_id", "coverage", "pressure_abs_pa", "pressure_interval_pa", "policy_rule_id")
+    for key in required_state_action:
+        if state_action.get(key) in (None, ""):
+            g5_reasons.append(f"State-action evidence field missing: {key}.")
     gates.append(_gate("G5", "PASS" if not g5_reasons else "BLOCKED", g5_reasons, g5_evidence))
     return _report(gates)
 
