@@ -1,0 +1,25 @@
+{
+  "schema": "openfoam12-heos-readiness.v1",
+  "checks": {
+    "openfoam12_source": true,
+    "foamRun_available": false,
+    "foamMultiRun_available": false,
+    "blockMesh_available": false,
+    "snappyHexMesh_available": false,
+    "coolprop_shared_library": true,
+    "coolprop_adapter_source": true,
+    "openfoam12_registered_library": false,
+    "full_vof_heos_run_manifest": false
+  },
+  "status": "UNVALIDATED",
+  "blockers": [
+    "La source CoolProp existe, mais aucune bibliothèque enregistrée OpenFOAM 12 n'est prouvée.",
+    "Aucun manifeste de run compressibleVoF HEOS OpenFOAM 12 n'est présent."
+  ],
+  "versions": {
+    "foamRun": null,
+    "foamMultiRun": null,
+    "blockMesh": null,
+    "snappyHexMesh": null
+  }
+}
