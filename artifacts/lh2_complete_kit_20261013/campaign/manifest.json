@@ -1,0 +1,225 @@
+{
+  "schema": "lh2-multitrajectory-manifest.v1",
+  "composition": "ParaHydrogen",
+  "eos": "CoolProp HEOS saturation closure",
+  "campaign_status": "EXECUTED_REDUCED_ORACLE",
+  "cfd_status": "PENDING_OPENFOAM_TRAJECTORIES",
+  "cases": [
+    {
+      "case_id": "LH2-TRJ-001",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 120.0,
+        "pressure_abs_Pa": 95300.28650140521,
+        "temperature_K": 20.066097019123443,
+        "quality": 0.03996860606277097,
+        "liquid_mass_kg": 1.0651333313219726,
+        "vapor_mass_kg": 0.044344273315210334,
+        "q_inner_W": 0.6837710841228366,
+        "q_outer_W": 27.271880037111487,
+        "mass_kg": 1.109477604637183,
+        "action_heat_flux_W_m2": 50.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-001"
+    },
+    {
+      "case_id": "LH2-TRJ-002",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 600.0,
+        "pressure_abs_Pa": 175834.14417180736,
+        "temperature_K": 22.28406675285632,
+        "quality": 0.03303262209298032,
+        "liquid_mass_kg": 1.6639685648114781,
+        "vapor_mass_kg": 0.056842915316323794,
+        "q_inner_W": 4.962823520748557,
+        "q_outer_W": 46.10626412219084,
+        "mass_kg": 1.7208114801278018,
+        "action_heat_flux_W_m2": 160.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-002"
+    },
+    {
+      "case_id": "LH2-TRJ-003",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 1200.0,
+        "pressure_abs_Pa": 167486.44948931728,
+        "temperature_K": 22.09343835790202,
+        "quality": 0.02107725932281307,
+        "liquid_mass_kg": 2.020929501875221,
+        "vapor_mass_kg": 0.04351278544686906,
+        "q_inner_W": 6.804341244486034,
+        "q_outer_W": 12.594923363100015,
+        "mass_kg": 2.0644422873220902,
+        "action_heat_flux_W_m2": 250.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-003"
+    },
+    {
+      "case_id": "LH2-TRJ-004",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 600.0,
+        "pressure_abs_Pa": 473437.7898492486,
+        "temperature_K": 26.821000363725123,
+        "quality": 0.09728640305348533,
+        "liquid_mass_kg": 1.4327755421063024,
+        "vapor_mass_kg": 0.15441174182600514,
+        "q_inner_W": 5.170159586741725,
+        "q_outer_W": 29.620423137024424,
+        "mass_kg": 1.5871872839323076,
+        "action_heat_flux_W_m2": 100.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-004"
+    },
+    {
+      "case_id": "LH2-TRJ-005",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 1200.0,
+        "pressure_abs_Pa": 278208.3086867864,
+        "temperature_K": 24.221551316770846,
+        "quality": 0.10794652911470905,
+        "liquid_mass_kg": 0.9865166773340875,
+        "vapor_mass_kg": 0.11937743051019839,
+        "q_inner_W": 1.5852082013837712,
+        "q_outer_W": 13.793028081550963,
+        "mass_kg": 1.1058941078442859,
+        "action_heat_flux_W_m2": 50.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-005"
+    },
+    {
+      "case_id": "LH2-TRJ-006",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 600.0,
+        "pressure_abs_Pa": 841360.4355418418,
+        "temperature_K": 30.136336609222763,
+        "quality": 0.07846991655435226,
+        "liquid_mass_kg": 1.9024456733046495,
+        "vapor_mass_kg": 0.16199661401744053,
+        "q_inner_W": 9.862717054919772,
+        "q_outer_W": 36.21098651167823,
+        "mass_kg": 2.0644422873220902,
+        "action_heat_flux_W_m2": 250.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-006"
+    },
+    {
+      "case_id": "LH2-TRJ-007",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 1200.0,
+        "pressure_abs_Pa": 126796.68533065567,
+        "temperature_K": 21.05231045281448,
+        "quality": 0.022505317999539726,
+        "liquid_mass_kg": 1.7644134862813505,
+        "vapor_mass_kg": 0.040622918285523335,
+        "q_inner_W": 6.063581890838755,
+        "q_outer_W": 24.473395677139795,
+        "mass_kg": 1.8050364045668739,
+        "action_heat_flux_W_m2": 160.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-007"
+    },
+    {
+      "case_id": "LH2-TRJ-008",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 300.0,
+        "pressure_abs_Pa": 591736.3421889631,
+        "temperature_K": 28.040528083836797,
+        "quality": 0.2122400656596123,
+        "liquid_mass_kg": 0.9328943943922012,
+        "vapor_mass_kg": 0.25134252059299467,
+        "q_inner_W": 4.538759043488574,
+        "q_outer_W": 28.597295335048667,
+        "mass_kg": 1.184236914985196,
+        "action_heat_flux_W_m2": 100.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-008"
+    },
+    {
+      "case_id": "LH2-TRJ-009",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 1200.0,
+        "pressure_abs_Pa": 770144.9482026104,
+        "temperature_K": 29.58925368099751,
+        "quality": 0.10250789665378202,
+        "liquid_mass_kg": 1.691382439502047,
+        "vapor_mass_kg": 0.19318282095638023,
+        "q_inner_W": 8.199467880892104,
+        "q_outer_W": 69.03788791496764,
+        "mass_kg": 1.884565260458427,
+        "action_heat_flux_W_m2": 250.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-009"
+    },
+    {
+      "case_id": "LH2-TRJ-010",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 600.0,
+        "pressure_abs_Pa": 108081.72845740267,
+        "temperature_K": 20.491081119820173,
+        "quality": 0.008437015691253965,
+        "liquid_mass_kg": 2.4794976435187523,
+        "vapor_mass_kg": 0.02109756097781193,
+        "q_inner_W": 0.7362660935951837,
+        "q_outer_W": 6.527819153211814,
+        "mass_kg": 2.5005952044965643,
+        "action_heat_flux_W_m2": 50.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-010"
+    },
+    {
+      "case_id": "LH2-TRJ-011",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 300.0,
+        "pressure_abs_Pa": 236667.73114294137,
+        "temperature_K": 23.508842991745194,
+        "quality": 0.09245444711733157,
+        "liquid_mass_kg": 1.003649279533228,
+        "vapor_mass_kg": 0.1022448283110581,
+        "q_inner_W": 6.028875206983843,
+        "q_outer_W": 65.97301372079974,
+        "mass_kg": 1.1058941078442859,
+        "action_heat_flux_W_m2": 160.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-011"
+    },
+    {
+      "case_id": "LH2-TRJ-012",
+      "status": "READY_FOR_CFD_COMPARISON_ONLY",
+      "model_status": "REDUCED_COOLPROP_THERMO_CHT_NOT_OPENFOAM",
+      "final": {
+        "time_s": 1200.0,
+        "pressure_abs_Pa": 317362.4758753003,
+        "temperature_K": 24.827589391242725,
+        "quality": 0.06325379554512475,
+        "liquid_mass_kg": 1.5215939561264211,
+        "vapor_mass_kg": 0.10274564502722204,
+        "q_inner_W": 4.821444135135403,
+        "q_outer_W": 28.228588391381795,
+        "mass_kg": 1.6243396011536433,
+        "action_heat_flux_W_m2": 100.0
+      },
+      "output": "artifacts/lh2_multitrajectory_campaign_20261013/LH2-TRJ-012"
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "schema": "lh2-complete-kit.v2",
+  "created": "2026-10-13",
+  "composition": "ParaHydrogen",
+  "eos": "CoolProp C++ HEOS",
+  "status": "PARTIAL_OPENFOAM_RUN",
+  "promotion": "FORBIDDEN_UNTIL_FULL_HORIZON_AND_REVIEW",
+  "files": [
+    {
+      "file": "campaign/LH2-TRJ-001/trajectory.csv",
+      "bytes": 2244,
+      "sha256": "dcad1053f0784de7e52f49548b0644721e78f2d4f55dcc8285f02107a9bbfeb5"
+    },
+    {
+      "file": "campaign/LH2-TRJ-001/trajectory.json",
+      "bytes": 5710,
+      "sha256": "198ba67173ad0fa5e39cd3c36ab48fb39380508b5d5b1ee0b6a6fe1386e2ff00"
+    },
+    {
+      "file": "campaign/LH2-TRJ-002/trajectory.csv",
+      "bytes": 2270,
+      "sha256": "403b1c72938881ba5c438716f36ba57e315c815ed5bebc1bc9e86b9a95dcdb0f"
+    },
+    {
+      "file": "campaign/LH2-TRJ-002/trajectory.json",
+      "bytes": 5739,
+      "sha256": "d1a23956b6a7afd2212fe737729c45cc6a384a2356ca2e99065d2ad594d9f8af"
+    },
+    {
+      "file": "campaign/LH2-TRJ-003/trajectory.csv",
+      "bytes": 2268,
+      "sha256": "edcff5b4300d232c511f3dea87f3f4c9380b1a3761eb45d2d5d2c11cc479b7a7"
+    },
+    {
+      "file": "campaign/LH2-TRJ-003/trajectory.json",
+      "bytes": 5737,
+      "sha256": "feead86ee3020abc1191152cd0ff05185929d045125be4c4cbe4a9c71138f1b1"
+    },
+    {
+      "file": "campaign/LH2-TRJ-004/trajectory.csv",
+      "bytes": 2255,
+      "sha256": "2fe9625410a2a610358732236f8c49e859637b862ecb453af989cc9e1dd9d36e"
+    },
+    {
+      "file": "campaign/LH2-TRJ-004/trajectory.json",
+      "bytes": 5724,
+      "sha256": "8015f014f844ef39f36d65f606dda1f3a7d80ddb0a077e642798cf93b02f76b2"
+    },
+    {
+      "file": "campaign/LH2-TRJ-005/trajectory.csv",
+      "bytes": 2256,
+      "sha256": "a62d51a0f5f57096e543e1cab814c24a9a659e0d6a02d21774c846ef0d019e9a"
+    },
+    {
+      "file": "campaign/LH2-TRJ-005/trajectory.json",
+      "bytes": 5723,
+      "sha256": "1d5b64a3ca8f6c8318d47cb4e56f41bb7f9fe539d333a2e3807a4f9c36cb4738"
+    },
+    {
+      "file": "campaign/LH2-TRJ-006/trajectory.csv",
+      "bytes": 2246,
+      "sha256": "2c37a1391e8364ee583f52ef4f923aafe2d893c7aa9afa606c1751d56b4d5890"
+    },
+    {
+      "file": "campaign/LH2-TRJ-006/trajectory.json",
+      "bytes": 5714,
+      "sha256": "a4e3440a53dd1e819b6a30a0d1d4fe5f54d3205ca490503ca0f95a7d4a91cde7"
+    },
+    {
+      "file": "campaign/LH2-TRJ-007/trajectory.csv",
+      "bytes": 2293,
+      "sha256": "01e18c6825b22c3fbb34e092cc39b911469616abb65d2876c4a6e0756fbf45aa"
+    },
+    {
+      "file": "campaign/LH2-TRJ-007/trajectory.json",
+      "bytes": 5762,
+      "sha256": "cc265d4ed52d404e85ba20b71dc82e4ef10c5eb6007424894fba64699140caca"
+    },
+    {
+      "file": "campaign/LH2-TRJ-008/trajectory.csv",
+      "bytes": 2389,
+      "sha256": "c35aeef813d5b2123cb54b34071171b98955e9ae086b37fc6fdbc610528e4456"
+    },
+    {
+      "file": "campaign/LH2-TRJ-008/trajectory.json",
+      "bytes": 6091,
+      "sha256": "386fd153ee69057cf4c3d94d2f6dfd6e315d6c495a816a14eed3e73711716b27"
+    },
+    {
+      "file": "campaign/LH2-TRJ-009/trajectory.csv",
+      "bytes": 2236,
+      "sha256": "1584315c5be4468a3308e5b5d29cf4ebbbcec84e12f8f7d0031b94ebf2acb98f"
+    },
+    {
+      "file": "campaign/LH2-TRJ-009/trajectory.json",
+      "bytes": 5704,
+      "sha256": "e45add89a412b367f1f720cd8dc254192aa16fae93954f099312d514af039649"
+    },
+    {
+      "file": "campaign/LH2-TRJ-010/trajectory.csv",
+      "bytes": 2284,
+      "sha256": "b30311e49b9eab7fd0f6a343c0e199bf5cc97741a098cf8e578ad8853c1d48cb"
+    },
+    {
+      "file": "campaign/LH2-TRJ-010/trajectory.json",
+      "bytes": 5751,
+      "sha256": "88623addf70f56b0d97f94445fdb4aad457d055c9b9de69a576b1964d9f541e9"
+    },
+    {
+      "file": "campaign/LH2-TRJ-011/trajectory.csv",
+      "bytes": 2415,
+      "sha256": "285357ff2497c786783fd3434e96ad1f9141e1c85d997702c7fc68fd98d47cdf"
+    },
+    {
+      "file": "campaign/LH2-TRJ-011/trajectory.json",
+      "bytes": 6118,
+      "sha256": "0ad01cd03f4cb35d590c4f3af6672f32607f25a616f4668d7396bb0e2825dc98"
+    },
+    {
+      "file": "campaign/LH2-TRJ-012/trajectory.csv",
+      "bytes": 2263,
+      "sha256": "4f16a67161a687515d8113ed156f4a9b6db2da85857ac09139025ede94b1decf"
+    },
+    {
+      "file": "campaign/LH2-TRJ-012/trajectory.json",
+      "bytes": 5730,
+      "sha256": "c8c731ac9c09c0f01feb9f9a7b3064d0f30cf9acafbd6b081bbc37bdab56d809"
+    },
+    {
+      "file": "campaign/manifest.json",
+      "bytes": 8292,
+      "sha256": "784fdf54cbe3ab57a8ae22619b44c869a696f769819443fb4ce49f2bd2c3bc4e"
+    },
+    {
+      "file": "campaign/run_lh2_multitrajectory_campaign.py",
+      "bytes": 6020,
+      "sha256": "f2cf2c1c2a393ba9c8b2ec8b7ab624aeae2cd55c57197be945be6624b1764c30"
+    },
+    {
+      "file": "docs/BUILD_STATUS_FR.md",
+      "bytes": 1768,
+      "sha256": "3b5dc24d0989e5c8fdccff8ed2946bad35d279834b17cf7f60f91779a857960f"
+    },
+    {
+      "file": "functions/functions",
+      "bytes": 1834,
+      "sha256": "a4d4beba4999d715dfe6745b87b49dfbd52615c21fdb92b5456422820b555728"
+    },
+    {
+      "file": "mesh/MESH_GENERATION.md",
+      "bytes": 300,
+      "sha256": "23f25c5a32d2203dcf82dfbf7692d93d684ebd28114d782bae72dac397799314"
+    },
+    {
+      "file": "mesh/constant/triSurface/lh2_rounded_tank.stl",
+      "bytes": 2070508,
+      "sha256": "acb7cecb77c1985a3a23ce9df9a2e04c14708e6a89d927414cc68a70a64edce2"
+    },
+    {
+      "file": "mesh/generate_rounded_bottom_mesh_case.py",
+      "bytes": 4616,
+      "sha256": "1de8dcd24097eac2cfcc27524a5521a690ba06fde741e2fb58281ea83da1da48"
+    },
+    {
+      "file": "mesh/surfaceCheck.log",
+      "bytes": 2438,
+      "sha256": "d1589705de16f11dcf0b9e0745a636f45b76c2ada75234007268bae134dee183"
+    },
+    {
+      "file": "mesh/system/blockMeshDict",
+      "bytes": 567,
+      "sha256": "9a82d0e907a751636573ec62ea4ab5125d85e657401945ce327be3e0e4bad754"
+    },
+    {
+      "file": "mesh/system/snappyHexMeshDict",
+      "bytes": 1012,
+      "sha256": "4b7a9e7f97ffdbe47305e6fd64dc800e751e9c2a1d878ce7be2c926dfac4b65c"
+    },
+    {
+      "file": "runs/openfoam_coolprop_partial/postProcessing/aluminium/wallFluxAluminium/0/wallHeatFlux.dat",
+      "bytes": 213,
+      "sha256": "9121cfe2725b9f57159bf2bd47ffe20c835211912b9c8bdc01250c8121183d12"
+    },
+    {
+      "file": "runs/openfoam_coolprop_partial/postProcessing/fluid/fluidEnergy/0/volFieldValue.dat",
+      "bytes": 124,
+      "sha256": "596ea911c27adf9a37f3d9235d39e3e8e7e62550e9494a699ccfc33da3c80ea3"
+    },
+    {
+      "file": "runs/openfoam_coolprop_partial/postProcessing/fluid/fluidMass/0/volFieldValue.dat",
+      "bytes": 152,
+      "sha256": "b25f289384180a0bdd379b9f0b70299b45739be5d9d8db75df8ca6ea51294305"
+    },
+    {
+      "file": "runs/openfoam_coolprop_partial/postProcessing/fluid/phaseSources/0/volFieldValue.dat",
+      "bytes": 236,
+      "sha256": "be54655d7e7a1b1566cf585f3bee11f0925037eba952110b905ea9b50a824068"
+    },
+    {
+      "file": "runs/openfoam_coolprop_partial/postProcessing/fluid/wallFluxFluid/0/wallHeatFlux.dat",
+      "bytes": 213,
+      "sha256": "63e43d048d7599aadd8797c5565f12b6ac759acfec23bfd3cbf3ac704408972c"
+    },
+    {
+      "file": "runs/openfoam_coolprop_partial/postProcessing/insulation/wallFluxAmbient/0/wallHeatFlux.dat",
+      "bytes": 202,
+      "sha256": "5d959c26e3635dae4d7d98f08cb00f892233e02aa751c64e4ea87b8946186a99"
+    },
+    {
+      "file": "runs/openfoam_coolprop_partial/solver.log",
+      "bytes": 1714429,
+      "sha256": "dd93e49f842fa6b2c0ab0ae3d9f59d02a28ad03600ad6b9751356dd0c108a3b3"
+    },
+    {
+      "file": "src/CoolPropLib.h",
+      "bytes": 57671,
+      "sha256": "c497f0a7b78b08dbd6f18a2c5bff5710605bf421c5cbe71a7217892e81cd1987"
+    },
+    {
+      "file": "src/Make.options",
+      "bytes": 504,
+      "sha256": "6d92e34d6a8fc999cd4b067b4ad91a0fb6f830c7786be04a6c8581ed4cc48092"
+    },
+    {
+      "file": "src/lh2RanzMarshallPhaseChange.C",
+      "bytes": 11802,
+      "sha256": "6064cd44fb164ea8539ba15d9c7c06ae3941b04c553d8556be90fe5471997a73"
+    },
+    {
+      "file": "src/lh2RanzMarshallPhaseChange.H",
+      "bytes": 1713,
+      "sha256": "828096043241b5dc6bc77c91c0bbd446df5bc536de6623ec4facbc782c103b9c"
+    }
+  ]
+}

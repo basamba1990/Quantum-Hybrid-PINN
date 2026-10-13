@@ -1,0 +1,76 @@
+/*---------------------------------------------------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  12
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+Build  : 12-86e126a7bc4d
+Exec   : surfaceCheck /home/ubuntu/Quantum-Hybrid-PINN/artifacts/lh2_rounded_3d_mesh_20261013/constant/triSurface/lh2_rounded_tank.stl
+Date   : Oct 13 2026
+Time   : 00:48:35
+Host   : "4695787aa10f"
+PID    : 21950
+I/O    : uncollated
+Case   : /home/ubuntu/Quantum-Hybrid-PINN
+nProcs : 1
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Reading surface from "/home/ubuntu/Quantum-Hybrid-PINN/artifacts/lh2_rounded_3d_mesh_20261013/constant/triSurface/lh2_rounded_tank.stl" ...
+
+Statistics:
+Triangles    : 9216
+Vertices     : 4610
+Bounding Box : (-0.193 -0.193 -0.10145) (0.193 0.193 0.65055)
+
+Region	Size
+------	----
+lh2_rounded_tank	9216
+
+
+Surface has no illegal triangles.
+
+Triangle quality (equilateral=1, collapsed=0):
+    0 .. 0.05  : 0.0208333
+    0.05 .. 0.1  : 0
+    0.1 .. 0.15  : 0.0416667
+    0.15 .. 0.2  : 0.0416667
+    0.2 .. 0.25  : 0
+    0.25 .. 0.3  : 0.0416667
+    0.3 .. 0.35  : 0
+    0.35 .. 0.4  : 0.0416667
+    0.4 .. 0.45  : 0
+    0.45 .. 0.5  : 0.0416667
+    0.5 .. 0.55  : 0.0416667
+    0.55 .. 0.6  : 0.0208333
+    0.6 .. 0.65  : 0.145833
+    0.65 .. 0.7  : 0.166667
+    0.7 .. 0.75  : 0.25
+    0.75 .. 0.8  : 0.145833
+    0.8 .. 0.85  : 0
+    0.85 .. 0.9  : 0
+    0.9 .. 0.95  : 0
+    0.95 .. 1  : 0
+
+    min 0.0353928 for triangle 4519
+    max 0.790734 for triangle 6837
+
+Edges:
+    min 0.000826013 for edge 24 points (0.00892567 0.00892567 -0.101233)(0.00949033 0.00832279 -0.101233)
+    max 0.549245 for edge 6835 points (0.173096 0.0853617 0.5491)(0.178309 0.0738579 -1.38778e-17)
+
+Checking for points less than 1e-6 of bounding box ((0.386 0.386 0.752) metre) apart.
+Found 0 nearby points.
+
+Surface is closed. All edges connected to two faces.
+
+Number of unconnected parts : 1
+
+Number of zones (connected area with consistent normal) : 3
+More than one normal orientation.
+
+
+End
+

@@ -1,0 +1,3 @@
+# Wall heat-flux
+# Time          	patch           	min [W/m^2]     	max [W/m^2]     	Q [W]           	q [W/m^2]       
+0.00000000e+00	ambient	0.00000000e+00	0.00000000e+00	0.00000000e+00	0.00000000e+00

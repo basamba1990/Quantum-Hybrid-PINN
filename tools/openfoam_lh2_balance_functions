@@ -1,0 +1,98 @@
+FoamFile
+{
+    format ascii;
+    class dictionary;
+    object functions;
+}
+
+fluidMass
+{
+    type volFieldValue;
+    libs ("libfieldFunctionObjects.so");
+    region fluid;
+    select all;
+    operation volIntegrate;
+    fields (rho.liquid rho.gas);
+    executeControl writeTime;
+    writeControl writeTime;
+    writeFields false;
+    log yes;
+}
+
+fluidEnergy
+{
+    type volFieldValue;
+    libs ("libfieldFunctionObjects.so");
+    region fluid;
+    select all;
+    operation volIntegrate;
+    fields (rhoh);
+    executeControl writeTime;
+    writeControl writeTime;
+    writeFields false;
+    log yes;
+}
+
+fluidMomentum
+{
+    type volFieldValue;
+    libs ("libfieldFunctionObjects.so");
+    region fluid;
+    select all;
+    operation volIntegrate;
+    fields (rhoU);
+    executeControl writeTime;
+    writeControl writeTime;
+    writeFields false;
+    log yes;
+}
+
+phaseSources
+{
+    type volFieldValue;
+    libs ("libfieldFunctionObjects.so");
+    region fluid;
+    select all;
+    operation volIntegrate;
+    fields (mDotEvap mDotCond qEvap qCond);
+    executeControl writeTime;
+    writeControl writeTime;
+    writeFields false;
+    log yes;
+}
+
+wallFluxFluid
+{
+    type wallHeatFlux;
+    libs ("libfieldFunctionObjects.so");
+    region fluid;
+    patches (fluid_to_aluminium);
+    executeControl writeTime;
+    writeControl writeTime;
+    writeFields false;
+    log yes;
+}
+
+wallFluxAluminium
+{
+    type wallHeatFlux;
+    libs ("libfieldFunctionObjects.so");
+    region aluminium;
+    patches (aluminium_to_fluid);
+    executeControl writeTime;
+    writeControl writeTime;
+    writeFields false;
+    log yes;
+}
+
+wallFluxAmbient
+{
+    type wallHeatFlux;
+    libs ("libfieldFunctionObjects.so");
+    region insulation;
+    patches (ambient);
+    executeControl writeTime;
+    writeControl writeTime;
+    writeFields false;
+    log yes;
+}

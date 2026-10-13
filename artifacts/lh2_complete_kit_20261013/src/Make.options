@@ -1,0 +1,15 @@
+EXE_INC = \
+    -I$(LIB_SRC)/physicalProperties/lnInclude \
+    -I$(LIB_SRC)/fvModels/general/lnInclude \
+    -I$(LIB_SRC)/finiteVolume/lnInclude \
+    -I$(LIB_SRC)/thermophysicalModels/basic/lnInclude \
+    -I$(LIB_SRC)/thermophysicalModels/saturationModels/lnInclude \
+    -I../lh2EOS \
+    -I/opt/coolprop/include
+
+LIB_LIBS = \
+    -lfvModels \
+    -lfluidThermophysicalModels \
+    -lfiniteVolume \
+    -L$(FOAM_USER_LIBBIN) -llh2EOS \
+    -L/opt/coolprop/lib -Wl,-rpath,/opt/coolprop/lib -lCoolProp

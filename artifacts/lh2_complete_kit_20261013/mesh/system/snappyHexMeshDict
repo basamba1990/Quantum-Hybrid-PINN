@@ -1,0 +1,8 @@
+FoamFile { version 2.0; format ascii; class dictionary; object snappyHexMeshDict; }
+castellatedMesh true; snap true; addLayers false;
+geometry { lh2_rounded_tank.stl { type triSurfaceMesh; name tank; } }
+castellatedMeshControls { maxLocalCells 200000; maxGlobalCells 1000000; minRefinementCells 10; maxLoadUnbalance 0.10; nCellsBetweenLevels 3; features (); refinementSurfaces { tank { level (2 3); } }; resolveFeatureAngle 30; refinementRegions {}; locationInMesh (0 0 0); allowFreeStandingZoneFaces true; }
+snapControls { nSmoothPatch 3; tolerance 2.0; nSolveIter 30; nRelaxIter 5; }
+addLayersControls { relativeSizes true; layers {}; expansionRatio 1.0; finalLayerThickness 0.3; minThickness 0.1; nGrow 0; featureAngle 60; nRelaxIter 3; nSmoothSurfaceNormals 1; nSmoothNormals 3; nSmoothThickness 10; maxFaceThicknessRatio 0.5; maxThicknessToMedialRatio 0.3; minMedianAxisAngle 90; nBufferCellsNoExtrude 0; nLayerIter 50; }
+meshQualityControls { #includeEtc "caseDicts/meshQualityDict" }
+mergeTolerance 1e-6;
