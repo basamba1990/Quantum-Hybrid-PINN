@@ -43,7 +43,7 @@ jobs:
 
       - name: Run Python Contract Tests
         run: |
-          python3 -m pip install --disable-pip-version-check --no-input meshio numpy
+          python3 -m pip install --disable-pip-version-check --no-input meshio numpy pytest CoolProp
           python3 -m unittest discover -s tools/tests -p 'test_*.py'
           python3 -m py_compile \
             tools/generate_lh2_vtu_from_pinn.py \
