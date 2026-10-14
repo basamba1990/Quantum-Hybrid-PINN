@@ -44,9 +44,9 @@ MAX_UPLOAD_BYTES = int(os.getenv("CFD_IMPORT_MAX_BYTES", str(50 * 1024 * 1024)))
 # The storage-backed path processes one frame at a time, so it can safely accept
 # multi-frame transient runs without retaining the complete upload in memory.
 # Keep the limit configurable while making it large enough for the production
-# LH2 package (8 frames, approximately 204 MiB total).
+# LH2 source series (37 frames); the separate total-byte limit remains enforced.
 MAX_TOTAL_UPLOAD_BYTES = int(os.getenv("CFD_IMPORT_MAX_TOTAL_BYTES", str(256 * 1024 * 1024)))
-MAX_FILES_PER_IMPORT = int(os.getenv("CFD_IMPORT_MAX_FILES", "32"))
+MAX_FILES_PER_IMPORT = int(os.getenv("CFD_IMPORT_MAX_FILES", "64"))
 _IMPORT_LOCK = asyncio.Lock()
 _ALLOWED_VTU = {".vtu"}
 _VTK_CELL_TYPES = {

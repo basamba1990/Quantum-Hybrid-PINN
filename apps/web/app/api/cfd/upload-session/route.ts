@@ -9,7 +9,7 @@ const BUCKET = (process.env.CFD_ARTIFACT_BUCKET || 'cfd-artifacts').trim()
 const SAFE_NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,180}$/
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 const MAX_BYTES = 50 * 1024 * 1024
-const MAX_FILES = 32
+const MAX_FILES = 64
 
 type FileSpec = { name: string; size: number; contentType?: string }
 

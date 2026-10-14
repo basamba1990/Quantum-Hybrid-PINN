@@ -224,8 +224,22 @@ export default function CFDViewer({ dataset, artifactPresent = false, className,
   };
 
   useEffect(() => {
-    if (!fieldName && fields.length) setFieldName(fields[0]);
+    if (!fields.length) {
+      setFieldName(undefined);
+      return;
+    }
+    setFieldName((current) => current && fields.includes(current) ? current : fields[0]);
   }, [fieldName, fields]);
+
+  useEffect(() => {
+    const firstTime = dataset?.frames[0]?.time;
+    const lastTime = dataset?.frames[dataset.frames.length - 1]?.time;
+    if (firstTime === undefined || lastTime === undefined) {
+      setTime(0);
+      return;
+    }
+    setTime((current) => current < firstTime || current > lastTime ? firstTime : current);
+  }, [dataset]);
 
   useEffect(() => {
     if (!playing || !canAnimate || !dataset) return;
@@ -277,14 +291,15 @@ export default function CFDViewer({ dataset, artifactPresent = false, className,
     </div>
   );
   if (!report?.canRender) return <div className={className} data-cfd-state="rejected">CFD dataset rejected: topology or fields are incompatible with rendering.</div>;
+  const isSurfaceDataset = /(?:surface|patch)/i.test(dataset.meshRevision);
 
   return (
     <section ref={containerRef} className={`overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#050b14] text-slate-100 ${className ?? ""}`} data-cfd-viewer="versioned">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 bg-gradient-to-r from-cyan-950/40 via-slate-950 to-slate-950 px-5 py-4">
         <div>
-          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-300">Volumetric CFD workspace</div>
+          <div className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-300">{isSurfaceDataset ? "Surface CFD workspace" : "Volumetric CFD workspace"}</div>
           <h3 className="mt-1 text-lg font-black tracking-tight text-white">{dataset.meshRevision}</h3>
-          <p className="mt-1 text-xs text-slate-400">Real cell connectivity · solver evidence shown separately</p>
+          <p className="mt-1 text-xs text-slate-400">{isSurfaceDataset ? "Real surface connectivity · solver evidence shown separately" : "Real cell connectivity · solver evidence shown separately"}</p>
         </div>
         <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest">
           <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-300">Render ready</span>
@@ -300,7 +315,7 @@ export default function CFDViewer({ dataset, artifactPresent = false, className,
           </div>
           <div className="relative min-h-[420px] rounded-xl border border-cyan-400/15 bg-[#08111f] p-2">
             <div className="pointer-events-none absolute left-4 top-3 z-10 text-[10px] font-black uppercase tracking-widest text-cyan-200/80">{fieldName ?? "Scalar field"} · t = {time.toFixed(3)} s</div>
-            <canvas ref={canvasRef} className="block min-h-[420px] w-full" aria-label="Volumetric CFD mesh canvas" />
+            <canvas ref={canvasRef} className="block min-h-[420px] w-full" aria-label={isSurfaceDataset ? "Surface CFD mesh canvas" : "Volumetric CFD mesh canvas"} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3">
             <div className="text-[10px] text-slate-500">Evidence status: {report.canClaimValidated ? "complete" : "incomplete; no certification claimed"}</div>
