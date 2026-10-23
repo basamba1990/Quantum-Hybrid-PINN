@@ -10,9 +10,10 @@ import logging
 from typing import Optional, Dict, Any
 from datetime import datetime
 from fastapi import APIRouter, HTTPException, BackgroundTasks
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel
 import httpx
 import torch
+from analysis_submission_contract import AnalysisSubmissionRequest
 from pgd_pinn_hybrid import run_hybrid_simulation
 from scenario_config_truly_operational import get_scenario_physics, validate_scenario_data
 from scenario_engines import SCENARIO_ENGINES, SCENARIO_3D_GENERATORS
@@ -24,33 +25,6 @@ logger = logging.getLogger(__name__)
 # ============================================================================
 # Pydantic Models
 # ============================================================================
-
-class AnalysisSubmissionRequest(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
-    projectId: str = Field(..., alias="project_id")
-    analysisId: str
-    name: str
-    transcription: Optional[str] = None
-    description: Optional[str] = None
-    userId: str
-    scenario_type: Optional[str] = "H2_PIPELINE"
-    scenario_inputs: Optional[Dict[str, Any]] = {}
-
-    @field_validator("projectId")
-    @classmethod
-    def validate_project_id(cls, value: str) -> str:
-        """Reject missing, blank, or malformed project identifiers before queuing."""
-        from uuid import UUID
-
-        normalized = value.strip() if isinstance(value, str) else ""
-        if not normalized:
-            raise ValueError("project_id is required")
-        try:
-            UUID(normalized)
-        except (ValueError, AttributeError, TypeError) as exc:
-            raise ValueError("project_id must be a valid UUID") from exc
-        return normalized
 
 class AnalysisResponse(BaseModel):
     jobId: str
@@ -336,33 +310,34 @@ class AnalysisProcessor:
             t_val, x_val, y_val, z_val, rho_pred, u_pred, v_pred, w_pred, T_pred, scale_dict=pinn_instance.scales
         )
 
-        # Évaluer la conservation des lois
-        # Utiliser la moyenne absolue des résidus comme métrique de validation
+        # Calculer des diagnostics de résidus PINN; ils ne prouvent pas un bilan
+        # global de conservation ni une validation CFD/expérimentale.
         mass_conservation_error = torch.abs(mass_res).mean().item()
         momentum_conservation_error = (torch.abs(mom_x_res).mean() + torch.abs(mom_y_res).mean() + torch.abs(mom_z_res).mean()).item() / 3.0
         energy_conservation_error = torch.abs(energy_res).mean().item()
 
-        # Définir des seuils de tolérance pour la validation industrielle
-        # Ces seuils peuvent être ajustés en fonction des exigences spécifiques de l'industrie
+        # Ces seuils sont heuristiques et ne constituent pas des critères de validation.
         MASS_TOLERANCE = 1e-4
         MOMENTUM_TOLERANCE = 1e-4
         ENERGY_TOLERANCE = 1e-4
 
-        mass_conserved = mass_conservation_error < MASS_TOLERANCE
-        momentum_conserved = momentum_conservation_error < MOMENTUM_TOLERANCE
-        energy_conserved = energy_conservation_error < ENERGY_TOLERANCE
-
-        validation_status = "passed" if (mass_conserved and momentum_conserved and energy_conserved) else "failed"
+        mass_residual_below_heuristic_threshold = mass_conservation_error < MASS_TOLERANCE
+        momentum_residual_below_heuristic_threshold = momentum_conservation_error < MOMENTUM_TOLERANCE
+        energy_residual_below_heuristic_threshold = energy_conservation_error < ENERGY_TOLERANCE
 
         validation = {
-            "validation_status": validation_status,
+            "validation_status": "EXPERIMENTAL_UNVALIDATED",
+            "validation_scope": "PINN residual diagnostics only; no solver, mesh/time-step, global balance, or independent experimental validation",
             "mass_conservation_error": mass_conservation_error,
             "momentum_conservation_error": momentum_conservation_error,
             "energy_conservation_error": energy_conservation_error,
-            "mass_conserved": mass_conserved,
-            "momentum_conserved": momentum_conserved,
-            "energy_conserved": energy_conserved,
-            "overall_physical_coherence": mass_conserved and momentum_conserved and energy_conserved,
+            "mass_residual_below_heuristic_threshold": mass_residual_below_heuristic_threshold,
+            "momentum_residual_below_heuristic_threshold": momentum_residual_below_heuristic_threshold,
+            "energy_residual_below_heuristic_threshold": energy_residual_below_heuristic_threshold,
+            "mass_conserved": None,
+            "momentum_conserved": None,
+            "energy_conserved": None,
+            "overall_physical_coherence": None,
             "pinn_residual_norm": pinn_results["residual_norm"]
         }
         return validation

@@ -44,11 +44,11 @@ export default function NewProjectPage() {
     pinn: PinnTrainingProfile
   }>({
     defaultValues: {
-      scenario: 'LH2_INTERNAL_TRANSIENT',
-      solver: 'OpenFOAM_THERMO_COMPRESSIBLE_CANDIDATE',
-      hydrogenForm: 'PARAHYDROGEN_PENDING_APPROVAL',
-      temperatureK: '20.28',
-      pressureBar: '1.01325',
+      scenario: '',
+      solver: '',
+      hydrogenForm: '',
+      temperatureK: '',
+      pressureBar: '',
       heatFluxInitialWm2: '',
       heatFluxFinalWm2: '',
       heatFluxDurationS: '',
@@ -111,6 +111,17 @@ export default function NewProjectPage() {
     
     try {
       const isArtifactDemo = formData.scenario === 'LH2_TANK_THERMO_MULTIPHASE_V1' || formData.scenario === 'PCCV_TRANSIENT_THERMO_V1'
+      const referenceTemperatureK = Number(formData.temperatureK)
+      const referencePressureBar = Number(formData.pressureBar)
+      const hasApprovedHydrogenForm = Boolean(formData.hydrogenForm) && !formData.hydrogenForm.endsWith('_PENDING_APPROVAL')
+      const canStartAnalysis = !isArtifactDemo
+        && Boolean(formData.scenario)
+        && Boolean(formData.solver)
+        && hasApprovedHydrogenForm
+        && Number.isFinite(referenceTemperatureK)
+        && referenceTemperatureK > 0
+        && Number.isFinite(referencePressureBar)
+        && referencePressureBar > 0
       const { data: { user }, error: authError } = await supabase.auth.getUser()
       if (authError || !user) {
         throw new Error("Session expired or user not found. Please sign in again.")
@@ -183,11 +194,14 @@ export default function NewProjectPage() {
 
       if (newProject) {
         await persistPinnProfile(newProject.id, parsedPinn.data, user.id)
-        toast.success('Simulation nexus initialized')
+        toast.success('Project draft created')
+        if (!canStartAnalysis) {
+          toast.info('Saved as draft; analysis not started. Select documented inputs and an approved hydrogen composition first.')
+        }
         
         // En mode industriel, nous déclenchons automatiquement l'analyse physique 
         // si une transcription ou des paramètres sont fournis
-        if (!isArtifactDemo && (formData.transcription || parsedPinn.data)) {
+        if (canStartAnalysis) {
           // Create an analysis entry first
           const { data: newAnalysis, error: analysisError } = await supabase
             .from('analyses')
@@ -350,7 +364,8 @@ export default function NewProjectPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2 sm:col-span-2">
                 <label htmlFor="scenario" className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Scenario</label>
-                <select id="scenario" {...register('scenario')} className="w-full border border-white/10 bg-slate-950/60 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                <select id="scenario" required {...register('scenario', { required: 'Select a scenario.' })} className="w-full border border-white/10 bg-slate-950/60 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                  <option value="" disabled>Select a documented scenario…</option>
                   <option value="LH2_TANK_THERMO_MULTIPHASE_V1">LH2 · 50 L tank VOF multiphase reference case</option>
                   <option value="PCCV_TRANSIENT_THERMO_V1">PCCV · five-way moving-valve transient case</option>
                   <option value="LH2_INTERNAL_TRANSIENT">LH2 · internal transient + wall heat transfer</option>
@@ -359,14 +374,16 @@ export default function NewProjectPage() {
               </div>
               <div className="space-y-2 sm:col-span-2">
                 <label htmlFor="solver" className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Solver contract</label>
-                <select id="solver" {...register('solver')} className="w-full border border-white/10 bg-slate-950/60 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                <select id="solver" required {...register('solver', { required: 'Select a solver contract.' })} className="w-full border border-white/10 bg-slate-950/60 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                  <option value="" disabled>Select a solver contract…</option>
                   <option value="OpenFOAM_THERMO_COMPRESSIBLE_CANDIDATE">OpenFOAM · thermo-compressible candidate</option>
                   <option value="SU2_COMPRESSIBLE_ALTERNATIVE">SU2 · compressible alternative</option>
                 </select>
               </div>
               <div className="space-y-2">
                 <label htmlFor="hydrogenForm" className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">H₂ form</label>
-                <select id="hydrogenForm" {...register('hydrogenForm')} className="w-full border border-white/10 bg-slate-950/60 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                <select id="hydrogenForm" required {...register('hydrogenForm', { required: 'Select a hydrogen form; pending approval will create a draft only.' })} className="w-full border border-white/10 bg-slate-950/60 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                  <option value="" disabled>Select a documented hydrogen form…</option>
                   <option value="PARAHYDROGEN_PENDING_APPROVAL">Parahydrogen · pending approval</option>
                   <option value="NORMAL_HYDROGEN_PENDING_APPROVAL">Normal hydrogen · pending approval</option>
                   <option value="ORTHOHYDROGEN_PENDING_APPROVAL">Orthohydrogen · pending approval</option>
@@ -374,11 +391,11 @@ export default function NewProjectPage() {
               </div>
               <div className="space-y-2">
                 <label htmlFor="temperatureK" className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Reference T (K)</label>
-                <input id="temperatureK" type="number" step="0.01" {...register('temperatureK')} className="w-full border border-white/10 bg-white/5 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+                <input id="temperatureK" type="number" min="0" step="any" required {...register('temperatureK', { required: 'Enter a documented temperature in kelvin.', validate: (value) => Number.isFinite(Number(value)) && Number(value) > 0 || 'Temperature must be finite and greater than zero.' })} className="w-full border border-white/10 bg-white/5 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
               </div>
               <div className="space-y-2">
                 <label htmlFor="pressureBar" className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-1">Reference p (bar)</label>
-                <input id="pressureBar" type="number" step="0.00001" {...register('pressureBar')} className="w-full border border-white/10 bg-white/5 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+                <input id="pressureBar" type="number" min="0" step="any" required {...register('pressureBar', { required: 'Enter a documented pressure in bar.', validate: (value) => Number.isFinite(Number(value)) && Number(value) > 0 || 'Pressure must be finite and greater than zero.' })} className="w-full border border-white/10 bg-white/5 rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
               </div>
               <div className="sm:col-span-2 rounded-2xl border border-blue-500/20 bg-blue-500/5 p-4 space-y-3">
                 <div>
