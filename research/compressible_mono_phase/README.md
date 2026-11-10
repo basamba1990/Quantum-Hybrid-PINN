@@ -35,6 +35,36 @@ python3 validation/validate_sod.py
 
 Le contrôle vérifie la positivité de `rho`, `p` et `E`, l’absence de valeurs non finies, l’existence d’un choc/gradient et les variations relatives de masse/énergie enregistrées.
 
+## Variante couplée visqueuse-conductive
+
+Le fichier `src/sod_hll_viscous.f90` conserve le flux convectif HLL et ajoute, à chaque face, la correction :
+
+```text
+F_total = F_HLL - F_dissipatif
+F_dissipatif = (0, tau, tau*u_face - q)
+tau = 2 mu (u_R-u_L)/dx
+q = -k (T_R-T_L)/dx
+```
+
+Ainsi les composantes utilisées sont bien :
+
+```text
+F_momentum = F_convective - tau
+F_energy   = F_convective - tau*u_face + q
+```
+
+Pour ce test gaz parfait, la température est calculée par `T=p/(rho R)`, avec `mu=1e-5 Pa s`, `k=0.02 W/(m K)` et `R=287 J/(kg K)`. Les sorties sont isolées dans `results_viscous/`.
+
+Exécution et contrôle :
+
+```bash
+gfortran -std=f2008 -Wall -Wextra -O2 src/sod_hll_viscous.f90 -o sod_hll_viscous
+./sod_hll_viscous
+python3 validation/validate_viscous_sod.py
+```
+
+Le cas couplé conserve la masse et l’énergie à l’erreur machine près et maintient `rho`, `p` et `E` positifs. Les tests Poiseuille et conduction 1D du répertoire `../viscous_conduction/` restent exécutés séparément comme contrôles analytiques des deux opérateurs.
+
 ## Limites
 
-Ce palier est mono-phase et inviscide. Il ne contient pas encore : viscosité `τ`, conduction `q`, parois, turbulence, EOS hydrogène, interface LH₂/GH₂, transfert de masse ou AMR. Il vérifie d’abord la structure conservative `rho`, `rho*u`, `rho*E` avant toute complexité thermophysique.
+Cette variante reste un cas mono-phase gaz parfait 1D. Elle ne contient pas encore l’EOS hydrogène dans le flux conservatif, les parois multidimensionnelles, la turbulence, l’interface LH₂/GH₂, le transfert de masse ou l’AMR. L’interface ParaHydrogen mono-phase est testée séparément dans `../hydrogen_eos_general/`; son couplage dans ce solveur nécessitera l’inversion cohérente `e(rho,T) -> T(rho,e)` avant d’être activé.
