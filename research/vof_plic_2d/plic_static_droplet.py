@@ -63,6 +63,10 @@ frames=[]
 for frame in range(3):
     name=write_vtk(frame)
     frames.append({'frame':frame,'time_s':0.0,'source':name,'fields':['alpha_liquid','plic_normal_x','plic_normal_y','curvature_1_m','pressure_Pa']})
+    fig,ax=plt.subplots(figsize=(5,4)); im=ax.imshow(alpha,origin='lower',extent=[0,1,0,1],vmin=0,vmax=1)
+    ax.contour(X,Y,dist,[R],colors='white'); ax.set_title(f'VOF PLIC frame {frame}, t=0 s')
+    ax.set_xlabel('x [m]'); ax.set_ylabel('y [m]'); fig.colorbar(im,ax=ax,label='alpha_liquid [-]')
+    fig.tight_layout(); fig.savefig(out/f'frame_{frame:04d}.png',dpi=150); plt.close(fig)
 # CSV of mixed cells / PLIC offsets.
 with (out/'plic_mixed_cells.csv').open('w',newline='') as f:
     w=csv.writer(f); w.writerow(['i','j','x_m','y_m','alpha_liquid','normal_x','normal_y','plic_c_cell_m'])
