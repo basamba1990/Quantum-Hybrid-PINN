@@ -1,0 +1,79 @@
+{
+  "model": "2D VOF PLIC geometric verification; no phase change",
+  "grid": {
+    "N": 128,
+    "dx_m": 0.0078125,
+    "domain_m": [
+      1.0,
+      1.0
+    ]
+  },
+  "droplet": {
+    "center_m": [
+      0.5,
+      0.5
+    ],
+    "radius_m": 0.22,
+    "sigma_N_m": 0.002,
+    "p_out_Pa": 100000.0,
+    "p_liquid_Pa": 100000.0090909091,
+    "laplace_jump_Pa": 0.00909090909090909
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "source": "frame_0000.vtk",
+      "fields": [
+        "alpha_liquid",
+        "plic_normal_x",
+        "plic_normal_y",
+        "curvature_1_m",
+        "pressure_Pa"
+      ]
+    },
+    {
+      "frame": 1,
+      "time_s": 0.0,
+      "source": "frame_0001.vtk",
+      "fields": [
+        "alpha_liquid",
+        "plic_normal_x",
+        "plic_normal_y",
+        "curvature_1_m",
+        "pressure_Pa"
+      ]
+    },
+    {
+      "frame": 2,
+      "time_s": 0.0,
+      "source": "frame_0002.vtk",
+      "fields": [
+        "alpha_liquid",
+        "plic_normal_x",
+        "plic_normal_y",
+        "curvature_1_m",
+        "pressure_Pa"
+      ]
+    }
+  ],
+  "fields": {
+    "alpha_liquid": "volume fraction [-]",
+    "curvature_1_m": "1/m",
+    "pressure_Pa": "Pa"
+  },
+  "checks": {
+    "plic_mixed_cells": 204,
+    "plic_max_fraction_error": 0.0009765625,
+    "normal_max_error_band": 0.0001676099307229514,
+    "curvature_mean_error_band": 0.1180068160496896,
+    "curvature_exact_1_over_R_1_m": 4.545454545454546,
+    "laplace_relative_error": 0.0
+  },
+  "limitations": [
+    "geometric/static verification, not a dynamic Navier-Stokes solver",
+    "no Schrage/Hertz-Knudsen source",
+    "no multidimensional compressible two-fluid coupling",
+    "no AMR or turbulence"
+  ]
+}
