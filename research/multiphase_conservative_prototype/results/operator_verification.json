@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "vof": {
+    "method": "1D conservative upwind alpha transport",
+    "mass_initial": 0.35000000000000003,
+    "mass_final": 0.35000000000000003,
+    "relative_change": 0.0,
+    "bounds": true
+  },
+  "mass_transfer": {
+    "convention": "mdot_lv > 0 liquid -> vapor",
+    "law": "prescribed test source; not a physical LH2/GH2 closure",
+    "total_conserved": true,
+    "nonnegative": true
+  },
+  "turbulence": {
+    "model": "RANS mixing-length eddy viscosity",
+    "mu_t_nonnegative": true
+  },
+  "amr": {
+    "indicator": "density gradient",
+    "marked_cells": 2,
+    "refinement": "split extensive mass equally",
+    "conservative": true,
+    "positive": true
+  },
+  "not_implemented": [
+    "thermodynamic LH2/GH2 phase-change law",
+    "curvature and surface tension in multidimensional VOF",
+    "coupled compressible two-fluid momentum/energy",
+    "AMR coarsening with refluxing"
+  ]
+}

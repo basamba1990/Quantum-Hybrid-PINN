@@ -1,0 +1,288 @@
+{
+  "model": "1D conjugate fluid-solid conduction",
+  "interface": "single conservative heat flux, equal and opposite updates",
+  "wall_velocity_bc": "u_wall=0",
+  "outer_boundaries": "adiabatic",
+  "frames": [
+    {
+      "frame": 0,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 400.0,
+      "csv": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 400.0,
+      "csv": "frame_0001.csv"
+    },
+    {
+      "frame": 2,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 400.0,
+      "csv": "frame_0002.csv"
+    },
+    {
+      "frame": 3,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 400.0,
+      "csv": "frame_0003.csv"
+    },
+    {
+      "frame": 4,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 400.0,
+      "csv": "frame_0004.csv"
+    },
+    {
+      "frame": 5,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 400.0,
+      "csv": "frame_0005.csv"
+    },
+    {
+      "frame": 6,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 400.0,
+      "csv": "frame_0006.csv"
+    },
+    {
+      "frame": 7,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99999999999955,
+      "csv": "frame_0007.csv"
+    },
+    {
+      "frame": 8,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99999999999113,
+      "csv": "frame_0008.csv"
+    },
+    {
+      "frame": 9,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999999998789,
+      "csv": "frame_0009.csv"
+    },
+    {
+      "frame": 10,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999999989642,
+      "csv": "frame_0010.csv"
+    },
+    {
+      "frame": 11,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999999937959,
+      "csv": "frame_0011.csv"
+    },
+    {
+      "frame": 12,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999999717442,
+      "csv": "frame_0012.csv"
+    },
+    {
+      "frame": 13,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999998962275,
+      "csv": "frame_0013.csv"
+    },
+    {
+      "frame": 14,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99999967914727,
+      "csv": "frame_0014.csv"
+    },
+    {
+      "frame": 15,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999991374535,
+      "csv": "frame_0015.csv"
+    },
+    {
+      "frame": 16,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999979336028,
+      "csv": "frame_0016.csv"
+    },
+    {
+      "frame": 17,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999955030408,
+      "csv": "frame_0017.csv"
+    },
+    {
+      "frame": 18,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999909746449,
+      "csv": "frame_0018.csv"
+    },
+    {
+      "frame": 19,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99998309159764,
+      "csv": "frame_0019.csv"
+    },
+    {
+      "frame": 20,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999701402476,
+      "csv": "frame_0020.csv"
+    },
+    {
+      "frame": 21,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9999498933916,
+      "csv": "frame_0021.csv"
+    },
+    {
+      "frame": 22,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99991957254286,
+      "csv": "frame_0022.csv"
+    },
+    {
+      "frame": 23,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99987583159395,
+      "csv": "frame_0023.csv"
+    },
+    {
+      "frame": 24,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9998147622361,
+      "csv": "frame_0024.csv"
+    },
+    {
+      "frame": 25,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99973191979456,
+      "csv": "frame_0025.csv"
+    },
+    {
+      "frame": 26,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99962236689237,
+      "csv": "frame_0026.csv"
+    },
+    {
+      "frame": 27,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99948073159294,
+      "csv": "frame_0027.csv"
+    },
+    {
+      "frame": 28,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99930127632115,
+      "csv": "frame_0028.csv"
+    },
+    {
+      "frame": 29,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99907797386277,
+      "csv": "frame_0029.csv"
+    },
+    {
+      "frame": 30,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9988045869817,
+      "csv": "frame_0030.csv"
+    },
+    {
+      "frame": 31,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9984747486052,
+      "csv": "frame_0031.csv"
+    },
+    {
+      "frame": 32,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9980820400113,
+      "csv": "frame_0032.csv"
+    },
+    {
+      "frame": 33,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99762006498025,
+      "csv": "frame_0033.csv"
+    },
+    {
+      "frame": 34,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.9970825183749,
+      "csv": "frame_0034.csv"
+    },
+    {
+      "frame": 35,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.996463248086,
+      "csv": "frame_0035.csv"
+    },
+    {
+      "frame": 36,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.995756309687,
+      "csv": "frame_0036.csv"
+    },
+    {
+      "frame": 37,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99495601349423,
+      "csv": "frame_0037.csv"
+    },
+    {
+      "frame": 38,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99405696400805,
+      "csv": "frame_0038.csv"
+    },
+    {
+      "frame": 39,
+      "cells": 120,
+      "T_min_K": 300.0,
+      "T_max_K": 399.99360727149855,
+      "csv": "frame_0039.csv"
+    }
+  ]
+}
