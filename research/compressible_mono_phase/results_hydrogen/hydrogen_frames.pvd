@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<VTKFile type="Collection" version="0.1" byte_order="LittleEndian"><Collection>
+ <DataSet timestep="0.0000000000000000e+00" group="" part="0" file="frame_0000.vtk"/>
+ <DataSet timestep="2.9109292689797338e-05" group="" part="0" file="frame_0001.vtk"/>
+ <DataSet timestep="5.6101954381810658e-05" group="" part="0" file="frame_0002.vtk"/>
+ <DataSet timestep="8.2834626165846225e-05" group="" part="0" file="frame_0003.vtk"/>
+ <DataSet timestep="1.0938868213961956e-04" group="" part="0" file="frame_0004.vtk"/>
+ <DataSet timestep="1.3582389449279272e-04" group="" part="0" file="frame_0005.vtk"/>
+ <DataSet timestep="1.6218492819103364e-04" group="" part="0" file="frame_0006.vtk"/>
+ <DataSet timestep="1.8849411541934478e-04" group="" part="0" file="frame_0007.vtk"/>
+ <DataSet timestep="2.0000000000000001e-04" group="" part="0" file="frame_0008.vtk"/>
+</Collection></VTKFile>

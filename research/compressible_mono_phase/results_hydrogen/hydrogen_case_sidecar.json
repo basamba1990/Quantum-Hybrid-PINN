@@ -1,0 +1,98 @@
+{
+  "model": "1D HLL + viscous/conductive face flux + ParaHydrogen mono-phase table",
+  "eos_inversion": "e(rho,T) -> T(rho,e) by mono-phase bracket and bisection",
+  "biphase_policy": "reject phase_code=2",
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "csv": "frame_0000.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 1,
+      "time_s": 2.9109292689797338e-05,
+      "csv": "frame_0001.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 2,
+      "time_s": 5.610195438181066e-05,
+      "csv": "frame_0002.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 3,
+      "time_s": 8.283462616584622e-05,
+      "csv": "frame_0003.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 4,
+      "time_s": 0.00010938868213961956,
+      "csv": "frame_0004.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 5,
+      "time_s": 0.00013582389449279272,
+      "csv": "frame_0005.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 6,
+      "time_s": 0.00016218492819103364,
+      "csv": "frame_0006.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 7,
+      "time_s": 0.00018849411541934478,
+      "csv": "frame_0007.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    },
+    {
+      "frame": 8,
+      "time_s": 0.0002,
+      "csv": "frame_0008.csv",
+      "cells": 200,
+      "rho_min": 0.05,
+      "rho_max": 0.1,
+      "T_min": 19.999999999999993,
+      "T_max": 24.999999999999993
+    }
+  ],
+  "validation": {}
+}

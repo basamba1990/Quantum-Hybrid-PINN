@@ -67,4 +67,24 @@ Le cas couplé conserve la masse et l’énergie à l’erreur machine près et 
 
 ## Limites
 
-Cette variante reste un cas mono-phase gaz parfait 1D. Elle ne contient pas encore l’EOS hydrogène dans le flux conservatif, les parois multidimensionnelles, la turbulence, l’interface LH₂/GH₂, le transfert de masse ou l’AMR. L’interface ParaHydrogen mono-phase est testée séparément dans `../hydrogen_eos_general/`; son couplage dans ce solveur nécessitera l’inversion cohérente `e(rho,T) -> T(rho,e)` avant d’être activé.
+La variante `sod_hll_viscous.f90` reste le cas mono-phase gaz parfait 1D. Elle ne contient pas les parois multidimensionnelles, la turbulence, l’interface LH₂/GH₂, le transfert de masse ou l’AMR. La variante `sod_hll_hydrogen.f90` ci-dessous active séparément l’EOS ParaHydrogen mono-phase avec inversion conservative.
+
+## Cas ParaHydrogen couplé
+
+Le fichier `src/sod_hll_hydrogen.f90` active cette inversion. Pour chaque cellule conservative, il calcule `e = E/rho-u²/2`, cherche un intervalle de température dont les deux bornes sont dans la même région mono-phase, puis effectue une dichotomie pour obtenir `T(rho,e)`. Toute cellule classée `phase_code=2` est refusée par arrêt explicite. Les propriétés `p`, `Cp`, `k` et `mu` sont ensuite relues dans la table ParaHydrogen.
+
+Le cas court est volontairement terminé avant l’arrivée des ondes aux frontières ouvertes afin que le bilan fermé soit vérifiable :
+
+```bash
+gfortran -std=f2008 -ffree-line-length-none -Wall -Wextra -O2 \
+  ../hydrogen_eos_general/eos_table.f90 \
+  ../hydrogen_eos_general/hydrogen_state.f90 \
+  src/sod_hll_hydrogen.f90 -o sod_hll_hydrogen
+./sod_hll_hydrogen
+python3 visualize_hydrogen_case.py
+python3 validation/validate_hydrogen_case.py
+```
+
+Le répertoire `results_hydrogen/` contient 9 frames CSV, 9 frames VTK, `hydrogen_frames.pvd` pour ParaView, `frame_times.csv`, le sidecar `hydrogen_case_sidecar.json`, les métadonnées et deux PNG de contrôle.
+
+Le cas validé donne une variation relative de masse de `9.25e-16` et d’énergie de `3.52e-15`, sans cellule biphasique.
