@@ -1,0 +1,4 @@
+case,T_interface_K,p_sat_Pa,p_vapor_Pa,sigma_evap,sigma_cond,mdot_kg_m2_s,q_latent_W_m2,sign_convention
+equilibrium,20.277,101497.71951487503,101497.71951487503,1.0,1.0,0.0,0.0,positive liquid -> vapor
+evaporation,20.277,101497.71951487503,91347.94756338753,1.0,1.0,28.00333403881547,12490610.144334747,positive liquid -> vapor
+condensation,20.277,101497.71951487503,111647.49146636254,1.0,1.0,-28.003334038815424,-12490610.144334726,positive liquid -> vapor

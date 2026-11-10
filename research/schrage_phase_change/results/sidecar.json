@@ -1,0 +1,65 @@
+{
+  "model": "Hertz-Knudsen-Schrage isolated interface flux",
+  "fluid": "ParaHydrogen",
+  "T_interface_K": 20.277,
+  "p_sat_Pa": 101497.71951487503,
+  "h_fg_J_kg": 446040.1081893138,
+  "molar_mass_kg_mol": 0.00201588,
+  "sigma_evap": 1.0,
+  "sigma_cond": 1.0,
+  "convention": "mdot > 0 liquid to vapor",
+  "equation": "2/(2-sigma_cond)*sqrt(MW/(2*pi*Ru))*(sigma_evap*psat(Tliq)/sqrt(Tliq)-sigma_cond*pvap/sqrt(Tvap))",
+  "cases": [
+    {
+      "case": "equilibrium",
+      "T_interface_K": 20.277,
+      "p_sat_Pa": 101497.71951487503,
+      "p_vapor_Pa": 101497.71951487503,
+      "sigma_evap": 1.0,
+      "sigma_cond": 1.0,
+      "mdot_kg_m2_s": 0.0,
+      "q_latent_W_m2": 0.0,
+      "sign_convention": "positive liquid -> vapor"
+    },
+    {
+      "case": "evaporation",
+      "T_interface_K": 20.277,
+      "p_sat_Pa": 101497.71951487503,
+      "p_vapor_Pa": 91347.94756338753,
+      "sigma_evap": 1.0,
+      "sigma_cond": 1.0,
+      "mdot_kg_m2_s": 28.00333403881547,
+      "q_latent_W_m2": 12490610.144334747,
+      "sign_convention": "positive liquid -> vapor"
+    },
+    {
+      "case": "condensation",
+      "T_interface_K": 20.277,
+      "p_sat_Pa": 101497.71951487503,
+      "p_vapor_Pa": 111647.49146636254,
+      "sigma_evap": 1.0,
+      "sigma_cond": 1.0,
+      "mdot_kg_m2_s": -28.003334038815424,
+      "q_latent_W_m2": -12490610.144334726,
+      "sign_convention": "positive liquid -> vapor"
+    }
+  ],
+  "sources": [
+    "https://ntrs.nasa.gov/api/citations/20170008827/downloads/20170008827.pdf",
+    "https://dspace.mit.edu/entities/publication/2d6d46e2-778d-4fad-8bde-0566bee2052f"
+  ],
+  "limitations": [
+    "accommodation coefficients are explicit test parameters, not a hydrogen validation measurement",
+    "Schrage supplies mass flux only; latent heat coupling must be added consistently",
+    "no VOF source localization or compressible solver coupling in this test"
+  ],
+  "source_coupling": {
+    "csv": "phase_source_frames.csv",
+    "plot": "phase_source_coupling.png",
+    "area_m2": 0.0001,
+    "dt_s": 0.001,
+    "mass_conservation_abs_kg": 6.938893903907228e-17,
+    "energy_conservation_abs_J": 0.0,
+    "energy_convention": "liquid and vapor enthalpy updates plus explicit latent reservoir"
+  }
+}
