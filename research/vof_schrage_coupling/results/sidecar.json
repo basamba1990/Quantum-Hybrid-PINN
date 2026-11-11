@@ -1,0 +1,270 @@
+{
+  "model": "2D VOF\u2013Schrage conservative source prototype",
+  "grid": {
+    "N": 48,
+    "dx_m": 0.020833333333333332,
+    "dt_s": 0.0002,
+    "steps": 80
+  },
+  "advection": {
+    "velocity_m_s": [
+      0.12,
+      0.0
+    ],
+    "scheme": "periodic conservative upwind advection of phase masses"
+  },
+  "interface": {
+    "localization": "mixed cells only; interface length proxy |grad(alpha)|*dx^2",
+    "temperature": "fixed common interface test temperature T0=20.277 K",
+    "normal": "gradient(alpha), recorded for localization"
+  },
+  "schrage": {
+    "sigma_evap": 1.0,
+    "sigma_cond": 1.0,
+    "p_vapor_Pa": 101396.22179536015,
+    "p_sat_Pa": 101497.71951487503,
+    "sign": "positive liquid to vapor"
+  },
+  "eos": {
+    "fluid": "ParaHydrogen",
+    "rho_liquid_kg_m3": 70.82152807847042,
+    "rho_vapor_initial_kg_m3": 1.3406634137675204,
+    "h_liquid_J_kg": 57.55713645022238,
+    "h_vapor_J_kg": 446097.665325764,
+    "h_fg_J_kg": 446040.1081893138
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "source": "frame_0000.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 1,
+      "time_s": 0.002,
+      "source": "frame_0001.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 2,
+      "time_s": 0.004,
+      "source": "frame_0002.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 3,
+      "time_s": 0.006,
+      "source": "frame_0003.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 4,
+      "time_s": 0.008,
+      "source": "frame_0004.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 5,
+      "time_s": 0.01,
+      "source": "frame_0005.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 6,
+      "time_s": 0.012,
+      "source": "frame_0006.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 7,
+      "time_s": 0.014,
+      "source": "frame_0007.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    },
+    {
+      "frame": 8,
+      "time_s": 0.016,
+      "source": "frame_0008.csv",
+      "fields": [
+        "alpha_liquid",
+        "rho_kg_m3",
+        "T_K",
+        "E_fluid_J_m3",
+        "E_total_bookkeeping_J_m3",
+        "mdot_kg_m2_s",
+        "interface_length_m"
+      ],
+      "units": {
+        "alpha_liquid": "1",
+        "rho_kg_m3": "kg/m3",
+        "T_K": "K",
+        "E_fluid_J_m3": "J/m3",
+        "E_total_bookkeeping_J_m3": "J/m3",
+        "mdot_kg_m2_s": "kg/m2/s",
+        "interface_length_m": "m"
+      }
+    }
+  ],
+  "checks": {
+    "alpha_min": 3.2532480765554265e-29,
+    "alpha_max": 0.9999940548532497,
+    "rho_min_kg_m3": 1.3406634137675204,
+    "T_min_K": 20.277,
+    "mass_initial_kg": 8.414905096028033,
+    "mass_final_kg": 8.414905096028033,
+    "mass_relative_change": 0.0,
+    "energy_initial_J": 537589.2669792667,
+    "energy_final_J": 537589.2669792667,
+    "energy_relative_change": 0.0
+  },
+  "not_validated": [
+    "experimental LH2 comparison with uncertainty",
+    "compressible momentum/energy flux coupling",
+    "exact PLIC polygon flux reconstruction after deformation",
+    "CSF surface tension force",
+    "RANS/LES",
+    "hierarchical AMR and reflux"
+  ],
+  "visualizations": {
+    "frames_pvd": "frames.pvd",
+    "individual_png": 9,
+    "contact_sheet": "contact_sheet.png"
+  }
+}
