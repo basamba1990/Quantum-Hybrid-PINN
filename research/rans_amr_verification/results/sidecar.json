@@ -1,0 +1,30 @@
+{
+  "rans": {
+    "model": "standalone 1D eddy-viscosity k-epsilon verification",
+    "Cmu": 0.09,
+    "C1": 1.44,
+    "C2": 1.92,
+    "k_min": 0.010046310850383806,
+    "epsilon_min": 0.0010078573029763192,
+    "steps": 100
+  },
+  "amr": {
+    "levels": 2,
+    "marked_cells": [
+      3,
+      4
+    ],
+    "coarse_sum": 12.0,
+    "fine_sum": 12.0,
+    "transfer_error": 0.0,
+    "reflux_coarse_flux": 1.2,
+    "reflux_fine_average": 1.2,
+    "reflux_error": 0.0,
+    "coalescence_restriction_error": 0.0
+  },
+  "limitations": [
+    "RANS closure is not coupled to the compressible VOF solver",
+    "AMR test uses scalar cell averages, not full rho/rhoU/rhoE/alpha reflux",
+    "no experimental LH2 comparison"
+  ]
+}
