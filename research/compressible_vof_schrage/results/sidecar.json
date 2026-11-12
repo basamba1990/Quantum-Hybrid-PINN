@@ -1,0 +1,61 @@
+{
+  "model": "2D coupled compressible VOF\u2013PLIC\u2013Schrage prototype",
+  "equations": "HLL compressible Euler + Fourier conduction + CSF momentum source + Schrage mass/enthalpy source",
+  "grid": {
+    "N": 24,
+    "dx_m": 0.041666666666666664,
+    "dt_s": 1e-06,
+    "steps": 8
+  },
+  "eos": {
+    "fluid": "ParaHydrogen properties for phase reference; compressible pressure closure in this prototype is ideal-gas gamma/R"
+  },
+  "checks": {
+    "mass_initial_kg": 8.578253483007405,
+    "mass_final_kg": 8.578253483007405,
+    "mass_relative_change": 0.0,
+    "energy_initial_J": 1793544.241913638,
+    "energy_final_J": 1793544.2419261192,
+    "energy_relative_change": 6.958913637052239e-12,
+    "rho_min_kg_m3": 1.3406634137675204,
+    "p_min_Pa": 112122.55039421016,
+    "T_min_K": 19.08346114015919,
+    "alpha_min": 0.0,
+    "alpha_max": 1.0,
+    "max_csf_N_m3": 0.6952935059634006,
+    "temperature_limiter_cells": 0
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "time_s": 2e-06,
+      "file": "frame_0001.csv"
+    },
+    {
+      "frame": 2,
+      "time_s": 4e-06,
+      "file": "frame_0002.csv"
+    },
+    {
+      "frame": 3,
+      "time_s": 6e-06,
+      "file": "frame_0003.csv"
+    },
+    {
+      "frame": 4,
+      "time_s": 8e-06,
+      "file": "frame_0004.csv"
+    }
+  ],
+  "not_validated": [
+    "real-fluid two-phase p(rho,T) closure across coexistence",
+    "RANS/LES",
+    "hierarchical AMR/coalescence/reflux",
+    "experimental LH2 uncertainty comparison"
+  ]
+}
