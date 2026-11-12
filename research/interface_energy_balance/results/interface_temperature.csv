@@ -1,0 +1,2 @@
+T_interface_K,T_liquid_bulk_K,T_vapor_bulk_K,p_vapor_Pa,k_liquid_W_mK,k_vapor_W_mK,delta_liquid_m,delta_vapor_m,mdot_kg_m2_s,q_liquid_to_interface_W_m2,q_interface_to_vapor_W_m2,mdot_hfg_W_m2,residual_W_m2
+20.273622408560463,20.3,20.25,101396.22179536015,0.10064736544623006,0.016707751643727214,0.001,0.001,5.066989181038281e-06,2.654835085206474,0.39467733545487604,2.260157721620784,2.8130814122562242e-08

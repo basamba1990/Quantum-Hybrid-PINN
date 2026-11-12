@@ -1,0 +1,26 @@
+{
+  "model": "local interfacial energy balance",
+  "fluid": "ParaHydrogen",
+  "equation": "k_l(T_l_bulk-T_i)/delta_l - k_v(T_i-T_v_bulk)/delta_v - mdot(T_i) h_fg(T_i) = 0",
+  "solution": {
+    "T_interface_K": 20.273622408560463,
+    "T_liquid_bulk_K": 20.3,
+    "T_vapor_bulk_K": 20.25,
+    "p_vapor_Pa": 101396.22179536015,
+    "k_liquid_W_mK": 0.10064736544623006,
+    "k_vapor_W_mK": 0.016707751643727214,
+    "delta_liquid_m": 0.001,
+    "delta_vapor_m": 0.001,
+    "mdot_kg_m2_s": 5.066989181038281e-06,
+    "q_liquid_to_interface_W_m2": 2.654835085206474,
+    "q_interface_to_vapor_W_m2": 0.39467733545487604,
+    "mdot_hfg_W_m2": 2.260157721620784,
+    "residual_W_m2": 2.8130814122562242e-08
+  },
+  "properties_source": "CoolProp ParaHydrogen saturation backend",
+  "limitations": [
+    "bulk-to-interface gradients are prescribed by delta_l and delta_v",
+    "no compressible energy equation or wall conduction",
+    "accommodation coefficients are not calibrated here"
+  ]
+}

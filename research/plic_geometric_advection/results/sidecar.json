@@ -1,0 +1,66 @@
+{
+  "model": "2D geometric PLIC advection",
+  "grid": {
+    "N": 64,
+    "dx_m": 0.015625,
+    "dt_s": 0.015625,
+    "steps": 30
+  },
+  "velocity_m_s": [
+    0.2,
+    0.11
+  ],
+  "reconstruction": "Youngs gradient normal + exact area bisection in square",
+  "flux": "polygon clipping of PLIC liquid polygon by swept face strip",
+  "periodic": true,
+  "frames": [
+    {
+      "step": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "step": 5,
+      "time_s": 0.078125,
+      "file": "frame_0001.csv"
+    },
+    {
+      "step": 10,
+      "time_s": 0.15625,
+      "file": "frame_0002.csv"
+    },
+    {
+      "step": 15,
+      "time_s": 0.234375,
+      "file": "frame_0003.csv"
+    },
+    {
+      "step": 20,
+      "time_s": 0.3125,
+      "file": "frame_0004.csv"
+    },
+    {
+      "step": 25,
+      "time_s": 0.390625,
+      "file": "frame_0005.csv"
+    },
+    {
+      "step": 30,
+      "time_s": 0.46875,
+      "file": "frame_0006.csv"
+    }
+  ],
+  "checks": {
+    "mass_initial_cells": 329.41259765625,
+    "mass_final_cells": 329.41259765625,
+    "max_abs_mass_error_cells": 5.684341886080802e-14,
+    "alpha_min": 0.0,
+    "alpha_max": 0.9121071343996583,
+    "bounded": true
+  },
+  "limitations": [
+    "normal accuracy is gradient-based",
+    "PLIC face flux is exact for the reconstructed polygon and constant translation, not for a full Navier\u2013Stokes velocity field",
+    "no phase change, compressibility, CSF, turbulence or AMR in this benchmark"
+  ]
+}
