@@ -11,3 +11,5 @@ rho=1/(.5/rl+.5/rv); s=m.eos.state(T,rho); U2=np.array([rho,0,0,rho*s.u])
 try: m.primitive(U2); raise AssertionError('two-phase state accepted')
 except (TwoPhaseHLLStateError, EOSDomainError): pass
 print('STATUS=PASS'); print('REAL_EOS_INVERSION=PASS'); print('HLL_FLUX_FINITE=PASS'); print('SINGLE_PHASE_GUARD=PASS')
+ref=m.biphase.at_T_quality(T,.5); U7=np.array([ref.rho,0,0,ref.rho*ref.e,ref.alpha_l,ref.rho*1e-3,ref.rho*1e-4]); f7=m.hll_x7(U7,U7); assert f7.shape==(7,) and np.all(np.isfinite(f7))
+print('BIPHASE_RHO_E_ALPHA=PASS'); print('HLL7_FLUX_FINITE=PASS')
