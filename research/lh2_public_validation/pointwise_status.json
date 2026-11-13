@@ -1,0 +1,18 @@
+{
+  "status": "BLOCKED_RAW_TIME_SERIES_UNAVAILABLE",
+  "source": "NASA NTRS record 19920009200",
+  "source_url": "https://ntrs.nasa.gov/citations/19920009200",
+  "available_downloads": ["19920009200.pdf"],
+  "related_records": [],
+  "pointwise_comparison": false,
+  "reason": "The public NASA record exposes the report PDF and published summary/table values, but no machine-readable pressure-versus-time series.",
+  "accepted_input_schema": {
+    "experimental_csv": ["time_s", "pressure_Pa"],
+    "simulation_csv": ["time_s", "pressure_Pa"]
+  },
+  "uncertainties": {
+    "pressure_Pa": 10.0,
+    "dPdt": "not reported in the public table"
+  },
+  "no_synthetic_series_created": true
+}
