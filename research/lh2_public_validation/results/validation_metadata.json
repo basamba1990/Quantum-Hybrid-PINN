@@ -1,0 +1,24 @@
+{
+  "source": "NASA report 1992, Table 1; public NTRS PDF",
+  "rows": 7,
+  "measured_to_homogeneous_min": 1.13,
+  "measured_to_homogeneous_max": 3.1,
+  "pressure_sensor_uncertainty_kPa": 0.01,
+  "fluid_temperature_uncertainty_K": 0.1,
+  "wall_temperature_uncertainty_K": 0.6,
+  "pressure_rise_rate_uncertainty": "not reported in the source table; no synthetic uncertainty assigned",
+  "analysis": [
+    "measured pressure-rise rate exceeds homogeneous prediction for all listed cases",
+    "49 percent fill values are included at 2.0 and 3.5 W/m2",
+    "83 percent fill includes the 0.35 W/m2 case reported in the table"
+  ],
+  "references": [
+    "https://ntrs.nasa.gov/api/citations/19920009200/downloads/19920009200.pdf",
+    "https://ntrs.nasa.gov/api/citations/20170001292/downloads/20170001292.pdf"
+  ],
+  "limitations": [
+    "table values are digitized/transcribed summary values, not raw time-series points",
+    "no pointwise pressure residual can be computed without raw time histories",
+    "rate uncertainty is unavailable and therefore excluded from weighted statistics"
+  ]
+}

@@ -1,0 +1,8 @@
+source,fill_percent,heat_flux_W_m2,pressure_range_kPa,measured_dPdt_kPa_h,homogeneous_dPdt_kPa_h,measured_to_homogeneous,pressure_uncertainty_kPa,rate_uncertainty_status
+NASA-1991-Table1,29,2.0,159-172,3.82,2.73,1.40,0.01,not_reported
+NASA-1991-Table1,29,3.5,186-200,8.21,4.83,1.70,0.01,not_reported
+NASA-1991-Table1,49,2.0,145-159,2.72,1.86,1.46,0.01,not_reported
+NASA-1991-Table1,49,3.5,186-200,6.07,3.71,1.64,0.01,not_reported
+NASA-1991-Table1,83,0.35,121-128,0.223,0.198,1.13,0.01,not_reported
+NASA-1991-Table1,83,2.0,159-172,3.47,1.46,2.38,0.01,not_reported
+NASA-1991-Table1,83,3.5,186-200,8.14,2.63,3.10,0.01,not_reported

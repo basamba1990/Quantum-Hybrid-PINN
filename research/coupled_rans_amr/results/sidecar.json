@@ -1,0 +1,33 @@
+{
+  "model": "simultaneous conservative state + RANS k-epsilon + two-level AMR operator",
+  "variables": [
+    "rho",
+    "rho_u",
+    "rho_v",
+    "rho_E",
+    "alpha",
+    "rho_k",
+    "rho_epsilon"
+  ],
+  "grid": {
+    "coarse_N": 16,
+    "levels": 2,
+    "dt_s": 0.0001,
+    "steps": 40
+  },
+  "checks": {
+    "rho_min": 1.0,
+    "alpha_min": 0.5,
+    "alpha_max": 0.5,
+    "rho_k_min": 0.0009996001497076415,
+    "rho_epsilon_min": 9.992324174459523e-05,
+    "max_restriction_error": 0.0,
+    "max_prolongation_sum_error": 0.0,
+    "max_reflux_error": 0.0
+  },
+  "limitations": [
+    "AMR hierarchy is two-level and uniform refinement in this verification",
+    "fluxes are synthetic conservative interface fluxes, not yet the HLL/CSF fluxes of the compressible VOF solver",
+    "RANS closure is coupled to the state arrays but wall functions and buoyancy production are not included"
+  ]
+}
