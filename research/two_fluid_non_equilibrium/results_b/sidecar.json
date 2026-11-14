@@ -1,0 +1,73 @@
+{
+  "model": "stage B non-equilibrium two-fluid transport with Schrage mass transfer",
+  "convention": "Gamma_lv > 0: evaporation liquid -> vapor; Gamma_lv < 0: condensation vapor -> liquid",
+  "schrage": "Gamma_lv = A_i/V * a/(2-a) * [psat(TI)/sqrt(2*pi*Rspec*TI) - pv/sqrt(2*pi*Rspec*Tv)]",
+  "fluid": "ParaHydrogen",
+  "T_reference_K": 20.277,
+  "composition": "ParaHydrogen CoolProp HEOS",
+  "parameters": {
+    "accommodation": 0.05,
+    "R_specific_J_kg_K": 4124.482914657619,
+    "interface_temperature": "T_liquid_local",
+    "area_density": "abs(central_gradient(alpha_l))",
+    "latent_enthalpy": "h_v(T_interface), applied with opposite phase energy sources"
+  },
+  "variables": [
+    "m_l",
+    "m_v",
+    "m_l*u_l",
+    "m_v*u_v",
+    "E_l",
+    "E_v",
+    "alpha_l"
+  ],
+  "grid": {
+    "N": 64,
+    "dx_m": 0.015625,
+    "dt_s": 2e-07,
+    "steps": 4
+  },
+  "sources": {
+    "mass_transfer": true,
+    "momentum_relaxation": false,
+    "heat_transfer": false,
+    "CSF": false,
+    "RANS_LES": false,
+    "AMR": false
+  },
+  "checks": {
+    "mass_initial_kg": 32.603732377323354,
+    "mass_final_kg": 32.603732377323354,
+    "mass_relative_change": 0.0,
+    "energy_initial_J": 229960.76526854277,
+    "energy_final_J": 229960.7652685428,
+    "energy_relative_change": 1.2655998262463135e-16,
+    "alpha_min": 0.3700963627641042,
+    "alpha_max": 0.5299036380210113,
+    "m_l_min": 26.210789960091944,
+    "m_v_min": 0.4928645738813443,
+    "gamma_max_kg_m3_s": 0.3564126268404381,
+    "gamma_min_kg_m3_s": -0.31927664699622255,
+    "evaporation_detected": true,
+    "condensation_detected": true
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "time_s": 4e-07,
+      "file": "frame_0001.csv"
+    },
+    {
+      "frame": 2,
+      "time_s": 8e-07,
+      "file": "frame_0002.csv"
+    }
+  ],
+  "case": "evaporation_and_condensation",
+  "next_stage": "validate dynamic interfacial temperature and latent heat flux before momentum/CSF"
+}
