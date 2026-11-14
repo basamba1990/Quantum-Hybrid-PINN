@@ -1,0 +1,57 @@
+{
+  "model": "stage A non-equilibrium two-fluid transport",
+  "equations": "separate phase HLL fluxes plus conservative alpha advection",
+  "fluid": "ParaHydrogen",
+  "T_reference_K": 20.277,
+  "variables": [
+    "m_l",
+    "m_v",
+    "m_l*u_l",
+    "m_v*u_v",
+    "E_l",
+    "E_v",
+    "alpha_l"
+  ],
+  "grid": {
+    "N": 64,
+    "dx_m": 0.015625,
+    "dt_s": 2e-07,
+    "steps": 4
+  },
+  "sources": {
+    "mass_transfer": false,
+    "momentum_relaxation": false,
+    "heat_transfer": false,
+    "CSF": false
+  },
+  "checks": {
+    "mass_initial_kg": 32.607052512883826,
+    "mass_final_kg": 32.607052512883826,
+    "mass_relative_change": 0.0,
+    "energy_initial_J": 229274.02555633546,
+    "energy_final_J": 229274.0255563355,
+    "energy_relative_change": 1.2693906510392095e-16,
+    "alpha_min": 0.3700963627640131,
+    "alpha_max": 0.5299036380210171,
+    "m_l_min": 26.210789947270143,
+    "m_v_min": 0.6302411353903272
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "time_s": 4e-07,
+      "file": "frame_0001.csv"
+    },
+    {
+      "frame": 2,
+      "time_s": 8e-07,
+      "file": "frame_0002.csv"
+    }
+  ],
+  "next_stage": "add Schrage mass source with opposite phase sources and latent-energy audit"
+}
