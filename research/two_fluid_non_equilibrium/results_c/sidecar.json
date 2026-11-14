@@ -1,0 +1,66 @@
+{
+  "model": "stage C interfacial momentum and CSF source verification",
+  "fluid": "ParaHydrogen",
+  "composition": "ParaHydrogen CoolProp HEOS",
+  "conventions": {
+    "Gamma_lv": ">0 evaporation; <0 condensation",
+    "kappa": "-div(grad(alpha_l)/|grad(alpha_l)|)",
+    "f_CSF": "sigma*kappa*grad(alpha_l)",
+    "momentum_exchange": "M_lv = Gamma_lv*u_I + K_relax*(u_v-u_l)",
+    "phase_sources": "S_l=-M_lv+f_CSF; S_v=+M_lv-f_CSF"
+  },
+  "parameters": {
+    "N": 12,
+    "L_m": 0.001,
+    "dt_s": 1e-09,
+    "steps": 1,
+    "sigma_N_m": 0.001928761731645313,
+    "K_relax_kg_m3_s": 0.002,
+    "accommodation": 0.05,
+    "T_interface": "T_liquid_local"
+  },
+  "sources": {
+    "Schrage_mass": true,
+    "interfacial_momentum": true,
+    "CSF": true,
+    "transport_fluxes": false,
+    "heat_transfer": false,
+    "RANS_LES": false,
+    "AMR": false
+  },
+  "checks": {
+    "mass_relative_change": 0.0,
+    "energy_relative_change": 1.6901817720019123e-16,
+    "momentum_initial_N_s": [
+      3.9132577281367236e-07,
+      0.0
+    ],
+    "momentum_final_N_s": [
+      3.913257728136723e-07,
+      0.0
+    ],
+    "momentum_relative_change": 1.3528257753828204e-16,
+    "net_internal_source_N": [
+      0.0,
+      0.0
+    ],
+    "net_internal_source_norm_N": 0.0,
+    "csf_force_norm_N_m3": 183240.57484718168,
+    "gamma_min_kg_m3_s": -1.2372056209002565e-07,
+    "gamma_max_kg_m3_s": 6.459247244270094e-08,
+    "mass_positive": true
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "time_s": 1e-09,
+      "file": "frame_0001.csv"
+    }
+  ],
+  "next_stage": "couple CSF and momentum sources to multidimensional conservative fluxes after this source audit"
+}
