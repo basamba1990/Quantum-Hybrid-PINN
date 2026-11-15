@@ -1,0 +1,56 @@
+{
+  "model": "stage E 2D separated conservative two-fluid solver",
+  "fluid": "ParaHydrogen",
+  "closure": "separate liquid/vapor EOS inversions; no rho-E-alpha equilibrium closure",
+  "variables": [
+    "m_l",
+    "m_l*u_l",
+    "m_l*v_l",
+    "E_l",
+    "m_v",
+    "m_v*u_v",
+    "m_v*v_v",
+    "E_v",
+    "alpha_l"
+  ],
+  "fluxes": "phase-separated HLL x/y fluxes; alpha advected by phase-averaged interface velocity",
+  "sources": {
+    "Schrage": false,
+    "thermal_balance": false,
+    "CSF": false,
+    "RANS_LES": false,
+    "AMR": false
+  },
+  "grid": {
+    "N": 8,
+    "dx_m": 0.000125,
+    "dt_s": 1e-10,
+    "steps": 1
+  },
+  "checks": {
+    "mass_initial_kg": 2.3692724247932995e-05,
+    "mass_final_kg": 2.3692724247932995e-05,
+    "mass_relative_change": 0.0,
+    "energy_initial_J": 0.3054817744277022,
+    "energy_final_J": 0.3054817744277022,
+    "energy_relative_change": 0.0,
+    "liquid_mass_relative_change": 0.0,
+    "vapor_mass_relative_change": 0.0,
+    "alpha_min": 0.05,
+    "alpha_max": 0.95,
+    "eos_inversions": "PASS"
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "time_s": 1e-10,
+      "file": "frame_0001.csv"
+    }
+  ],
+  "next_stage": "add Palier D thermal and Schrage sources to this separated-flux backbone"
+}
