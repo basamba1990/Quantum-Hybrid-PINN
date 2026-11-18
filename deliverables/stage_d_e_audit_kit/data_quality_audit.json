@@ -1,0 +1,319 @@
+{
+  "scope": "Stage D and E supplied result directories only; read-only CSV/JSON audit",
+  "method": "Recomputed field extrema, grid completeness, finite values, and Stage-E integral mass/energy directly from CSV; no solver rerun in this audit script.",
+  "stages": {
+    "d": {
+      "model": "stage D local interfacial thermal balance for ParaHydrogen",
+      "fluid": "ParaHydrogen",
+      "grid": {
+        "N": 16,
+        "dx_m": 6.25e-05,
+        "cell_count": 256,
+        "inferred_domain_length_m": 0.001
+      },
+      "time_order_source": "sidecar.frames[].time_s then frame number",
+      "frames": [
+        {
+          "frame": 0,
+          "time_s": 0.0,
+          "source_csv": "frame_0000.csv",
+          "rows": 256,
+          "finite_numeric_fields": [
+            "alpha_l",
+            "T_l_K",
+            "T_v_K",
+            "T_interface_K",
+            "q_l_W_m3",
+            "q_v_W_m3",
+            "Gamma_lv_kg_m3_s",
+            "balance_residual_W_m3"
+          ]
+        }
+      ],
+      "field_extrema_all_frames": {
+        "alpha_l": {
+          "min": 0.00028327692436308505,
+          "max": 0.9935070506873693,
+          "masked_undefined_count": 0,
+          "unit": "1"
+        },
+        "T_l_K": {
+          "min": 20.2395,
+          "max": 20.314500000000002,
+          "masked_undefined_count": 0,
+          "unit": "K"
+        },
+        "T_v_K": {
+          "min": 20.220750000000002,
+          "max": 20.33325,
+          "masked_undefined_count": 0,
+          "unit": "K"
+        },
+        "T_interface_K": {
+          "min": 20.220837599598106,
+          "max": 20.333164154817695,
+          "masked_undefined_count": 0,
+          "unit": "K"
+        },
+        "q_l_W_m3": {
+          "min": -397156.94410973834,
+          "max": 397280.1203649845,
+          "masked_undefined_count": 0,
+          "unit": "W/m^3"
+        },
+        "q_v_W_m3": {
+          "min": -88.66811007514973,
+          "max": 89.32953498357881,
+          "masked_undefined_count": 0,
+          "unit": "W/m^3"
+        },
+        "Gamma_lv_kg_m3_s": {
+          "min": -0.8906345807532432,
+          "max": 0.8901698208878396,
+          "masked_undefined_count": 0,
+          "unit": "kg/m^3/s"
+        },
+        "balance_residual_W_m3": {
+          "min": -6.805177690694109e-06,
+          "max": 7.50491744838655e-06,
+          "masked_undefined_count": 0,
+          "unit": "W/m^3"
+        }
+      },
+      "declared_checks": {
+        "active_cells": 256,
+        "T_interface_min_K": 20.220837599598106,
+        "T_interface_max_K": 20.333164154817695,
+        "T_liquid_min_K": 20.2395,
+        "T_vapor_min_K": 20.220750000000002,
+        "balance_residual_max_W_m3": 7.50491744838655e-06,
+        "balance_residual_relative": 9.445372501286002e-12,
+        "energy_initial_J": 0.33720848020364563,
+        "energy_final_J": 0.33720848020364563,
+        "energy_relative_change": 0.0,
+        "gamma_min_kg_m3_s": -0.8906345807532432,
+        "gamma_max_kg_m3_s": 0.8901698208878396,
+        "conductivity_positive": true,
+        "temperature_in_domain": true
+      },
+      "thermal_equation_declared": "q_l_n - q_v_n - Gamma_lv*h_fg(T_interface) = 0",
+      "thermal_checks_recomputed_from_sidecar": {
+        "active_cells": 256,
+        "T_interface_min_K": 20.220837599598106,
+        "T_interface_max_K": 20.333164154817695,
+        "T_liquid_min_K": 20.2395,
+        "T_vapor_min_K": 20.220750000000002,
+        "balance_residual_max_W_m3": 7.50491744838655e-06,
+        "balance_residual_relative": 9.445372501286002e-12,
+        "energy_initial_J": 0.33720848020364563,
+        "energy_final_J": 0.33720848020364563,
+        "energy_relative_change": 0.0,
+        "gamma_min_kg_m3_s": -0.8906345807532432,
+        "gamma_max_kg_m3_s": 0.8901698208878396,
+        "conductivity_positive": true,
+        "temperature_in_domain": true
+      }
+    },
+    "e": {
+      "model": "stage E 2D separated conservative two-fluid solver",
+      "fluid": "ParaHydrogen",
+      "grid": {
+        "N": 8,
+        "dx_m": 0.000125,
+        "cell_count": 64,
+        "inferred_domain_length_m": 0.001
+      },
+      "time_order_source": "sidecar.frames[].time_s then frame number",
+      "frames": [
+        {
+          "frame": 0,
+          "time_s": 0.0,
+          "source_csv": "frame_0000.csv",
+          "rows": 64,
+          "finite_numeric_fields": [
+            "alpha_l",
+            "rho_l",
+            "rho_v",
+            "T_l_K",
+            "T_v_K",
+            "p_l_Pa",
+            "p_v_Pa",
+            "E_l_J_m3",
+            "E_v_J_m3",
+            "T_interface_K",
+            "q_l_W_m3",
+            "q_v_W_m3",
+            "Gamma_lv_kg_m3_s",
+            "balance_residual_W_m3"
+          ],
+          "recomputed_integrals": {
+            "liquid_mass_kg": 2.2783350779861553e-05,
+            "vapor_mass_kg": 9.094057770211134e-07,
+            "total_mass_kg": 2.3692756556882666e-05,
+            "liquid_energy_J": -0.03133992810875327,
+            "vapor_energy_J": 0.33683616175335673,
+            "total_energy_J": 0.30549623364460343
+          }
+        },
+        {
+          "frame": 1,
+          "time_s": 1e-10,
+          "source_csv": "frame_0001.csv",
+          "rows": 64,
+          "finite_numeric_fields": [
+            "alpha_l",
+            "rho_l",
+            "rho_v",
+            "T_l_K",
+            "T_v_K",
+            "p_l_Pa",
+            "p_v_Pa",
+            "E_l_J_m3",
+            "E_v_J_m3",
+            "T_interface_K",
+            "q_l_W_m3",
+            "q_v_W_m3",
+            "Gamma_lv_kg_m3_s",
+            "balance_residual_W_m3"
+          ],
+          "recomputed_integrals": {
+            "liquid_mass_kg": 2.2783350779861553e-05,
+            "vapor_mass_kg": 9.094057770211134e-07,
+            "total_mass_kg": 2.3692756556882666e-05,
+            "liquid_energy_J": -0.031339928108754224,
+            "vapor_energy_J": 0.3368361617533577,
+            "total_energy_J": 0.30549623364460343
+          }
+        }
+      ],
+      "field_extrema_all_frames": {
+        "alpha_l": {
+          "min": 0.05,
+          "max": 0.95,
+          "masked_undefined_count": 0,
+          "unit": "1"
+        },
+        "rho_l": {
+          "min": 70.78149942540618,
+          "max": 70.861470753357,
+          "masked_undefined_count": 0,
+          "unit": "kg/m^3"
+        },
+        "rho_v": {
+          "min": 1.321933057267611,
+          "max": 1.3595862790575433,
+          "masked_undefined_count": 0,
+          "unit": "kg/m^3"
+        },
+        "T_l_K": {
+          "min": 20.24199999999995,
+          "max": 20.312,
+          "masked_undefined_count": 0,
+          "unit": "K"
+        },
+        "T_v_K": {
+          "min": 20.224500000000003,
+          "max": 20.3295,
+          "masked_undefined_count": 0,
+          "unit": "K"
+        },
+        "p_l_Pa": {
+          "min": 100449.54216428594,
+          "max": 102553.75866002517,
+          "masked_undefined_count": 0,
+          "unit": "Pa"
+        },
+        "p_v_Pa": {
+          "min": 99928.39106646186,
+          "max": 103084.7370054339,
+          "masked_undefined_count": 0,
+          "unit": "Pa"
+        },
+        "E_l_J_m3": {
+          "min": -95775.4471198008,
+          "max": -3682.312978101376,
+          "masked_undefined_count": 0,
+          "unit": "J/m^3"
+        },
+        "E_v_J_m3": {
+          "min": 24777.01618944983,
+          "max": 478623.25717095565,
+          "masked_undefined_count": 0,
+          "unit": "J/m^3"
+        },
+        "T_interface_K": {
+          "min": 20.224558569924987,
+          "max": 20.32944252617984,
+          "masked_undefined_count": 8,
+          "unit": "K"
+        },
+        "q_l_W_m3": {
+          "min": -187693.0546170594,
+          "max": 187768.1281459936,
+          "masked_undefined_count": 0,
+          "unit": "W/m^3"
+        },
+        "q_v_W_m3": {
+          "min": -29.770527349958133,
+          "max": 30.018035930973745,
+          "masked_undefined_count": 0,
+          "unit": "W/m^3"
+        },
+        "Gamma_lv_kg_m3_s": {
+          "min": -0.42099103054680603,
+          "max": 0.42071384183788185,
+          "masked_undefined_count": 0,
+          "unit": "kg/m^3/s"
+        },
+        "balance_residual_W_m3": {
+          "min": -8.351661381311715e-05,
+          "max": 7.038957846816629e-05,
+          "masked_undefined_count": 0,
+          "unit": "W/m^3"
+        }
+      },
+      "declared_checks": {
+        "mass_initial_kg": 2.3692756556882666e-05,
+        "mass_final_kg": 2.369275655688267e-05,
+        "mass_relative_change": 1.4300285325106928e-16,
+        "energy_initial_J": 0.3054962336446035,
+        "energy_final_J": 0.3054962336446035,
+        "energy_relative_change": 0.0,
+        "liquid_mass_relative_change": 0.0,
+        "vapor_mass_relative_change": 0.0,
+        "alpha_min": 0.05,
+        "alpha_max": 0.95,
+        "eos_inversions": "PASS",
+        "thermal_balance_residual_max_W_m3": 8.351661381311715e-05,
+        "thermal_balance_active_cells": 60,
+        "thermal_source_energy_rate_W_m3_max_abs": 9.36446954469261e-06
+      },
+      "frame_to_frame_integral_comparison": {
+        "liquid_mass_kg": {
+          "initial": 2.2783350779861553e-05,
+          "final": 2.2783350779861553e-05,
+          "absolute_change": 0.0,
+          "relative_change": 0.0
+        },
+        "vapor_mass_kg": {
+          "initial": 9.094057770211134e-07,
+          "final": 9.094057770211134e-07,
+          "absolute_change": 0.0,
+          "relative_change": 0.0
+        },
+        "total_mass_kg": {
+          "initial": 2.3692756556882666e-05,
+          "final": 2.3692756556882666e-05,
+          "absolute_change": 0.0,
+          "relative_change": 0.0
+        },
+        "total_energy_J": {
+          "initial": 0.30549623364460343,
+          "final": 0.30549623364460343,
+          "absolute_change": 0.0,
+          "relative_change": 0.0
+        }
+      }
+    }
+  }
+}

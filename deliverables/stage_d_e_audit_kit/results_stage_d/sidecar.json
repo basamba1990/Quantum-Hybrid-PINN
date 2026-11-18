@@ -1,0 +1,59 @@
+{
+  "model": "stage D local interfacial thermal balance for ParaHydrogen",
+  "fluid": "ParaHydrogen",
+  "composition": "ParaHydrogen CoolProp HEOS",
+  "equations": {
+    "q_l_n": "k_l*(T_l-T_interface)/d_l",
+    "q_v_n": "k_v*(T_interface-T_v)/d_v",
+    "balance": "q_l_n - q_v_n - Gamma_lv*h_fg(T_interface) = 0",
+    "schrage": "Gamma_lv=(A_i/V)*a/(2-a)*[psat(T_interface)/sqrt(2*pi*R*T_interface)-pv/sqrt(2*pi*R*Tv)]"
+  },
+  "conventions": {
+    "positive_q_l": "liquid toward interface",
+    "positive_q_v": "interface toward vapor",
+    "T_interface": "bounded scalar root; not imposed equal to T_l",
+    "energy_sources": "S_E,l=-q_l; S_E,v=q_v+Gamma_lv*h_fg"
+  },
+  "parameters": {
+    "N": 16,
+    "dx_m": 6.25e-05,
+    "dt_s": 1e-08,
+    "steps": 2,
+    "accommodation": 0.05,
+    "Ttriple_K": 13.8033,
+    "Tcrit_K": 32.93785506891549,
+    "distance_model": "d_l=clip(alpha/|grad alpha|), d_v=clip((1-alpha)/|grad alpha|)"
+  },
+  "sources": {
+    "thermal_balance": true,
+    "Schrage_mass": true,
+    "interfacial_momentum": false,
+    "CSF": false,
+    "RANS_LES": false,
+    "AMR": false
+  },
+  "checks": {
+    "active_cells": 256,
+    "T_interface_min_K": 20.220837599598106,
+    "T_interface_max_K": 20.333164154817695,
+    "T_liquid_min_K": 20.2395,
+    "T_vapor_min_K": 20.220750000000002,
+    "balance_residual_max_W_m3": 7.50491744838655e-06,
+    "balance_residual_relative": 9.445372501286002e-12,
+    "energy_initial_J": 0.33720848020364563,
+    "energy_final_J": 0.33720848020364563,
+    "energy_relative_change": 0.0,
+    "gamma_min_kg_m3_s": -0.8906345807532432,
+    "gamma_max_kg_m3_s": 0.8901698208878396,
+    "conductivity_positive": true,
+    "temperature_in_domain": true
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    }
+  ],
+  "next_stage": "couple conductive fluxes to multidimensional conservative transport"
+}

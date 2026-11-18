@@ -1,0 +1,71 @@
+Stage D/E validation run
+UTC 2026-11-18 01:20:39
+Python:
+Python 3.12.3
+CoolProp:
+8.0.0
+
+$ python -m unittest discover -s research/two_fluid_non_equilibrium -p test_*.py -v
+test_2d_distinct_normal_and_tangential_velocities_inferred_jump (test_interface_velocity.InterfaceVelocityTests.test_2d_distinct_normal_and_tangential_velocities_inferred_jump) ... ok
+test_3d_distinct_normal_and_tangential_velocities_inferred_jump (test_interface_velocity.InterfaceVelocityTests.test_3d_distinct_normal_and_tangential_velocities_inferred_jump) ... ok
+test_face_projection (test_interface_velocity.InterfaceVelocityTests.test_face_projection) ... ok
+test_prescribed_mass_flux_checks_both_phase_jumps (test_interface_velocity.InterfaceVelocityTests.test_prescribed_mass_flux_checks_both_phase_jumps) ... ok
+test_rejects_invalid_normal_and_weights (test_interface_velocity.InterfaceVelocityTests.test_rejects_invalid_normal_and_weights) ... ok
+test_rejects_nearly_equal_density_without_separate_speed_law (test_interface_velocity.InterfaceVelocityTests.test_rejects_nearly_equal_density_without_separate_speed_law) ... ok
+test_rejects_prescribed_flux_incompatible_with_phase_velocities (test_interface_velocity.InterfaceVelocityTests.test_rejects_prescribed_flux_incompatible_with_phase_velocities) ... ok
+test_condensation_sign_is_retained (test_interfacial_thermal.InterfacialThermalTests.test_condensation_sign_is_retained) ... ok
+test_nonisothermal_local_balance_closes_with_consistent_units (test_interfacial_thermal.InterfacialThermalTests.test_nonisothermal_local_balance_closes_with_consistent_units) ... ok
+test_zero_area_has_zero_exchange_sources (test_interfacial_thermal.InterfacialThermalTests.test_zero_area_has_zero_exchange_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.042s
+
+OK
+
+$ two_fluid_stage_d.py
+STATUS=PASS
+ACTIVE_CELLS=256
+T_INTERFACE_RANGE=20.220838,20.333164
+BALANCE_RESIDUAL_MAX=7.504917e-06
+ENERGY_RELATIVE_CHANGE=0.000000e+00
+$ validate_stage_d.py
+STATUS=PASS
+ACTIVE_INTERFACE_CELLS=PASS
+T_INTERFACE_EOS_DOMAIN=PASS
+CONDUCTIVITY_POSITIVITY=PASS
+THERMAL_BALANCE_RESIDUAL=PASS
+ENERGY_SOURCE_AUDIT=PASS
+
+$ two_fluid_stage_e.py
+STATUS=PASS
+MASS_RELATIVE_CHANGE=1.430029e-16
+ENERGY_RELATIVE_CHANGE=0.000000e+00
+LIQUID_MASS_RELATIVE_CHANGE=0.000000e+00
+VAPOR_MASS_RELATIVE_CHANGE=0.000000e+00
+SEPARATE_EOS_INVERSION=PASS
+$ validate_stage_e.py
+STATUS=PASS
+SEPARATE_LIQUID_EOS_INVERSION=PASS
+SEPARATE_VAPOR_EOS_INVERSION=PASS
+TOTAL_MASS_CONSERVATION=PASS
+PHASE_MASS_CONSERVATION=PASS
+ENERGY_CONSERVATION=PASS
+ALPHA_BOUNDS=PASS
+LOCAL_THERMAL_BALANCE=PASS
+THERMAL_SOURCE_ENERGY_AUDIT=PASS
+PHASE_MASS_TRANSFER_DISABLED=EXPLICIT
+UNDEFINED_INTERFACE_TEMPERATURE_MASK=PASS
+
+$ py_compile
+ALL_COMMANDS_EXITED_ZERO=YES
+
+Archive data-only audit and renders (executed from the repository root):
+$ python research/two_fluid_non_equilibrium/audit_uploaded_archive_data.py --results deliverables/stage_d_e_audit_kit/input_archive_data/results_e --inventory deliverables/stage_d_e_audit_kit/input_archive_data/archive_input_inventory.json --out deliverables/stage_d_e_audit_kit/input_archive_data/uploaded_archive_audit.json
+STATUS=PASS frames=2 fields=9
+$ python research/two_fluid_non_equilibrium/visualize_and_audit_frames.py --results research/two_fluid_non_equilibrium/results_d --out deliverables/stage_d_e_audit_kit/visualizations/stage_d
+STATUS=PASS frames=1 fields=8
+$ python research/two_fluid_non_equilibrium/visualize_and_audit_frames.py --results research/two_fluid_non_equilibrium/results_e --out deliverables/stage_d_e_audit_kit/visualizations/stage_e
+STATUS=PASS frames=2 fields=14
+$ python research/two_fluid_non_equilibrium/visualize_and_audit_frames.py --results deliverables/stage_d_e_audit_kit/input_archive_data/results_e --out deliverables/stage_d_e_audit_kit/visualizations/uploaded_zip_stage_e
+STATUS=PASS frames=2 fields=9
+Combined manifest: 5 individual frame images; 31 field contact sheets.

@@ -1,0 +1,87 @@
+{
+  "archive_name": "two_fluid_stage_e_kit.zip",
+  "archive_sha256": "5f38aa669bb4c726413d7325b96cee84e84e2ad0806b7121b6b371524815c434",
+  "archive_bytes": 8275,
+  "entry_count": 7,
+  "unsafe_paths_or_symlinks": 0,
+  "script_files_listed_not_executed": [
+    "two_fluid_stage_e.py",
+    "validate_stage_e.py"
+  ],
+  "extracted_data_files": [
+    {
+      "path": "results_e/frame_0000.csv",
+      "bytes": 10154,
+      "sha256": "c0e35d360df395649ee6ab5e18e375e170228e37e65189a0c5e4ba2e27ba0e77"
+    },
+    {
+      "path": "results_e/frame_0001.csv",
+      "bytes": 10810,
+      "sha256": "efdd30e54f8f88c7516c767d106367f78385a069c66e0cf494f9c48581fd1faf"
+    },
+    {
+      "path": "results_e/sidecar.json",
+      "bytes": 1334,
+      "sha256": "026993ff234f3ab5737753d430be389cfa95cc8dd2d19acdc81bb2d7be666bd6"
+    }
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv",
+      "row_count": 64,
+      "columns": [
+        "i",
+        "j",
+        "alpha_l",
+        "rho_l",
+        "rho_v",
+        "T_l_K",
+        "T_v_K",
+        "p_l_Pa",
+        "p_v_Pa",
+        "E_l_J_m3",
+        "E_v_J_m3"
+      ]
+    },
+    {
+      "frame": 1,
+      "time_s": 1e-10,
+      "file": "frame_0001.csv",
+      "row_count": 64,
+      "columns": [
+        "i",
+        "j",
+        "alpha_l",
+        "rho_l",
+        "rho_v",
+        "T_l_K",
+        "T_v_K",
+        "p_l_Pa",
+        "p_v_Pa",
+        "E_l_J_m3",
+        "E_v_J_m3"
+      ]
+    }
+  ],
+  "sidecar_model": "stage E 2D separated conservative two-fluid solver",
+  "sidecar_grid": {
+    "N": 8,
+    "dx_m": 0.000125,
+    "dt_s": 1e-10,
+    "steps": 1
+  },
+  "sidecar_frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "time_s": 1e-10,
+      "file": "frame_0001.csv"
+    }
+  ]
+}

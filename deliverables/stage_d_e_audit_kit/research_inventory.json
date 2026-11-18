@@ -1,0 +1,249 @@
+{
+  "root": "research/",
+  "directory_count": 19,
+  "scope_note": "Inventory only; file presence does not imply execution, correctness, or validation.",
+  "directories": [
+    {
+      "directory": "compressible_mono_phase",
+      "file_count": 36,
+      "total_bytes": 747629,
+      "file_types": {
+        ".csv": 12,
+        ".f90": 3,
+        ".json": 1,
+        ".md": 1,
+        ".png": 2,
+        ".pvd": 1,
+        ".py": 4,
+        ".txt": 3,
+        ".vtk": 9
+      }
+    },
+    {
+      "directory": "compressible_vof_schrage",
+      "file_count": 26,
+      "total_bytes": 854801,
+      "file_types": {
+        ".csv": 5,
+        ".json": 1,
+        ".md": 3,
+        ".png": 6,
+        ".pvd": 1,
+        ".py": 4,
+        ".vtk": 5,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "coupled_rans_amr",
+      "file_count": 5,
+      "total_bytes": 8206,
+      "file_types": {
+        ".json": 1,
+        ".md": 1,
+        ".py": 2,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "fortran_fdm_jet",
+      "file_count": 10,
+      "total_bytes": 1281705,
+      "file_types": {
+        ".f90": 1,
+        ".md": 2,
+        ".pvd": 1,
+        ".py": 1,
+        ".txt": 1,
+        ".vtr": 4
+      }
+    },
+    {
+      "directory": "hydrogen_eos_general",
+      "file_count": 9,
+      "total_bytes": 1867337,
+      "file_types": {
+        ".csv": 1,
+        ".f90": 5,
+        ".md": 1,
+        ".py": 2
+      }
+    },
+    {
+      "directory": "interface_energy_balance",
+      "file_count": 7,
+      "total_bytes": 66868,
+      "file_types": {
+        ".csv": 1,
+        ".json": 1,
+        ".md": 1,
+        ".png": 1,
+        ".py": 2,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "lh2_public_validation",
+      "file_count": 12,
+      "total_bytes": 137176,
+      "file_types": {
+        ".csv": 1,
+        ".json": 2,
+        ".md": 3,
+        ".png": 1,
+        ".py": 3,
+        ".zip": 2
+      }
+    },
+    {
+      "directory": "multiphase_conservative_prototype",
+      "file_count": 24,
+      "total_bytes": 499350,
+      "file_types": {
+        ".csv": 9,
+        ".json": 2,
+        ".md": 1,
+        ".png": 10,
+        ".py": 2
+      }
+    },
+    {
+      "directory": "para_properties",
+      "file_count": 5,
+      "total_bytes": 50179,
+      "file_types": {
+        ".csv": 1,
+        ".dat": 1,
+        ".f90": 2,
+        ".py": 1
+      }
+    },
+    {
+      "directory": "plic_geometric_advection",
+      "file_count": 14,
+      "total_bytes": 1108897,
+      "file_types": {
+        ".csv": 7,
+        ".json": 1,
+        ".md": 1,
+        ".png": 1,
+        ".py": 3,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "rans_amr_verification",
+      "file_count": 5,
+      "total_bytes": 7131,
+      "file_types": {
+        ".json": 1,
+        ".md": 1,
+        ".py": 2,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "real_eos_hll",
+      "file_count": 8,
+      "total_bytes": 18748,
+      "file_types": {
+        ".md": 1,
+        ".py": 6,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "real_hydrogen_eos",
+      "file_count": 4,
+      "total_bytes": 7353,
+      "file_types": {
+        ".md": 1,
+        ".py": 2,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "schrage_phase_change",
+      "file_count": 10,
+      "total_bytes": 203055,
+      "file_types": {
+        ".csv": 2,
+        ".json": 1,
+        ".md": 1,
+        ".png": 2,
+        ".py": 3,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "two_fluid_non_equilibrium",
+      "file_count": 66,
+      "total_bytes": 664360,
+      "file_types": {
+        ".csv": 11,
+        ".json": 5,
+        ".md": 5,
+        ".png": 10,
+        ".py": 19,
+        ".pyc": 11,
+        ".zip": 5
+      }
+    },
+    {
+      "directory": "viscous_conduction",
+      "file_count": 8,
+      "total_bytes": 24794,
+      "file_types": {
+        ".csv": 2,
+        ".f90": 2,
+        ".md": 1,
+        ".py": 1,
+        ".txt": 2
+      }
+    },
+    {
+      "directory": "vof_plic_2d",
+      "file_count": 16,
+      "total_bytes": 6521241,
+      "file_types": {
+        ".csv": 1,
+        ".json": 1,
+        ".md": 2,
+        ".png": 5,
+        ".pvd": 1,
+        ".py": 2,
+        ".vtk": 3,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "vof_schrage_coupling",
+      "file_count": 35,
+      "total_bytes": 5810061,
+      "file_types": {
+        ".csv": 9,
+        ".json": 1,
+        ".md": 1,
+        ".png": 10,
+        ".pvd": 1,
+        ".py": 3,
+        ".vtk": 9,
+        ".zip": 1
+      }
+    },
+    {
+      "directory": "wall_coupling",
+      "file_count": 47,
+      "total_bytes": 447309,
+      "file_types": {
+        ".csv": 40,
+        ".f90": 1,
+        ".json": 1,
+        ".md": 1,
+        ".png": 1,
+        ".py": 2,
+        ".txt": 1
+      }
+    }
+  ]
+}

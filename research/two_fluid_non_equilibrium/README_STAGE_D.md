@@ -51,7 +51,9 @@ balance_residual_max = 7.504917e-06 W/m3
 energy_relative_change = 0
 ```
 
-Le cas est un test thermique source-only sur une interface VOF 2D. Il ne constitue pas encore un couplage complet avec les flux HLL multidimensionnels.
+Le calcul local est réutilisé à chaque pas du solveur multidimensionnel Stage E ; les sources d'énergie ci-dessus sont appliquées avec les flux HLL et auditées dans `results_e/sidecar.json`. Ce couplage conserve le bilan énergie local au résidu numérique près.
+
+Limite : le flux `Gamma_lv` est utilisé dans le terme latent mais n'est pas appliqué comme source de masse des phases ; l'équation d'évolution de volume et le transfert de quantité de mouvement ne sont pas encore couplés. Ce résultat valide le couplage du bilan thermique local aux énergies, pas un solveur complet d'évaporation/condensation.
 
 ## Exécution
 

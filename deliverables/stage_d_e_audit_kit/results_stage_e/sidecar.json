@@ -1,0 +1,86 @@
+{
+  "model": "stage E 2D separated conservative two-fluid solver",
+  "fluid": "ParaHydrogen",
+  "closure": "separate liquid/vapor EOS inversions; no rho-E-alpha equilibrium closure",
+  "variables": [
+    "m_l",
+    "m_l*u_l",
+    "m_l*v_l",
+    "E_l",
+    "m_v",
+    "m_v*u_v",
+    "m_v*v_v",
+    "E_v",
+    "alpha_l"
+  ],
+  "fluxes": "phase-separated HLL x/y fluxes; alpha uses phase-averaged face velocity, not a separately validated u_I closure",
+  "sources": {
+    "local_thermal_balance": true,
+    "Schrage_latent_term": true,
+    "phase_mass_transfer": false,
+    "thermal_momentum_transfer": false,
+    "CSF": false,
+    "RANS_LES": false,
+    "AMR": false
+  },
+  "grid": {
+    "N": 8,
+    "dx_m": 0.000125,
+    "dt_s": 1e-10,
+    "steps": 1
+  },
+  "checks": {
+    "mass_initial_kg": 2.3692756556882666e-05,
+    "mass_final_kg": 2.369275655688267e-05,
+    "mass_relative_change": 1.4300285325106928e-16,
+    "energy_initial_J": 0.3054962336446035,
+    "energy_final_J": 0.3054962336446035,
+    "energy_relative_change": 0.0,
+    "liquid_mass_relative_change": 0.0,
+    "vapor_mass_relative_change": 0.0,
+    "alpha_min": 0.05,
+    "alpha_max": 0.95,
+    "eos_inversions": "PASS",
+    "thermal_balance_residual_max_W_m3": 8.351661381311715e-05,
+    "thermal_balance_active_cells": 60,
+    "thermal_source_energy_rate_W_m3_max_abs": 9.36446954469261e-06
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "file": "frame_0000.csv"
+    },
+    {
+      "frame": 1,
+      "time_s": 1e-10,
+      "file": "frame_0001.csv"
+    }
+  ],
+  "next_stage": "couple Gamma_lv consistently into phase mass, momentum, alpha/volume, and energy updates; integrate the tested interface-velocity closure into multidimensional face fluxes; verify full conservative balances before RANS/LES or AMR",
+  "thermal_balance": {
+    "model": "CoolProp HEOS; bounded local Ti bisection; source terms from current conservative EOS states",
+    "equation": "Q_l - Q_v - Gamma_lv*h_fg(Ti) = 0",
+    "source_convention": "S_E,l=-Q_l; S_E,v=Q_v+Gamma_lv*h_fg; source sum=-thermal residual",
+    "interfacial_area_density": "periodic central-difference |grad(alpha_l)| [1/m]",
+    "distance_model": "clip(alpha_l/area, 0.25 dx, 4 dx), clip(alpha_v/area, 0.25 dx, 4 dx)",
+    "accommodation": 0.05,
+    "records": [
+      {
+        "active_cells": 60,
+        "Ti_min_K": 20.224558569924987,
+        "Ti_max_K": 20.32944252617984,
+        "max_abs_balance_residual_W_m3": 8.351661381311715e-05,
+        "source_energy_rate_W_m3": 9.36446954469261e-06
+      },
+      {
+        "active_cells": 60,
+        "Ti_min_K": 20.22456742598783,
+        "Ti_max_K": 20.32943379658743,
+        "max_abs_balance_residual_W_m3": 7.625030411873013e-05,
+        "source_energy_rate_W_m3": 1.7708511279579398e-07
+      }
+    ],
+    "warning": "Gamma_lv enters the latent-heat balance but is not applied as phase mass/volume transfer; this is not a complete evaporation-condensation solver."
+  }
+}

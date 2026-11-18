@@ -1,0 +1,402 @@
+{
+  "stage": "stage_e",
+  "title": "STAGE_E — visualisations de frames issues des données fournies",
+  "input_sidecar": "sidecar.json",
+  "grid": {
+    "nx": 8,
+    "ny": 8,
+    "dx_m": 0.000125,
+    "coordinate_note": "x,y reconstruits à partir des indices i,j et dx; axes aux centres de cellules; les coordonnées ne sont pas stockées dans les CSV."
+  },
+  "frame_order_source": "sidecar.json: frames[].time_s, puis frame index; les CSV sont vérifiés par nom et dimensions.",
+  "time_unit": "s, champ time_s du sidecar",
+  "coordinate_unit": "mm, dérivé de dx_m; domaine affiché = N*dx",
+  "fields": {
+    "alpha_l": {
+      "description": "fraction volumique liquide",
+      "unit": "1",
+      "min_all_frames": 0.05,
+      "max_all_frames": 0.95,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        0.0,
+        1.0
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "rho_l": {
+      "description": "densité liquide reconstruite",
+      "unit": "kg m$^{-3}$",
+      "min_all_frames": 70.78149942540618,
+      "max_all_frames": 70.861470753357,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        70.78149942540618,
+        70.861470753357
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "rho_v": {
+      "description": "densité vapeur reconstruite",
+      "unit": "kg m$^{-3}$",
+      "min_all_frames": 1.321933057267611,
+      "max_all_frames": 1.3595862790575433,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        1.321933057267611,
+        1.3595862790575433
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "T_l_K": {
+      "description": "température liquide reconstruite",
+      "unit": "K",
+      "min_all_frames": 20.24199999999995,
+      "max_all_frames": 20.312,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        20.24199999999995,
+        20.312
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "T_v_K": {
+      "description": "température vapeur reconstruite",
+      "unit": "K",
+      "min_all_frames": 20.224500000000003,
+      "max_all_frames": 20.3295,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        20.224500000000003,
+        20.3295
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "p_l_Pa": {
+      "description": "pression liquide reconstruite",
+      "unit": "Pa",
+      "min_all_frames": 100449.54216428594,
+      "max_all_frames": 102553.75866002517,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        100449.54216428594,
+        102553.75866002517
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "p_v_Pa": {
+      "description": "pression vapeur reconstruite",
+      "unit": "Pa",
+      "min_all_frames": 99928.39106646186,
+      "max_all_frames": 103084.7370054339,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        99928.39106646186,
+        103084.7370054339
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "E_l_J_m3": {
+      "description": "énergie volumique liquide",
+      "unit": "J m$^{-3}$",
+      "min_all_frames": -95775.4471198008,
+      "max_all_frames": -3682.312978101376,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -95775.4471198008,
+        -3682.312978101376
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "E_v_J_m3": {
+      "description": "énergie volumique vapeur",
+      "unit": "J m$^{-3}$",
+      "min_all_frames": 24777.01618944983,
+      "max_all_frames": 478623.25717095565,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        24777.01618944983,
+        478623.25717095565
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "T_interface_K": {
+      "description": "température interfaciale résolue",
+      "unit": "K",
+      "min_all_frames": 20.224558569924987,
+      "max_all_frames": 20.32944252617984,
+      "undefined_masked_cells": 8,
+      "display_scale_common_across_frames": [
+        20.224558569924987,
+        20.32944252617984
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "q_l_W_m3": {
+      "description": "flux conductif volumique côté liquide",
+      "unit": "W m$^{-3}$",
+      "min_all_frames": -187693.0546170594,
+      "max_all_frames": 187768.1281459936,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -187693.0546170594,
+        187768.1281459936
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "q_v_W_m3": {
+      "description": "flux conductif volumique côté vapeur",
+      "unit": "W m$^{-3}$",
+      "min_all_frames": -29.770527349958133,
+      "max_all_frames": 30.018035930973745,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -29.770527349958133,
+        30.018035930973745
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "Gamma_lv_kg_m3_s": {
+      "description": "taux volumique de transfert de masse Schrage",
+      "unit": "kg m$^{-3}$ s$^{-1}$",
+      "min_all_frames": -0.42099103054680603,
+      "max_all_frames": 0.42071384183788185,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -0.42099103054680603,
+        0.42071384183788185
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "balance_residual_W_m3": {
+      "description": "résidu du bilan thermique",
+      "unit": "W m$^{-3}$",
+      "min_all_frames": -8.351661381311715e-05,
+      "max_all_frames": 7.038957846816629e-05,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -8.351661381311715e-05,
+        7.038957846816629e-05
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    }
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "source_csv": "frame_0000.csv",
+      "visualization": "frames/frame_0000.png",
+      "fields": [
+        "alpha_l",
+        "rho_l",
+        "rho_v",
+        "T_l_K",
+        "T_v_K",
+        "p_l_Pa",
+        "p_v_Pa",
+        "E_l_J_m3",
+        "E_v_J_m3",
+        "T_interface_K",
+        "q_l_W_m3",
+        "q_v_W_m3",
+        "Gamma_lv_kg_m3_s",
+        "balance_residual_W_m3"
+      ],
+      "field_extrema": {
+        "alpha_l": {
+          "min": 0.05,
+          "max": 0.95,
+          "masked_undefined_cells": 0,
+          "unit": "1"
+        },
+        "rho_l": {
+          "min": 70.78149942540618,
+          "max": 70.861470753357,
+          "masked_undefined_cells": 0,
+          "unit": "kg m$^{-3}$"
+        },
+        "rho_v": {
+          "min": 1.321933057267611,
+          "max": 1.3595862790575433,
+          "masked_undefined_cells": 0,
+          "unit": "kg m$^{-3}$"
+        },
+        "T_l_K": {
+          "min": 20.24199999999995,
+          "max": 20.312,
+          "masked_undefined_cells": 0,
+          "unit": "K"
+        },
+        "T_v_K": {
+          "min": 20.224500000000003,
+          "max": 20.3295,
+          "masked_undefined_cells": 0,
+          "unit": "K"
+        },
+        "p_l_Pa": {
+          "min": 100449.54216428594,
+          "max": 102553.75866002517,
+          "masked_undefined_cells": 0,
+          "unit": "Pa"
+        },
+        "p_v_Pa": {
+          "min": 99928.39106646186,
+          "max": 103084.7370054339,
+          "masked_undefined_cells": 0,
+          "unit": "Pa"
+        },
+        "E_l_J_m3": {
+          "min": -95775.4471198008,
+          "max": -3682.312978101376,
+          "masked_undefined_cells": 0,
+          "unit": "J m$^{-3}$"
+        },
+        "E_v_J_m3": {
+          "min": 24777.01618944983,
+          "max": 478623.25717095565,
+          "masked_undefined_cells": 0,
+          "unit": "J m$^{-3}$"
+        },
+        "T_interface_K": {
+          "min": 20.224558569924987,
+          "max": 20.32944252617984,
+          "masked_undefined_cells": 4,
+          "unit": "K"
+        },
+        "q_l_W_m3": {
+          "min": -187693.0546170594,
+          "max": 187768.1281459936,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        },
+        "q_v_W_m3": {
+          "min": -29.770527349958133,
+          "max": 30.018035930973745,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        },
+        "Gamma_lv_kg_m3_s": {
+          "min": -0.42099103054680603,
+          "max": 0.42071384183788185,
+          "masked_undefined_cells": 0,
+          "unit": "kg m$^{-3}$ s$^{-1}$"
+        },
+        "balance_residual_W_m3": {
+          "min": -8.351661381311715e-05,
+          "max": 4.66889759991318e-05,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        }
+      }
+    },
+    {
+      "frame": 1,
+      "time_s": 1e-10,
+      "source_csv": "frame_0001.csv",
+      "visualization": "frames/frame_0001.png",
+      "fields": [
+        "alpha_l",
+        "rho_l",
+        "rho_v",
+        "T_l_K",
+        "T_v_K",
+        "p_l_Pa",
+        "p_v_Pa",
+        "E_l_J_m3",
+        "E_v_J_m3",
+        "T_interface_K",
+        "q_l_W_m3",
+        "q_v_W_m3",
+        "Gamma_lv_kg_m3_s",
+        "balance_residual_W_m3"
+      ],
+      "field_extrema": {
+        "alpha_l": {
+          "min": 0.05,
+          "max": 0.95,
+          "masked_undefined_cells": 0,
+          "unit": "1"
+        },
+        "rho_l": {
+          "min": 70.78152136390987,
+          "max": 70.86144881702897,
+          "masked_undefined_cells": 0,
+          "unit": "kg m$^{-3}$"
+        },
+        "rho_v": {
+          "min": 1.3219360763805086,
+          "max": 1.359583108328675,
+          "masked_undefined_cells": 0,
+          "unit": "kg m$^{-3}$"
+        },
+        "T_l_K": {
+          "min": 20.24201921967422,
+          "max": 20.311980815401412,
+          "masked_undefined_cells": 0,
+          "unit": "K"
+        },
+        "T_v_K": {
+          "min": 20.224508505795985,
+          "max": 20.32949128417538,
+          "masked_undefined_cells": 0,
+          "unit": "K"
+        },
+        "p_l_Pa": {
+          "min": 100450.11560243537,
+          "max": 102553.17765211425,
+          "masked_undefined_cells": 0,
+          "unit": "Pa"
+        },
+        "p_v_Pa": {
+          "min": 99928.64389492583,
+          "max": 103084.47116845661,
+          "masked_undefined_cells": 0,
+          "unit": "Pa"
+        },
+        "E_l_J_m3": {
+          "min": -95775.27867529931,
+          "max": -3682.96483634743,
+          "masked_undefined_cells": 0,
+          "unit": "J m$^{-3}$"
+        },
+        "E_v_J_m3": {
+          "min": 24777.016212555653,
+          "max": 478622.1040503084,
+          "masked_undefined_cells": 0,
+          "unit": "J m$^{-3}$"
+        },
+        "T_interface_K": {
+          "min": 20.22456742598783,
+          "max": 20.32943379658743,
+          "masked_undefined_cells": 4,
+          "unit": "K"
+        },
+        "q_l_W_m3": {
+          "min": -187633.0847243984,
+          "max": 187688.5063952594,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        },
+        "q_v_W_m3": {
+          "min": -29.769920734751658,
+          "max": 30.01727849505529,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        },
+        "Gamma_lv_kg_m3_s": {
+          "min": -0.42085647898861056,
+          "max": 0.4205354761049165,
+          "masked_undefined_cells": 0,
+          "unit": "kg m$^{-3}$ s$^{-1}$"
+        },
+        "balance_residual_W_m3": {
+          "min": -7.625030411873013e-05,
+          "max": 7.038957846816629e-05,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        }
+      }
+    }
+  ]
+}

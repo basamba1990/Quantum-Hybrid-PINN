@@ -1,0 +1,180 @@
+{
+  "stage": "stage_d",
+  "title": "STAGE_D — visualisations de frames issues des données fournies",
+  "input_sidecar": "sidecar.json",
+  "grid": {
+    "nx": 16,
+    "ny": 16,
+    "dx_m": 6.25e-05,
+    "coordinate_note": "x,y reconstruits à partir des indices i,j et dx; axes aux centres de cellules; les coordonnées ne sont pas stockées dans les CSV."
+  },
+  "frame_order_source": "sidecar.json: frames[].time_s, puis frame index; les CSV sont vérifiés par nom et dimensions.",
+  "time_unit": "s, champ time_s du sidecar",
+  "coordinate_unit": "mm, dérivé de dx_m; domaine affiché = N*dx",
+  "fields": {
+    "alpha_l": {
+      "description": "fraction volumique liquide",
+      "unit": "1",
+      "min_all_frames": 0.00028327692436308505,
+      "max_all_frames": 0.9935070506873693,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        0.0,
+        1.0
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "T_l_K": {
+      "description": "température liquide reconstruite",
+      "unit": "K",
+      "min_all_frames": 20.2395,
+      "max_all_frames": 20.314500000000002,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        20.2395,
+        20.314500000000002
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "T_v_K": {
+      "description": "température vapeur reconstruite",
+      "unit": "K",
+      "min_all_frames": 20.220750000000002,
+      "max_all_frames": 20.33325,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        20.220750000000002,
+        20.33325
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "T_interface_K": {
+      "description": "température interfaciale résolue",
+      "unit": "K",
+      "min_all_frames": 20.220837599598106,
+      "max_all_frames": 20.333164154817695,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        20.220837599598106,
+        20.333164154817695
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "q_l_W_m3": {
+      "description": "flux conductif volumique côté liquide",
+      "unit": "W m$^{-3}$",
+      "min_all_frames": -397156.94410973834,
+      "max_all_frames": 397280.1203649845,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -397156.94410973834,
+        397280.1203649845
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "q_v_W_m3": {
+      "description": "flux conductif volumique côté vapeur",
+      "unit": "W m$^{-3}$",
+      "min_all_frames": -88.66811007514973,
+      "max_all_frames": 89.32953498357881,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -88.66811007514973,
+        89.32953498357881
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "Gamma_lv_kg_m3_s": {
+      "description": "taux volumique de transfert de masse Schrage",
+      "unit": "kg m$^{-3}$ s$^{-1}$",
+      "min_all_frames": -0.8906345807532432,
+      "max_all_frames": 0.8901698208878396,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -0.8906345807532432,
+        0.8901698208878396
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    },
+    "balance_residual_W_m3": {
+      "description": "résidu du bilan thermique",
+      "unit": "W m$^{-3}$",
+      "min_all_frames": -6.805177690694109e-06,
+      "max_all_frames": 7.50491744838655e-06,
+      "undefined_masked_cells": 0,
+      "display_scale_common_across_frames": [
+        -6.805177690694109e-06,
+        7.50491744838655e-06
+      ],
+      "unit_note": "unités reprises du nom de champ, du sidecar et/ou de l'implémentation documentée; voir rapport d'audit"
+    }
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "source_csv": "frame_0000.csv",
+      "visualization": "frames/frame_0000.png",
+      "fields": [
+        "alpha_l",
+        "T_l_K",
+        "T_v_K",
+        "T_interface_K",
+        "q_l_W_m3",
+        "q_v_W_m3",
+        "Gamma_lv_kg_m3_s",
+        "balance_residual_W_m3"
+      ],
+      "field_extrema": {
+        "alpha_l": {
+          "min": 0.00028327692436308505,
+          "max": 0.9935070506873693,
+          "masked_undefined_cells": 0,
+          "unit": "1"
+        },
+        "T_l_K": {
+          "min": 20.2395,
+          "max": 20.314500000000002,
+          "masked_undefined_cells": 0,
+          "unit": "K"
+        },
+        "T_v_K": {
+          "min": 20.220750000000002,
+          "max": 20.33325,
+          "masked_undefined_cells": 0,
+          "unit": "K"
+        },
+        "T_interface_K": {
+          "min": 20.220837599598106,
+          "max": 20.333164154817695,
+          "masked_undefined_cells": 0,
+          "unit": "K"
+        },
+        "q_l_W_m3": {
+          "min": -397156.94410973834,
+          "max": 397280.1203649845,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        },
+        "q_v_W_m3": {
+          "min": -88.66811007514973,
+          "max": 89.32953498357881,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        },
+        "Gamma_lv_kg_m3_s": {
+          "min": -0.8906345807532432,
+          "max": 0.8901698208878396,
+          "masked_undefined_cells": 0,
+          "unit": "kg m$^{-3}$ s$^{-1}$"
+        },
+        "balance_residual_W_m3": {
+          "min": -6.805177690694109e-06,
+          "max": 7.50491744838655e-06,
+          "masked_undefined_cells": 0,
+          "unit": "W m$^{-3}$"
+        }
+      }
+    }
+  ]
+}

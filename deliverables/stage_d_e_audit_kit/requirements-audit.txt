@@ -1,0 +1,4 @@
+numpy
+matplotlib
+CoolProp==8.0.0
+Pillow

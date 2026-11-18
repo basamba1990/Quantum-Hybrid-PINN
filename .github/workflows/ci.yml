@@ -43,8 +43,13 @@ jobs:
 
       - name: Run Python Contract Tests
         run: |
-          python3 -m pip install --disable-pip-version-check --no-input meshio numpy pytest CoolProp
+          python3 -m pip install --disable-pip-version-check --no-input meshio numpy pytest CoolProp Pillow
           python3 -m unittest discover -s tools/tests -p 'test_*.py'
+          python3 -m unittest discover -s research/two_fluid_non_equilibrium -p 'test_*.py' -v
+          python3 research/two_fluid_non_equilibrium/two_fluid_stage_d.py
+          python3 research/two_fluid_non_equilibrium/validate_stage_d.py
+          python3 research/two_fluid_non_equilibrium/two_fluid_stage_e.py
+          python3 research/two_fluid_non_equilibrium/validate_stage_e.py
           python3 -m py_compile \
             tools/generate_lh2_vtu_from_pinn.py \
             tools/persist_solver_g3.py \
