@@ -19,19 +19,18 @@ L’inversion directe `CoolProp(T|rho,u)` est acceptée uniquement si la densit�
 
 ## Couplage du bilan thermique Palier D
 
-Le solveur appelle `interfacial_thermal.py` à chaque pas depuis les états conservatifs reconstruits par les inversions EOS de chaque phase. Il calcule périodiquement `|grad(alpha_l)|`, les distances normales bornées, les conductivités CoolProp, la pression de vapeur, la racine locale `T_interface` et le flux de Schrage. Les termes énergie sont ajoutés au même pas que les flux HLL :
+`interfacial_thermal.py` calcule la température interfaciale locale, le flux surfacique de Schrage `j` et les flux conductifs depuis les états reconstruits par les EOS. La conversion en source volumique est `Gamma_lv=a_i*j`, avec `a_i` en m^-1 et `j` en kg m^-2 s^-1. Les signes positifs correspondent à l'évaporation liquide vers vapeur. La fermeture thermique est :
 
 ```text
-S_E,l = -Q_l
-S_E,v =  Q_v + Gamma_lv*h_fg(T_interface)
-S_E,l + S_E,v = -(Q_l - Q_v - Gamma_lv*h_fg)
+Q_l - Q_v = Gamma_lv*(h_v^i - h_l^i)
+h_fg = h_v^i - h_l^i
 ```
 
-Le sidecar et le validateur contrôlent le nombre de cellules actives, le résidu local et la somme des sources. Le cas de démonstration impose une petite différence thermique lisse entre phases afin d'exercer réellement ce chemin.
+La fermeture renvoie `j`, `Gamma_lv`, `h_l^i`, `h_v^i` et le résidu thermique. L'emploi d'enthalpies de transfert saturées à la même température interfaciale est une convention explicite du modèle.
 
 Chaque CSV de frame exporte aussi `T_interface_K`, `q_l_W_m3`, `q_v_W_m3`, `Gamma_lv_kg_m3_s` et `balance_residual_W_m3`, en plus des champs conservatifs reconstruits. `T_interface_K` est NaN lorsque la densité d'aire interfaciale est sous le seuil : aucune température n'est définie hors interface ; les autres termes d'échange restent finis et nuls dans ces cellules. Les visualisations masquent explicitement ces cellules. Les diagnostics sont recalculés à chaque frame enregistrée, y compris à l'état final.
 
-**Limite physique explicite :** `Gamma_lv` intervient dans le bilan latent, mais sa source de masse n'est pas appliquée aux variables conservatrices de phase et aucune source de quantité de mouvement ni fermeture d'équation de volume n'est activée. Ainsi la masse liquide et vapeur restent conservées séparément dans ce cas ; ce n'est pas encore un solveur d'évaporation/condensation pleinement couplé. La fermeture de vitesse d'interface documentée ci-dessous reste séparée de l'advection de `alpha_l` du solveur, qui n'est pas encore validée pour vitesses distinctes.
+Les sorties thermiques historiques du démonstrateur restent un calcul de fermeture, pas une preuve de simulation pleinement couplée. La suite de travaux documentée ci-dessous ajoute une API de couplage testée séparément ; tant qu'elle n'est pas activée dans le solveur HLL multi-pas, aucun résultat historique ne doit être qualifié de simulation complète de changement de phase.
 
 ## Fermeture cinématique isolée (2D/3D)
 
@@ -46,13 +45,55 @@ Sans flux prescrit, la classe calcule `u_I . n` par compatibilité des deux saut
 
 Le tangentiel est une convention de transport explicite : `u_I,t = w_l P_t u_l + w_v P_t u_v`, où `P_t = I - n n^T` et où l’appelant doit fournir des poids non négatifs sommant à un. Cette loi n’est pas déduite du bilan de masse ; ses poids doivent être justifiés par le modèle d’interface. `face_normal_speed` projette ensuite la vitesse d’interface sur une normale de face FV.
 
+### Raccordement du saut de masse à l'advection de `alpha_l`
+
+`interface_alpha_transport.py` fournit `InterfacialAlphaTransport` pour un champ `alpha_l` 2D/3D périodique. Il reçoit directement le flux surfacique `j` produit par Schrage, reconstruit `a_i=|grad(alpha_l)|` et `n=-grad(alpha_l)/a_i`, met `j=Gamma_lv=0` hors des cellules d'interface actives, puis calcule `Gamma_lv=a_i*j`. Il appelle `InterfaceVelocityClosure` et refuse toute cellule qui ne satisfait pas les deux sauts `j=rho_k (u_k·n-u_I·n)`.
+
+Le pas explicite utilise le transport matériel de l'interface et la correction de divergence :
+
+```text
+alpha_new = alpha - dt div(alpha*u_I) + dt*alpha*div(u_I)
+S_m,l = -Gamma_lv       S_m,v = +Gamma_lv
+S_M,l = -Gamma_lv*u_I   S_M,v = +Gamma_lv*u_I
+S_E,l = -Q_l - Gamma_lv*(h_l^i + |u_I|^2/2)
+S_E,v = +Q_v + Gamma_lv*(h_v^i + |u_I|^2/2)
+S_E,l + S_E,v = -(Q_l-Q_v-Gamma_lv*h_fg)
+```
+
+Cette allocation suppose que la masse transférée emporte les enthalpies saturées à `T_interface`, que la même vitesse `u_I` est utilisée pour son énergie cinétique et qu'aucun travail interfacial additionnel non compensé n'est omis. La chaleur latente n'est pas ajoutée une seconde fois comme terme explicite. La correction `alpha*div(u_I)` est nécessaire si `div(u_I)` n'est pas nul. Les cellules sans aire interfaciale utilisent une vitesse d'extension déclarée ; tout flux surfacique non nul hors interface est rejeté. L'alpha n'est jamais écrêté.
+
+Exemple d'appel, avec `j` et les termes thermiques calculés au même état :
+
+```python
+from interface_alpha_transport import InterfacialAlphaTransport
+
+transport = InterfacialAlphaTransport(tangential_weights=(0.5, 0.5))
+state = transport.advance(alpha_l, rho_l, rho_v, u_l, u_v,
+                          j_schrage, dt, dx,
+                          heat_liquid=Q_l, heat_vapor=Q_v,
+                          enthalpy_liquid_interface=h_l_i,
+                          enthalpy_vapor_interface=h_v_i)
+alpha_l = state.alpha_next
+q_l[0] += dt * state.mass_source_liquid
+q_v[0] += dt * state.mass_source_vapor
+q_l[1:3] += dt * state.momentum_source_liquid
+q_v[1:3] += dt * state.momentum_source_vapor
+q_l[3] += dt * state.energy_source_liquid
+q_v[3] += dt * state.energy_source_vapor
+```
+
+L'API et les sources conservatives ont été testées séparément, mais ne sont pas branchées au démonstrateur `two_fluid_stage_e.py`. Un essai d'intégration temporaire a passé le premier pas mais le recalcul au pas suivant a violé le saut de vitesse; ce code expérimental a été retiré plutôt que de masquer l'incompatibilité. Les détails mesurés, les critères de reprise et le candidat RANS sont consignés dans [COUPLING_STATUS_FR.md](COUPLING_STATUS_FR.md).
+
 Tests reproductibles :
 
 ```bash
 python -m unittest discover -s research/two_fluid_non_equilibrium -p 'test_interface_velocity.py' -v
+python -m unittest discover -s research/two_fluid_non_equilibrium -p 'test_interface_alpha_transport.py' -v
+python -m unittest discover -s research/two_fluid_non_equilibrium -p 'test_interfacial_thermal.py' -v
+python -m unittest discover -s research/two_fluid_non_equilibrium -p 'test_conservation_audit.py' -v
 ```
 
-Ces tests valident la fermeture ponctuelle en 2D/3D (vitesses normales et tangentielles distinctes), le flux prescrit et les erreurs de compatibilité. **Ils ne valident pas encore l’advection de `alpha_l` couplée au transport HLL**, ni la conservation multi-cellule avec sources de phase, quantité de mouvement et énergie ; le cas Stage E est un démonstrateur à un pas et la fermeture n’y est pas encore branchée.
+`conservation_audit.py` contrôle les résidus intégrés par pas pour les deux masses de phase, la masse totale, le momentum total et l'énergie, en plus du résidu de saut et des bornes d'alpha; il suppose des flux périodiques ou des flux de bord audités séparément. Le test multi-maillages porte uniquement sur l'advection périodique d'un profil lisse à vitesse uniforme. **Ni ce test ni les tests de fermeture n'établissent la validité d'un changement de phase couplé aux flux HLL.** Le bilan D et le Stage E historique demeurent distincts de ce raccordement expérimental.
 
 ## Exécution
 

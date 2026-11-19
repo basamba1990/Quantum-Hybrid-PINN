@@ -22,8 +22,15 @@ class InterfacialThermalTests(unittest.TestCase):
             area_density=2e4,
         )
         self.assertGreater(result.mass_transfer, 0.0)
+        self.assertGreater(result.surface_mass_flux, 0.0)
+        self.assertAlmostEqual(result.mass_transfer,
+                               result.area_density * result.surface_mass_flux,
+                               delta=1e-12 * max(abs(result.mass_transfer), 1.0))
         self.assertGreater(result.heat_liquid, 0.0)
         self.assertGreater(result.latent_heat, 0.0)
+        self.assertAlmostEqual(result.latent_heat,
+                               result.interface_enthalpy_vapor - result.interface_enthalpy_liquid,
+                               places=8)
         scale = max(abs(result.heat_liquid), abs(result.heat_vapor),
                     abs(result.mass_transfer * result.latent_heat), 1.0)
         self.assertLess(abs(result.residual) / scale, 1e-9)
@@ -42,6 +49,7 @@ class InterfacialThermalTests(unittest.TestCase):
             distance_vapor=1e-5,
             area_density=2e4,
         )
+        self.assertLess(result.surface_mass_flux, 0.0)
         self.assertLess(result.mass_transfer, 0.0)
 
     def test_zero_area_has_zero_exchange_sources(self):
@@ -55,7 +63,10 @@ class InterfacialThermalTests(unittest.TestCase):
         )
         self.assertEqual(result.heat_liquid, 0.0)
         self.assertEqual(result.heat_vapor, 0.0)
+        self.assertEqual(result.surface_mass_flux, 0.0)
         self.assertEqual(result.mass_transfer, 0.0)
+        self.assertEqual(result.interface_enthalpy_liquid, 0.0)
+        self.assertEqual(result.interface_enthalpy_vapor, 0.0)
         self.assertEqual(result.residual, 0.0)
 
 

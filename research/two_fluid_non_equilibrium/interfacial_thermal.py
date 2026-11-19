@@ -19,7 +19,10 @@ class ThermalBalance:
     area_density: float                 # interfacial area / cell volume [1/m]
     heat_liquid: float                  # Q_l, positive liquid -> interface [W/m3]
     heat_vapor: float                   # Q_v, positive interface -> vapor [W/m3]
+    surface_mass_flux: float            # j, positive evaporation [kg/m2/s]
     mass_transfer: float                # Gamma, positive evaporation [kg/m3/s]
+    interface_enthalpy_liquid: float    # saturated liquid h(T_i) [J/kg]
+    interface_enthalpy_vapor: float     # saturated vapor h(T_i) [J/kg]
     latent_heat: float                  # h_fg [J/kg]
     residual: float                     # Q_l - Q_v - Gamma*h_fg [W/m3]
     conductivity_liquid: float          # [W/m/K]
@@ -65,7 +68,8 @@ class InterfacialThermalBalance:
         Tcrit = float(PropsSI("Tcrit", self.fluid))
         if area_density <= self.area_tolerance:
             Ti = 0.5 * (temperature_liquid + temperature_vapor)
-            return ThermalBalance(Ti, area_density, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
+            return ThermalBalance(Ti, area_density, 0.0, 0.0, 0.0, 0.0,
+                                  0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
 
         kl = float(PropsSI("L", "T", temperature_liquid, "Q", 0, self.fluid))
         kv = float(PropsSI("L", "T", temperature_vapor, "Q", 1, self.fluid))
@@ -76,7 +80,7 @@ class InterfacialThermalBalance:
         if not lower < upper:
             raise ValueError("no interface-temperature bracket inside the CoolProp EOS domain")
 
-        def terms(Ti: float) -> tuple[float, float, float, float, float]:
+        def terms(Ti: float) -> tuple[float, float, float, float, float, float, float, float]:
             ql_surface = kl * (temperature_liquid - Ti) / distance_liquid
             qv_surface = kv * (Ti - temperature_vapor) / distance_vapor
             psat = float(PropsSI("P", "T", Ti, "Q", 0, self.fluid))
@@ -85,10 +89,13 @@ class InterfacialThermalBalance:
                 psat / math.sqrt(2.0 * math.pi * self.specific_gas_constant * Ti)
                 - pressure_vapor / math.sqrt(2.0 * math.pi * self.specific_gas_constant * temperature_vapor)
             )
-            hfg = float(PropsSI("H", "T", Ti, "Q", 1, self.fluid)) - float(
-                PropsSI("H", "T", Ti, "Q", 0, self.fluid)
-            )
-            return ql_surface, qv_surface, area_density * gamma_surface, hfg, area_density * (ql_surface - qv_surface - gamma_surface * hfg)
+            h_liquid_i = float(PropsSI("H", "T", Ti, "Q", 0, self.fluid))
+            h_vapor_i = float(PropsSI("H", "T", Ti, "Q", 1, self.fluid))
+            hfg = h_vapor_i - h_liquid_i
+            gamma = area_density * gamma_surface
+            residual = area_density * (ql_surface - qv_surface - gamma_surface * hfg)
+            return (ql_surface, qv_surface, gamma_surface, gamma,
+                    h_liquid_i, h_vapor_i, hfg, residual)
 
         flo, fhi = terms(lower)[-1], terms(upper)[-1]
         if not (math.isfinite(flo) and math.isfinite(fhi)) or flo * fhi > 0:
@@ -108,7 +115,14 @@ class InterfacialThermalBalance:
             if upper - lower <= self.root_tolerance * max(abs(mid), 1.0):
                 break
         Ti = 0.5 * (lower + upper)
-        ql_surface, qv_surface, gamma, hfg, _ = terms(Ti)
+        ql_surface, qv_surface, j_surface, gamma, h_liquid_i, h_vapor_i, hfg, _ = terms(Ti)
         Ql, Qv = area_density * ql_surface, area_density * qv_surface
         residual = Ql - Qv - gamma * hfg
-        return ThermalBalance(Ti, area_density, Ql, Qv, gamma, hfg, residual, kl, kv)
+        return ThermalBalance(
+            interface_temperature=Ti, area_density=area_density,
+            heat_liquid=Ql, heat_vapor=Qv, surface_mass_flux=j_surface,
+            mass_transfer=gamma, interface_enthalpy_liquid=h_liquid_i,
+            interface_enthalpy_vapor=h_vapor_i, latent_heat=hfg,
+            residual=residual, conductivity_liquid=kl,
+            conductivity_vapor=kv,
+        )
