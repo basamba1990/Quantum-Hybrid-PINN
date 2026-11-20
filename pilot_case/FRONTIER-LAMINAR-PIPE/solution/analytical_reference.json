@@ -1,0 +1,21 @@
+{
+  "case_id": "laminar_pipe_v1",
+  "reference_type": "analytical_hagen_poiseuille_not_cfd_run",
+  "inputs": {
+    "diameter_m": 0.01,
+    "length_m": 1.0,
+    "density_kg_m3": 1000.0,
+    "dynamic_viscosity_Pa_s": 0.001,
+    "mean_velocity_m_s": 0.01
+  },
+  "expected": {
+    "reynolds_number": 100.0,
+    "area_m2": 7.853981633974483e-05,
+    "volumetric_flow_m3_s": 7.853981633974483e-07,
+    "mass_flow_kg_s": 0.0007853981633974483,
+    "pressure_drop_Pa": 3.2,
+    "pressure_gradient_Pa_m": 3.2,
+    "centerline_velocity_m_s": 0.02,
+    "wall_shear_stress_Pa": 0.008
+  }
+}
