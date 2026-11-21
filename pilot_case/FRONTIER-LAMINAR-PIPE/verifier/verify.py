@@ -20,9 +20,19 @@ EXPECTED = {
     "dynamic_viscosity_Pa_s": 0.001,
     "mean_velocity_m_s": 0.010,
 }
-PRESSURE_REL_TOL = 0.15
-MASS_BALANCE_REL_TOL = 0.01
-MAX_RESIDUAL = 1.0e-5
+# Tolerances calibrated on a real OpenFOAM v2512 run of the reference case
+# (wedge, 9600 cells, simpleFoam, 5000 iterations; see submission/report.md):
+#   pressure drop measured 3.2051 Pa vs 3.2 Pa analytical  -> +0.159 %
+#   mass flow measured 7.8440e-4 kg/s vs 7.8540e-4 nominal  -> -0.127 %
+#   relative mass imbalance measured                        -> 9.2e-11
+#   worst final residual (Uz) measured                      -> 4.42e-7
+# Each gate keeps a wide margin over the measured error while still rejecting
+# physically wrong answers (e.g. a 10 % pressure error fails).
+PRESSURE_REL_TOL = 0.05        # 31x the measured 0.159 % deviation
+MASS_FLOW_REL_TOL = 0.02       # 16x the measured 0.127 % deviation
+MASS_BALANCE_REL_TOL = 0.005   # 5e10x the measured imbalance, still strict
+REYNOLDS_REL_TOL = 0.01        # 8x the measured 0.127 % deviation
+MAX_RESIDUAL = 1.0e-5          # 23x the worst measured final residual
 INPUT_REL_TOL = 1.0e-8
 
 class ValidationError(Exception):
@@ -91,10 +101,10 @@ def validate(data: Any) -> list[str]:
     mdot_out = number(results, "outlet_mass_flow_kg_s", "results")
     require(re > 0 and dp > 0 and mdot_in > 0 and mdot_out > 0,
             "Reynolds number, pressure drop, and mass flow rates must be positive")
-    near(re, expected_re, 0.02, "results.reynolds_number")
+    near(re, expected_re, REYNOLDS_REL_TOL, "results.reynolds_number")
     near(dp, expected_dp, PRESSURE_REL_TOL, "results.pressure_drop_Pa vs analytical Poiseuille reference")
-    near(mdot_in, expected_mdot, 0.03, "results.inlet_mass_flow_kg_s vs specified flow")
-    near(mdot_out, expected_mdot, 0.03, "results.outlet_mass_flow_kg_s vs specified flow")
+    near(mdot_in, expected_mdot, MASS_FLOW_REL_TOL, "results.inlet_mass_flow_kg_s vs specified flow")
+    near(mdot_out, expected_mdot, MASS_FLOW_REL_TOL, "results.outlet_mass_flow_kg_s vs specified flow")
     balance = abs(mdot_in - mdot_out) / max(abs(mdot_in), abs(mdot_out), 1e-30)
     require(balance <= MASS_BALANCE_REL_TOL,
             f"mass conservation error {balance:.3%} exceeds {MASS_BALANCE_REL_TOL:.1%}")

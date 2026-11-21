@@ -30,5 +30,26 @@ class VerifyTests(unittest.TestCase):
         with self.assertRaises(verify.ValidationError):
             verify.validate(self.data)
 
+    def test_measured_reference_run_passes(self):
+        """Values archived from the real v2512 run must satisfy the gates."""
+        measured = json.loads((ROOT / "submission" / "result.json").read_text())
+        details = verify.validate(measured)
+        self.assertTrue(any("delta_p" in line for line in details))
+
+    def test_pressure_just_inside_calibrated_tolerance_passes(self):
+        self.data["results"]["pressure_drop_Pa"] = 3.2 * 1.04
+        self.assertTrue(verify.validate(self.data))
+
+    def test_pressure_just_outside_calibrated_tolerance_fails(self):
+        self.data["results"]["pressure_drop_Pa"] = 3.2 * 1.06
+        with self.assertRaises(verify.ValidationError):
+            verify.validate(self.data)
+
+    def test_mass_flow_outside_calibrated_tolerance_fails(self):
+        self.data["results"]["inlet_mass_flow_kg_s"] = 0.00078539816 * 1.03
+        self.data["results"]["outlet_mass_flow_kg_s"] = 0.00078539816 * 1.03
+        with self.assertRaises(verify.ValidationError):
+            verify.validate(self.data)
+
 if __name__ == "__main__":
     unittest.main()

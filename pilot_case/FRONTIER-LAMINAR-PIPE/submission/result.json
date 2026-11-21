@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "laminar_pipe_v1",
+  "geometry": {
+    "diameter_m": 0.01,
+    "length_m": 1.0
+  },
+  "fluid": {
+    "density_kg_m3": 1000.0,
+    "dynamic_viscosity_Pa_s": 0.001
+  },
+  "flow": {
+    "mean_velocity_m_s": 0.01
+  },
+  "solver": {
+    "name": "simpleFoam",
+    "version": "OpenFOAM-v2512",
+    "converged": true,
+    "final_residuals": {
+      "p": 7.876124382e-11,
+      "U": 4.418670899e-7
+    }
+  },
+  "results": {
+    "reynolds_number": 99.8731243866,
+    "pressure_drop_Pa": 3.2050991603,
+    "inlet_mass_flow_kg_s": 0.000784401684624,
+    "outlet_mass_flow_kg_s": 0.000784401684696
+  }
+}

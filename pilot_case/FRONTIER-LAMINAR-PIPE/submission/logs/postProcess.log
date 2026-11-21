@@ -1,0 +1,88 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2512                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _87ed40d2-20251219 OPENFOAM=2512 version=2512
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam -postProcess -latestTime
+Date   : Nov 21 2026
+Time   : 07:24:51
+Host   : 1b7c66f3bb78
+PID    : 471
+I/O    : uncollated
+Case   : /work/case
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 5000
+
+
+SIMPLE: convergence criteria
+    field p	 tolerance 1e-06
+    field U	 tolerance 1e-06
+
+surfaceFieldValue inletPressure:
+    operation     = areaAverage
+
+
+surfaceFieldValue outletPressure:
+    operation     = areaAverage
+
+
+surfaceFieldValue inletPhi:
+    operation     = sum
+
+
+surfaceFieldValue outletPhi:
+    operation     = sum
+
+
+Time = 5000
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+No MRF models present
+
+No finite volume options present
+surfaceFieldValue inletPressure write:
+    total faces   = 40
+    total area    = 1.089446784e-06
+
+    areaAverage(inlet) of p = 0.003913592916
+
+surfaceFieldValue outletPressure write:
+    total faces   = 40
+    total area    = 1.089446784e-06
+
+    areaAverage(outlet) of p = 0
+
+surfaceFieldValue inletPhi write:
+    total faces   = 40
+    total area    = 1.089446784e-06
+
+    sum(inlet) of phi = -1.089446784e-08
+
+surfaceFieldValue outletPhi write:
+    total faces   = 40
+    total area    = 1.089446784e-06
+
+    sum(outlet) of phi = 1.089446784e-08
+
+
+End
+
