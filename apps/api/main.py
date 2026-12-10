@@ -42,6 +42,7 @@ from cfd_worker_router import router as cfd_worker_router
 from hydrogen_api_v2 import router as hydrogen_v2_router
 from pccv_router import router as pccv_router
 from lh2_tank_router import router as lh2_tank_router
+from measurement_traceability_router import router as measurement_traceability_router
 
 # Sweet Spot Analyzer — Lazy import (Industrial Grade Stability Analysis)
 def _get_sweet_spot_analyzer():
@@ -102,6 +103,7 @@ app.include_router(cfd_worker_router)
 app.include_router(hydrogen_v2_router)
 app.include_router(pccv_router)
 app.include_router(lh2_tank_router)
+app.include_router(measurement_traceability_router)
 
 # Lazy import du pipeline CAO industriel (volets 1–9) pour ne pas bloquer
 # le démarrage : les portes G0–G5 restent évaluées au runtime.

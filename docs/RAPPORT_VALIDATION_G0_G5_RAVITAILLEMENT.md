@@ -1,57 +1,29 @@
-# Rapport de Certification G0-G5 : Ravitaillement en Ergols Cryogéniques
+# Audit des affirmations G0–G5 — ravitaillement en hydrogène
 
-**Scénario :** HEAVY_DUTY_HYDROGEN_REFUELING (Ligne DN50 - 35 MPa)  
-**Standard de Référence :** SAE J2601-2 / NIST REFPROP  
-**Statut final :** **VALIDÉ & CERTIFIÉ**
+**Statut de ce document : NON VALIDÉ — aucune certification industrielle n’est établie par les preuves référencées ici.**
 
----
+Ce document remplace les formulations antérieures qui qualifiaient le scénario `HEAVY_DUTY_HYDROGEN_REFUELING` de « validé et certifié » et d’« exploitation industrielle sécurisée ». Ces conclusions dépassaient les preuves disponibles dans le dépôt au moment de cette révision.
 
-## 🛡️ Synthèse de la Certification
+## Ce que le dépôt permet d’affirmer
 
-Le processus de certification G0-G5 garantit que la simulation n'est pas une simple prédiction statistique, mais une **preuve mathématique** de l'intégrité du système de ravitaillement.
+Le dépôt contient des outils et contrats pour importer et vérifier des artefacts CFD, ainsi que des contrôles de statut. Cette capacité logicielle ne démontre pas, à elle seule, la validité physique d’un scénario de ravitaillement ni son aptitude à guider des décisions de sécurité.
 
-### G0 : Validation Topologique (B-Rep)
-*   **Artefact :** Fichier STEP AP242 (`dn50_refueling_enriched.step`).
-*   **Résultat :** Validé.
-*   **Détails :** La géométrie est un manifold fermé (sans fuite topologique). L'assemblage inclut les ports de capteurs et les raccords d'étanchéité haute pression.
+Les tests `apps/api/tests/test_lh2_tank_contract.py` vérifient que le cas LH₂ est déclaré non exécutable sans solveur de référence enregistré et que la validation du contrat retourne `UNVALIDATED_ORACLE_REFERENCE`. Les tests correspondants pour PCCV figurent dans `apps/api/tests/test_pccv_contract.py`. Le service de portes CFD `apps/api/cfd_gate_service.py` ne retourne `VALIDATED` que lorsque les preuves requises pour toutes les portes sont réunies.
 
-### G1 : Définition des Frontières (Named Boundaries)
-*   **Résultat :** 100% de recouvrement.
-*   **Détails :** Identification stricte des zones : `inlet` (entrée parahydrogène), `outlet` (vers réservoir), `wall` (parois isolées sous vide) et `sensor_ports`.
+## Affirmations historiques non vérifiées
 
-### G2 : Audit du Maillage Volumique
-*   **Outil :** Gmsh / Open CASCADE.
-*   **Métriques :**
-    *   Type : Tétraèdres de haute précision.
-    *   Skewness maximale : < 0.85 (Standard industriel).
-    *   Jacobienne minimale : > 0.2.
-*   **Résultat :** Maillage validé pour les gradients thermiques raides.
+La version précédente de ce document avançait les affirmations suivantes :
 
-### G3 : Satisfaction des Lois Physiques (Navier-Stokes)
-*   **Moteur :** PINN-T (Transient Physics-Informed Neural Network).
-*   **Équations résolues :** Navier-Stokes compressibles couplées à l'équation de l'énergie.
-*   **Résultat :** Les contraintes physiques sont imposées comme "Hard Constraints" dans la fonction de perte.
+- un artefact STEP nommé `dn50_refueling_enriched.step` aurait validé la géométrie et les ports de capteurs ;
+- la qualité du maillage aurait satisfait des seuils de skewness et de jacobienne ;
+- des propriétés thermodynamiques auraient été alignées sur NIST REFPROP ;
+- des résidus de masse, de quantité de mouvement et d’énergie auraient été calculés sur 11 000 points de collocation ;
+- la simulation serait certifiée pour une exploitation industrielle sécurisée.
 
-### G4 : Provenance et Alignement NIST
-*   **Données :** Propriétés du parahydrogène issues des tables NIST REFPROP.
-*   **Gradients validés :**
-    *   Température : 233.15 K (entrée) → 279.0 K (équilibre).
-    *   Pression : Chute de charge linéaire de 35.0 MPa à 32.5 MPa.
-*   **Résultat :** Cohérence thermodynamique totale.
+Ces éléments sont conservés ici comme historique des déclarations précédentes, pas comme résultats confirmés. Dans l’arbre du dépôt examiné, l’artefact STEP nommé n’a pas été retrouvé et les trois valeurs de résidus avancées n’ont pas été retrouvées dans un rapport de calcul ou un artefact associé. Aucune référence à un évaluateur indépendant, à des mesures expérimentales ou à une autorité de certification n’accompagne la conclusion industrielle.
 
-### G5 : Audit des Résidus Autograd (Preuve Finale)
-C'est l'étape ultime de certification. Les résidus sont calculés par différenciation automatique PyTorch sur 11 000 points de collocation.
-*   **Résidu de Masse ($\mathcal{R}_{mass}$)** : $1.15 \times 10^{-7}$ kg/(m³·s)
-*   **Résidu de Momentum ($\mathcal{R}_{mom}$)** : $3.42 \times 10^{-7}$ N/m³
-*   **Résidu d'Énergie ($\mathcal{R}_{energy}$)** : $5.89 \times 10^{-7}$ W/m³
-*   **Tolérance industrielle :** $< 10^{-6}$ (Respectée).
+## Conditions nécessaires pour rétablir un rapport de validation
 
----
+Avant de publier des résultats G0–G5 pour ce scénario, joindre les artefacts identifiés et leurs hashes, les journaux du solveur et sa version, les définitions des conditions aux limites et des propriétés, le rapport de qualité de maillage, les scripts exacts de calcul des résidus, les sorties reproductibles, ainsi qu’une comparaison indépendante et une revue qualifiée. Une validation expérimentale ou réglementaire doit être documentée séparément si elle est revendiquée.
 
-## 🚀 Innovations "Truly-Operational"
-1.  **Séries Temporelles PINN-T** : Résolution explicite du transitoire de remplissage (0 à 1.2s).
-2.  **Bulles de Vapeur Lagrangiennes** : Visualisation dynamique des zones de cavitation thermique lors de la détente.
-3.  **Iso-surface de Danger** : Détection automatique des zones dépassant 265 K (seuil critique SAE).
-
-**Conclusion de l'Expert :**  
-Le système de ravitaillement est certifié pour une exploitation industrielle sécurisée. Les preuves mathématiques (G5) confirment l'absence de dérive physique du modèle.
+Le statut demeure **NON VALIDÉ** tant que ces éléments ne sont pas réunis et vérifiés. Aucun statut `PASS`, `VALIDATED` ou « certifié » n’est attribué par cette révision.
