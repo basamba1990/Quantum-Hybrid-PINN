@@ -10,6 +10,11 @@ from __future__ import annotations
 import argparse, hashlib, json
 from pathlib import Path
 
+FIELD_DESCRIPTORS = {
+    "p": {"unit": "m^2/s^2", "quantity": "kinematic pressure"},
+    "U": {"unit": "m/s", "quantity": "velocity"},
+}
+
 def sha256(p: Path) -> str:
     h = hashlib.sha256()
     with p.open("rb") as f:
@@ -39,7 +44,7 @@ def main() -> int:
     out = {
       "contractVersion": "cfd-volume.v1", "caseId": args.case_id, "meshRevision": args.mesh_revision,
       "coordinateSystem": "cartesian-right-handed", "lengthUnit": "m",
-      "fieldDescriptors": {"pressure": {"unit": "Pa", "quantity": "pressure"}, "temperature": {"unit": "K", "quantity": "temperature"}, "velocity": {"unit": "m/s", "quantity": "velocity"}, "density": {"unit": "kg/m3", "quantity": "density"}},
+      "fieldDescriptors": FIELD_DESCRIPTORS,
       "boundarySets": manifest["boundarySets"], "provenance": manifest["provenance"], "residuals": manifest["finalResiduals"],
       "references": manifest["references"], "frames": frames,
       "transientProof": {"solverCaseHash": sha256(root / "solver_case.tar.gz"), "runManifestHash": sha256(root / "run_manifest.json"), "residualHistoryHash": sha256(root / "residual_history.csv"), "balanceHistoryHash": sha256(root / "balance_history.csv"), "exportManifestHash": sha256(root / "export_manifest.json"), "runLogHash": sha256(root / "solver.log"), "timeStepSeconds": float(manifest["timeStepSeconds"]), "frameTimesSeconds": times, "residualNorm": manifest.get("residualNorm", "L2"), "solverCompleted": True, "calculatedBy": manifest["provenance"]["solver"]},

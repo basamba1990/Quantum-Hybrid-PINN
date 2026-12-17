@@ -5,21 +5,13 @@
   "coordinateSystem": "cartesian-right-handed",
   "lengthUnit": "m",
   "fieldDescriptors": {
-    "pressure": {
-      "unit": "Pa",
-      "quantity": "pressure"
+    "p": {
+      "unit": "m^2/s^2",
+      "quantity": "kinematic pressure"
     },
-    "temperature": {
-      "unit": "K",
-      "quantity": "temperature"
-    },
-    "velocity": {
+    "U": {
       "unit": "m/s",
       "quantity": "velocity"
-    },
-    "density": {
-      "unit": "kg/m3",
-      "quantity": "density"
     }
   },
   "boundarySets": [
