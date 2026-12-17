@@ -52,6 +52,7 @@ export function CFDImportForm({ caseId, projectId, analysisId, onBeforeImport, o
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState<CfdImportResponse | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [sidecarCaseId, setSidecarCaseId] = useState<string | null>(null)
 
   function selectVtu(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? [])
@@ -80,11 +81,20 @@ export function CFDImportForm({ caseId, projectId, analysisId, onBeforeImport, o
     setError(null)
     setResult(null)
     setSidecar(file)
+    void file.text().then(text => {
+      try {
+        const metadata = JSON.parse(text) as { caseId?: unknown }
+        setSidecarCaseId(typeof metadata.caseId === 'string' && metadata.caseId.trim() ? metadata.caseId.trim() : null)
+      } catch {
+        setSidecarCaseId(null)
+      }
+    })
   }
 
   async function submit() {
     setError(null)
     setResult(null)
+    let importCaseId = caseId.trim()
     if (!caseId.trim()) {
       setError('Enter the project or scenario identifier first.')
       return
@@ -99,9 +109,9 @@ export function CFDImportForm({ caseId, projectId, analysisId, onBeforeImport, o
       if (!declaredCaseId) {
         throw new Error('The sidecar must declare a non-empty caseId before upload.')
       }
-      if (declaredCaseId !== caseId.trim()) {
-        throw new Error(`Case ID mismatch: the sidecar declares “${declaredCaseId}”. Enter that exact value before uploading.`)
-      }
+      // The project identifier and the CFD artifact's caseId are distinct
+      // namespaces. Persist the exact identifier declared by the sidecar.
+      importCaseId = declaredCaseId
     } catch (caught) {
       const message = caught instanceof SyntaxError
         ? 'Sidecar rejected: invalid JSON.'
@@ -137,7 +147,7 @@ export function CFDImportForm({ caseId, projectId, analysisId, onBeforeImport, o
         if (userError || !user) throw new Error('Supabase session is missing or expired.')
         const { data: analysis, error: analysisError } = await supabase
           .from('analyses')
-          .insert({ project_id: ensuredProjectId, user_id: user.id, title: `CFD import: ${caseId.trim()}`, description: 'Analysis created for the verified CFD artifact import.', analysis_type: 'cfd_import', status: 'pending' })
+          .insert({ project_id: ensuredProjectId, user_id: user.id, title: `CFD import: ${importCaseId}`, description: 'Analysis created for the verified CFD artifact import.', analysis_type: 'cfd_import', status: 'pending' })
           .select('id')
           .single()
         if (analysisError || !analysis?.id) throw new Error(`CFD analysis creation failed: ${analysisError?.message ?? 'missing identifier'}`)
@@ -148,7 +158,7 @@ export function CFDImportForm({ caseId, projectId, analysisId, onBeforeImport, o
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          caseId,
+          caseId: importCaseId,
           projectId: ensuredProjectId,
           analysisId: ensuredAnalysisId,
           files: vtuFiles.map(file => ({ name: file.name, size: file.size, contentType: file.type || 'application/xml' })),
@@ -198,7 +208,7 @@ export function CFDImportForm({ caseId, projectId, analysisId, onBeforeImport, o
           headers: { 'Content-Type': 'application/json' },
           credentials: 'include',
           body: JSON.stringify({
-            caseId,
+            caseId: importCaseId,
             projectId: ensuredProjectId,
             analysisId: ensuredAnalysisId,
             sessionId: sessionPayload.sessionId,
@@ -262,6 +272,8 @@ export function CFDImportForm({ caseId, projectId, analysisId, onBeforeImport, o
         <input className="mt-2 block w-full text-sm text-slate-300" type="file" accept="application/json,.json" onChange={selectSidecar} disabled={busy} />
         <span className="mt-1 block text-xs text-slate-500">The sidecar must declare the exact hash of every frame.</span>
       </label>
+
+      {sidecar && <div className="text-xs text-slate-400">CFD case ID from sidecar: <code className="text-cyan-200">{sidecarCaseId ?? 'unavailable — check the JSON'}</code> · independent from the project identifier.</div>}
 
       <div className="flex items-start gap-2 border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-100">
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
