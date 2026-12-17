@@ -16,6 +16,7 @@ import { fr } from 'date-fns/locale'
 import { resolveVisualizationScenario } from '@/lib/visualization-data'
 import { loadCertifiedCfdDataset } from '@/lib/cfd/cfd-repository'
 import { loadCfdVtuSeries } from '@/lib/cfd/cfd-loader'
+import { resolveCfdDemoPreviewBase } from '@/lib/cfd/demo-preview'
 
 const CFDViewer = dynamic(
   () => import('@/components/cfd/CFDViewer'),
@@ -86,11 +87,13 @@ export default function SimulationsPage() {
       setDemoCfdBuffers(null)
       setDemoCfdError(null)
       const projectText = [selectedProject?.name, selectedProject?.description, selectedProject?.scenario_type].filter(Boolean).join(' ')
-      if (!selectedProject || !/PCCV|TRANSIENT|LH2/i.test(projectText)) return
+      if (!selectedProject || !/PCCV|LH2/i.test(projectText)) return
+      const previewBase = resolveCfdDemoPreviewBase(projectText)
+      if (!previewBase) {
+        setDemoCfdError('Aucun calcul LH₂ expérimental ou validé n’est affiché. Le preview synthétique est désactivé.')
+        return
+      }
       try {
-        const previewBase = /PCCV|TRANSIENT/i.test(projectText)
-          ? '/cfd-demo/pccv-transient-run-001-real'
-          : '/cfd-demo/lh2-tank-preview'
         const sidecarResponse = await fetch(`${previewBase}/sidecar.json`, { cache: 'force-cache' })
         if (!sidecarResponse.ok) throw new Error(`Sidecar CFD indisponible (${sidecarResponse.status}).`)
         const sidecar = await sidecarResponse.json()
@@ -160,6 +163,11 @@ export default function SimulationsPage() {
               <div className="h-[600px] rounded-[40px] overflow-hidden border border-white/10 bg-slate-900/50">
                 <CFDViewer dataset={viewerBuffers} className="min-h-[600px]" />
               </div>
+              {demoCfdBuffers && !certifiedCfd.buffers && (
+                <div role="status" className="rounded-2xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs leading-5 text-amber-100">
+                  Démonstration PCCV calculée archivée: OpenFOAM v2512 / pimpleFoam, 104&nbsp;950 cellules, t = 0–0,07 s. La géométrie est analytique reconstruite, pas la CAO officielle. Les champs disponibles sont p cinématique (m²/s²) et U (m/s). Aucune comparaison de référence, validation LH₂, expérimentale ou LAME n’est revendiquée.
+                </div>
+              )}
               {demoCfdError && !certifiedCfd.buffers && (
                 <div role="alert" className="rounded-2xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-xs text-amber-100">
                   Preview CFD indisponible : {demoCfdError}
