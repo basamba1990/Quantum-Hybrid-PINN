@@ -106,6 +106,38 @@ class QHPHttpTests(unittest.TestCase):
             self.assertEqual(response.status_code, 401)
             self.assertEqual(response.json()["error"]["code"], "UNAUTHENTICATED")
 
+    def test_service_authentication_never_echoes_key_and_protects_reads(self) -> None:
+        secret = "never-return-this-service-key"
+        with patch.dict(os.environ, {"QHP_API_KEY": secret}):
+            response = self.client.get("/v1/trace/executions/by-request", params={"request_id": "x"})
+            self.assertEqual(response.status_code, 401)
+            self.assertNotIn(secret, response.text)
+            authorized = self.client.get(
+                "/v1/trace/executions/by-request",
+                params={"request_id": "missing"},
+                headers={"Authorization": f"Bearer {secret}"},
+            )
+            self.assertEqual(authorized.status_code, 404)
+            self.assertNotIn(secret, authorized.text)
+
+    def test_lookup_identifier_is_bounded(self) -> None:
+        with patch.dict(os.environ, {"QHP_API_KEY": "test-secret"}):
+            response = self.client.get(
+                "/v1/trace/executions/by-request",
+                params={"request_id": "r" * 129},
+                headers=self.headers,
+            )
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json()["error"]["code"], "INVALID_IDENTIFIER")
+
+    def test_envelope_error_does_not_reflect_user_supplied_value(self) -> None:
+        with patch.dict(os.environ, {"QHP_API_KEY": "test-secret"}):
+            invalid = deepcopy(self.envelope)
+            invalid["measurement"]["unit"] = "private-user-value"
+            response = self.client.post("/v1/trace/execute", json=invalid, headers=self.headers)
+        self.assertEqual(response.status_code, 422)
+        self.assertNotIn("private-user-value", response.text)
+
     def test_executes_pvt_and_replays_identically(self) -> None:
         with patch.dict(os.environ, {"QHP_API_KEY": "test-secret"}):
             first = self.client.post("/v1/trace/execute", json=self.envelope, headers=self.headers)

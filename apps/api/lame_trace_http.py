@@ -35,6 +35,10 @@ from lame_trace_contract import (
 )
 
 MAX_REQUEST_BYTES = 256 * 1024
+MAX_JSON_DEPTH = 32
+MAX_JSON_NODES = 10_000
+MAX_JSON_STRING_LENGTH = 16_384
+MAX_LOOKUP_ID_LENGTH = 128
 
 
 def _error(status: int, code: str, message: str, **details: Any) -> JSONResponse:
@@ -54,6 +58,32 @@ def _api_key_is_valid(request: Request) -> bool:
     if not expected or not supplied:
         return False
     return hmac.compare_digest(supplied.encode("utf-8"), expected.encode("utf-8"))
+
+
+def _validate_json_bounds(value: Any) -> bool:
+    """Bound parser output complexity independently of the raw-body limit."""
+    stack: list[tuple[Any, int]] = [(value, 0)]
+    nodes = 0
+    while stack:
+        item, depth = stack.pop()
+        nodes += 1
+        if nodes > MAX_JSON_NODES or depth > MAX_JSON_DEPTH:
+            return False
+        if isinstance(item, str):
+            if len(item) > MAX_JSON_STRING_LENGTH:
+                return False
+        elif isinstance(item, dict):
+            for key, child in item.items():
+                if not isinstance(key, str) or len(key) > MAX_JSON_STRING_LENGTH:
+                    return False
+                stack.append((child, depth + 1))
+        elif isinstance(item, list):
+            stack.extend((child, depth + 1) for child in item)
+    return True
+
+
+def _valid_lookup_id(value: str) -> bool:
+    return bool(value.strip()) and len(value) <= MAX_LOOKUP_ID_LENGTH
 
 
 def _execution_envelope(envelope: dict[str, Any], execution_id: str, runner: Any) -> dict[str, Any]:
@@ -140,23 +170,34 @@ def create_app(
                     return _error(413, "REQUEST_TOO_LARGE", "Request body exceeds the configured limit.")
             except ValueError:
                 return _error(400, "INVALID_CONTENT_LENGTH", "Content-Length must be an integer.")
-        raw = await request.body()
-        if len(raw) > MAX_REQUEST_BYTES:
-            return _error(413, "REQUEST_TOO_LARGE", "Request body exceeds the configured limit.")
+        raw_buffer = bytearray()
+        async for chunk in request.stream():
+            if len(raw_buffer) + len(chunk) > MAX_REQUEST_BYTES:
+                return _error(413, "REQUEST_TOO_LARGE", "Request body exceeds the configured limit.")
+            raw_buffer.extend(chunk)
+        raw = bytes(raw_buffer)
         try:
-            envelope = json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
+            envelope = json.loads(
+                raw.decode("utf-8"),
+                parse_constant=lambda _value: (_ for _ in ()).throw(ValueError("invalid JSON number")),
+            )
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError, RecursionError):
             return _error(400, "INVALID_JSON", "Request body must be valid UTF-8 JSON.")
+        if not _validate_json_bounds(envelope):
+            return _error(422, "INVALID_ENVELOPE", "The trace envelope exceeds an input complexity limit.")
         if not isinstance(envelope, dict):
             return _error(422, "INVALID_ENVELOPE", "The trace envelope must be a JSON object.")
+        trace_id = envelope.get("trace_id")
+        if not isinstance(trace_id, str) or not _valid_lookup_id(trace_id):
+            return _error(422, "INVALID_ENVELOPE", "The trace envelope identifier is invalid or exceeds its size limit.")
 
         request_id = request.headers.get("x-idempotency-key") or envelope.get("trace_id")
         if not isinstance(request_id, str) or not request_id.strip() or len(request_id) > 128:
             return _error(422, "INVALID_IDEMPOTENCY_KEY", "X-Idempotency-Key or a valid trace_id is required.")
         try:
             fingerprint = sha256_hex(envelope)
-        except (TypeError, ValueError) as exc:
-            return _error(422, "INVALID_ENVELOPE", str(exc))
+        except (TypeError, ValueError):
+            return _error(422, "INVALID_ENVELOPE", "The trace envelope is invalid.")
 
         try:
             previous = registry.get_by_request_id(request_id)
@@ -167,8 +208,8 @@ def create_app(
 
         try:
             validate_v1_envelope(envelope)
-        except (KeyError, TypeError, ValueError) as exc:
-            return _error(422, "INVALID_ENVELOPE", str(exc))
+        except (KeyError, TypeError, ValueError, RecursionError):
+            return _error(422, "INVALID_ENVELOPE", "The trace envelope is invalid.")
 
         execution_id = f"qhp-exec-{uuid.uuid4().hex}"
         exact_input = envelope["transmission"]["exact_qhp_input"]
@@ -198,9 +239,9 @@ def create_app(
 
         try:
             response = await asyncio.to_thread(_execution_envelope, envelope, execution_id, execution_runner)
-        except (KeyError, TypeError, ValueError) as exc:
+        except (KeyError, TypeError, ValueError, RecursionError):
             registry.fail(execution_id)
-            return _error(422, "EXECUTION_REJECTED", str(exc))
+            return _error(422, "EXECUTION_REJECTED", "The QHP execution input was rejected.")
         except Exception:
             registry.fail(execution_id)
             return _error(503, "EXECUTION_FAILED", "The QHP model execution failed.")
@@ -223,6 +264,8 @@ def create_app(
     async def execution_by_request(request: Request, request_id: str) -> JSONResponse:
         if not _api_key_is_valid(request):
             return _error(401, "UNAUTHENTICATED", "A valid QHP API key is required.")
+        if not _valid_lookup_id(request_id):
+            return _error(422, "INVALID_IDENTIFIER", "The request_id is invalid or exceeds its size limit.")
         try:
             record = registry.get_by_request_id(request_id)
         except ExecutionRecordIntegrityError:
@@ -235,6 +278,8 @@ def create_app(
     async def execution_by_trace(request: Request, trace_id: str) -> JSONResponse:
         if not _api_key_is_valid(request):
             return _error(401, "UNAUTHENTICATED", "A valid QHP API key is required.")
+        if not _valid_lookup_id(trace_id):
+            return _error(422, "INVALID_IDENTIFIER", "The trace_id is invalid or exceeds its size limit.")
         try:
             record = registry.get_by_trace_id(trace_id)
         except ExecutionRecordIntegrityError:
@@ -247,6 +292,8 @@ def create_app(
     async def execution_by_id(request: Request, execution_id: str) -> JSONResponse:
         if not _api_key_is_valid(request):
             return _error(401, "UNAUTHENTICATED", "A valid QHP API key is required.")
+        if not _valid_lookup_id(execution_id):
+            return _error(422, "INVALID_IDENTIFIER", "The execution_id is invalid or exceeds its size limit.")
         try:
             record = registry.get_by_execution_id(execution_id)
         except ExecutionRecordIntegrityError:

@@ -52,6 +52,12 @@ class SQLiteExecutionRegistry:
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA busy_timeout = 30000")
         conn.execute("PRAGMA synchronous = FULL")
+        if os.name == "posix":
+            # The registry contains requests, measurements and results. Keep
+            # both the database and SQLite's transient WAL files owner-only.
+            for path in (self.database_path, self.database_path + "-wal", self.database_path + "-shm"):
+                if os.path.exists(path):
+                    os.chmod(path, 0o600)
         try:
             yield conn
             conn.commit()
@@ -59,6 +65,10 @@ class SQLiteExecutionRegistry:
             conn.rollback()
             raise
         finally:
+            if os.name == "posix":
+                for path in (self.database_path, self.database_path + "-wal", self.database_path + "-shm"):
+                    if os.path.exists(path):
+                        os.chmod(path, 0o600)
             conn.close()
 
     def _initialize(self) -> None:
