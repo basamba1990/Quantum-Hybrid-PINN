@@ -1,12 +1,11 @@
-"""Lightweight HTTP boundary for the QHP side of lame-trace-envelope.v1.
+"""HTTP boundary for the QHP side of lame-trace-envelope.v1.
 
 Run with::
 
     QHP_API_KEY='<secret-from-environment>' uvicorn lame_trace_http:app
 
-This module is intentionally independent from ``main.py``.  The in-memory
-idempotency store is bounded and is suitable only for a single-process
-prototype; production deployments must provide a shared durable store.
+Execution receipts and idempotency keys are stored in a local SQLite database.
+The endpoint is intentionally independent from ``main.py``.
 """
 from __future__ import annotations
 
@@ -15,14 +14,18 @@ import copy
 import hmac
 import json
 import os
-import threading
 import uuid
-from collections import OrderedDict
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from execution_registry import (
+    ExecutionRecordIntegrityError,
+    RequestAlreadyRegistered,
+    SQLiteExecutionRegistry,
+)
 from lame_trace_contract import (
     CONTRACT_VERSION,
     SyntheticPVTTemperatureRunner,
@@ -32,28 +35,6 @@ from lame_trace_contract import (
 )
 
 MAX_REQUEST_BYTES = 256 * 1024
-MAX_IDEMPOTENCY_ENTRIES = 1024
-
-
-class _IdempotencyStore:
-    def __init__(self, max_entries: int = MAX_IDEMPOTENCY_ENTRIES) -> None:
-        self._items: OrderedDict[str, tuple[str, dict[str, Any]]] = OrderedDict()
-        self._lock = threading.Lock()
-        self._max_entries = max_entries
-
-    def get(self, key: str) -> tuple[str, dict[str, Any]] | None:
-        with self._lock:
-            item = self._items.get(key)
-            if item is not None:
-                self._items.move_to_end(key)
-            return copy.deepcopy(item) if item else None
-
-    def put(self, key: str, fingerprint: str, response: dict[str, Any]) -> None:
-        with self._lock:
-            self._items[key] = (fingerprint, copy.deepcopy(response))
-            self._items.move_to_end(key)
-            while len(self._items) > self._max_entries:
-                self._items.popitem(last=False)
 
 
 def _error(status: int, code: str, message: str, **details: Any) -> JSONResponse:
@@ -94,14 +75,54 @@ def _execution_envelope(envelope: dict[str, Any], execution_id: str, runner: Any
     return completed
 
 
-def create_app(runner: Any | None = None) -> FastAPI:
+def _public_execution(record: dict[str, Any]) -> dict[str, Any]:
+    execution_id = record["execution_id"]
+    return {
+        "execution_id": execution_id,
+        "request_id": record["request_id"],
+        "trace_id": record["trace_id"],
+        "status": record["status"],
+        "model_id": record["model_id"],
+        "model_version": record["model_version"],
+        "consumed_input_sha256": record["consumed_input_sha256"],
+        "consumed_parameters": record["consumed_parameters"],
+        "result": record["result"],
+        "result_sha256": record["result_sha256"],
+        "created_at": record["created_at"],
+        "updated_at": record["updated_at"],
+        "completed_at": record["completed_at"],
+        "status_url": f"/v1/trace/executions/{execution_id}",
+    }
+
+
+def _existing_request_response(record: dict[str, Any], fingerprint: str) -> JSONResponse:
+    if not hmac.compare_digest(record["request_sha256"], fingerprint):
+        return _error(409, "IDEMPOTENCY_CONFLICT", "The idempotency key was already used with different content.")
+    state = _public_execution(record)
+    if record["status"] == "COMPLETED":
+        return JSONResponse(status_code=200, content=record["response"], headers={"X-Idempotent-Replay": "true"})
+    if record["status"] == "RUNNING":
+        return _error(409, "EXECUTION_IN_PROGRESS", "The matching execution is still running.", execution=state)
+    if record["status"] == "INTERRUPTED":
+        return _error(409, "EXECUTION_AMBIGUOUS", "The execution was interrupted; inspect its status before deciding whether to submit a new request.", execution=state)
+    return _error(409, "EXECUTION_FAILED", "The matching execution failed and was not automatically retried.", execution=state)
+
+
+def create_app(
+    runner: Any | None = None,
+    db_path: str | os.PathLike[str] | None = None,
+) -> FastAPI:
     execution_runner = runner or SyntheticPVTTemperatureRunner()
-    store = _IdempotencyStore()
+    configured_path = db_path or os.getenv("QHP_EXECUTION_DB_PATH")
+    if configured_path is None:
+        configured_path = Path(__file__).resolve().parent / "data" / "qhp-executions.sqlite3"
+    registry = SQLiteExecutionRegistry(configured_path)
     app = FastAPI(
         title="QHP LAME Trace HTTP API",
         version="1.0.0",
         description="Independent lightweight execution endpoint for lame-trace-envelope.v1.",
     )
+    app.state.execution_registry = registry
 
     @app.get("/health")
     async def health() -> dict[str, Any]:
@@ -129,19 +150,20 @@ def create_app(runner: Any | None = None) -> FastAPI:
         if not isinstance(envelope, dict):
             return _error(422, "INVALID_ENVELOPE", "The trace envelope must be a JSON object.")
 
-        idempotency_key = request.headers.get("x-idempotency-key") or envelope.get("trace_id")
-        if not isinstance(idempotency_key, str) or not idempotency_key.strip() or len(idempotency_key) > 128:
+        request_id = request.headers.get("x-idempotency-key") or envelope.get("trace_id")
+        if not isinstance(request_id, str) or not request_id.strip() or len(request_id) > 128:
             return _error(422, "INVALID_IDEMPOTENCY_KEY", "X-Idempotency-Key or a valid trace_id is required.")
         try:
             fingerprint = sha256_hex(envelope)
         except (TypeError, ValueError) as exc:
             return _error(422, "INVALID_ENVELOPE", str(exc))
-        previous = store.get(idempotency_key)
+
+        try:
+            previous = registry.get_by_request_id(request_id)
+        except ExecutionRecordIntegrityError:
+            return _error(500, "EXECUTION_RECORD_CORRUPT", "The stored execution failed integrity checks.")
         if previous is not None:
-            previous_fingerprint, previous_response = previous
-            if not hmac.compare_digest(previous_fingerprint, fingerprint):
-                return _error(409, "IDEMPOTENCY_CONFLICT", "The idempotency key was already used with different content.")
-            return JSONResponse(status_code=200, content=previous_response, headers={"X-Idempotent-Replay": "true"})
+            return _existing_request_response(previous, fingerprint)
 
         try:
             validate_v1_envelope(envelope)
@@ -149,15 +171,89 @@ def create_app(runner: Any | None = None) -> FastAPI:
             return _error(422, "INVALID_ENVELOPE", str(exc))
 
         execution_id = f"qhp-exec-{uuid.uuid4().hex}"
+        exact_input = envelope["transmission"]["exact_qhp_input"]
+        try:
+            registry.reserve(
+                execution_id=execution_id,
+                request_id=request_id,
+                request_sha256=fingerprint,
+                request_envelope=envelope,
+                trace_id=envelope["trace_id"],
+                model_id=execution_runner.runner_id,
+                model_version=getattr(execution_runner, "model_version", None),
+                consumed_input=exact_input,
+                consumed_input_sha256=sha256_hex(exact_input),
+            )
+        except RequestAlreadyRegistered:
+            # A simultaneous request may have won the unique-key reservation.
+            try:
+                previous = registry.get_by_request_id(request_id)
+            except ExecutionRecordIntegrityError:
+                return _error(500, "EXECUTION_RECORD_CORRUPT", "The stored execution failed integrity checks.")
+            if previous is not None:
+                return _existing_request_response(previous, fingerprint)
+            return _error(503, "EXECUTION_STATE_UNAVAILABLE", "The execution reservation could not be read back.")
+        except Exception:
+            return _error(503, "EXECUTION_STATE_UNAVAILABLE", "The execution could not be durably reserved.")
+
         try:
             response = await asyncio.to_thread(_execution_envelope, envelope, execution_id, execution_runner)
         except (KeyError, TypeError, ValueError) as exc:
+            registry.fail(execution_id)
             return _error(422, "EXECUTION_REJECTED", str(exc))
         except Exception:
+            registry.fail(execution_id)
             return _error(503, "EXECUTION_FAILED", "The QHP model execution failed.")
 
-        store.put(idempotency_key, fingerprint, response)
+        try:
+            registry.complete(execution_id, response)
+        except Exception:
+            # The model may have returned successfully, but without a committed
+            # result the caller must resolve this execution via the status route.
+            return _error(
+                503,
+                "EXECUTION_STATE_UNAVAILABLE",
+                "The model result could not be durably confirmed; inspect execution status before retrying.",
+                execution_id=execution_id,
+                status_url=f"/v1/trace/executions/{execution_id}",
+            )
         return JSONResponse(status_code=201, content=response)
+
+    @app.get("/v1/trace/executions/by-request")
+    async def execution_by_request(request: Request, request_id: str) -> JSONResponse:
+        if not _api_key_is_valid(request):
+            return _error(401, "UNAUTHENTICATED", "A valid QHP API key is required.")
+        try:
+            record = registry.get_by_request_id(request_id)
+        except ExecutionRecordIntegrityError:
+            return _error(500, "EXECUTION_RECORD_CORRUPT", "The stored execution failed integrity checks.")
+        if record is None:
+            return _error(404, "EXECUTION_NOT_FOUND", "No execution is registered for this request_id.")
+        return JSONResponse(status_code=200, content=_public_execution(record))
+
+    @app.get("/v1/trace/traces/{trace_id}/execution")
+    async def execution_by_trace(request: Request, trace_id: str) -> JSONResponse:
+        if not _api_key_is_valid(request):
+            return _error(401, "UNAUTHENTICATED", "A valid QHP API key is required.")
+        try:
+            record = registry.get_by_trace_id(trace_id)
+        except ExecutionRecordIntegrityError:
+            return _error(500, "EXECUTION_RECORD_CORRUPT", "The stored execution failed integrity checks.")
+        if record is None:
+            return _error(404, "EXECUTION_NOT_FOUND", "No execution is registered for this trace_id.")
+        return JSONResponse(status_code=200, content=_public_execution(record))
+
+    @app.get("/v1/trace/executions/{execution_id}")
+    async def execution_by_id(request: Request, execution_id: str) -> JSONResponse:
+        if not _api_key_is_valid(request):
+            return _error(401, "UNAUTHENTICATED", "A valid QHP API key is required.")
+        try:
+            record = registry.get_by_execution_id(execution_id)
+        except ExecutionRecordIntegrityError:
+            return _error(500, "EXECUTION_RECORD_CORRUPT", "The stored execution failed integrity checks.")
+        if record is None:
+            return _error(404, "EXECUTION_NOT_FOUND", "No execution exists with this execution_id.")
+        return JSONResponse(status_code=200, content=_public_execution(record))
 
     return app
 
