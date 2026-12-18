@@ -9,6 +9,15 @@ def base_request():
         layers=[4, 128, 128, 128, 128, 7],
         input_order=['t', 'x', 'y', 'z'],
         output_order=['rho', 'u', 'v', 'w', 'temperature', 'alpha_liquid', 'enthalpy'],
+        # Arbitrary positive schema fixtures only; not thermophysical data.
+        phase_thermo={
+            'saturation_temperature_k': 1.0,
+            'latent_heat_j_kg': 1.0,
+            'cp_liquid_j_kg_k': 1.0,
+            'cp_vapor_j_kg_k': 1.0,
+            'reference_temperature_k': 1.0,
+            'reference_enthalpy_j_kg': 0.0,
+        },
         normalization={'coordinates': 'map_to[-1,1]', 'time': 'map_to[-1,1]', 'outputs': 'standardize_training_only'},
         schedule={'warmup_epochs': 10, 'reduce_lr_on_plateau': {'factor': 0.5, 'patience': 5, 'min_learning_rate': 1e-6}, 'early_stopping': {'patience': 10, 'min_delta': 1e-6}},
         acceptance={'report_residuals_as': 'N/D', 'do_not_promote_to_validated': True, 'required_artifacts': ['config.json']},

@@ -32,6 +32,6 @@ def test_missing_evidence_is_explicitly_unavailable():
 
 def test_ci_has_blocking_backend_and_frontend_tests():
     ci = (ROOT.parent.parent / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    assert "Run Vitest Unit Tests (blocking)" in ci
-    assert "Run Backend Contract Tests (blocking)" in ci
+    assert "python -m pytest apps/api/tests -v" in ci
+    assert "pnpm --dir apps/web run test --run" in ci
     assert "|| echo" not in ci
