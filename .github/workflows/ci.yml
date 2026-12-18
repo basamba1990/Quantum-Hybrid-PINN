@@ -55,18 +55,18 @@ jobs:
             tools/persist_solver_g3.py \
             tools/validate_physics_contract_g3.py
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+          run_install: false
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.4.1
-          run_install: false
 
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
