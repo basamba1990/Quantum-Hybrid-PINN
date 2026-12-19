@@ -14,7 +14,7 @@ Les vecteurs exécutés en Python et TypeScript couvrent l'ordre des clés, les 
 
 Une empreinte SHA-256 permet de détecter une différence de contenu lorsque la valeur de référence est fiable. Elle ne signe pas l'identité de l'émetteur et ne prouve pas qu'un modèle scientifique particulier a réellement exécuté les octets déclarés. Le champ `consumed_input_sha256` est une affirmation du runner; IMT vérifie qu'elle correspond à l'entrée transmise. L'attestation cryptographique indépendante n'est pas implémentée.
 
-Le parcours local utilise le stockage événementiel en mémoire prévu pour les tests. Il n'est pas durable. Le calcul PVT réutilisé est l'équation de gaz simplifiée déjà présente dans `qhp/apps/api/pvt_physics_engine.py`; sa densité est un résultat logiciel illustratif, sans validation scientifique. Aucune acquisition physique, donnée LAME, connexion Supabase ou exécution PCCV n'a lieu.
+Le service HTTP QHP autonome conserve désormais demandes et résultats dans son registre SQLite local; voir `qhp/apps/api/LAME_TRACE_EXECUTIONS.md` pour sa configuration, les routes d'état et ses limites opérationnelles. Le calcul PVT réutilisé est l'équation de gaz simplifiée déjà présente dans `qhp/apps/api/pvt_physics_engine.py`; sa densité est un résultat logiciel illustratif, sans validation scientifique. Aucune acquisition physique, donnée LAME, connexion Supabase ou exécution PCCV n'a lieu.
 
 ## Démonstration
 

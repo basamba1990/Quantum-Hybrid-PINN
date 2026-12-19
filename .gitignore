@@ -1,6 +1,9 @@
 __pycache__/
 *.pyc
 node_modules/
+/apps/api/data/*.sqlite3
+/apps/api/data/*.sqlite3-shm
+/apps/api/data/*.sqlite3-wal
 
 # Evidence-grade pilot artifacts: keep raw/derived CFD data outside Git
 pilot_case/artifacts/
