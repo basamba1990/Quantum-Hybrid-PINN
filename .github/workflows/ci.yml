@@ -33,7 +33,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check --no-input -r apps/api/requirements.txt pytest meshio CoolProp Pillow
 
       - name: Install version-pinned IMT contract library
-        run: python -m pip install --disable-pip-version-check --no-input "industrial-measurement-traceability @ git+https://github.com/basamba1990/Industrial-Measurement-Traceability.git@256889e53e5c8dc01f1a351698a00b5c7cbca335"
+        run: python -m pip install --disable-pip-version-check --no-input "industrial-measurement-traceability @ git+https://github.com/basamba1990/Industrial-Measurement-Traceability.git@d0ac6c9699cc33df0c76e745df201cf737c0106c"
 
       - name: Run QHP root and research Python tests
         run: |
