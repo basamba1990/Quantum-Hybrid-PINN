@@ -7,6 +7,7 @@ on:
       - master
       - feat/b3-execution-recovery
       - feat/b4-storage-security
+      - feat/b5-architecture
   pull_request:
     branches:
       - main

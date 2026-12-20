@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qhp:schemas:scientific-validation:v1",
+  "title": "qhp-scientific-validation.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["software", "metrological", "scientific", "overall", "checks"],
+  "properties": {
+    "software": {"$ref": "#/$defs/status"},
+    "metrological": {"$ref": "#/$defs/status"},
+    "scientific": {"$ref": "#/$defs/status"},
+    "overall": {"$ref": "#/$defs/status"},
+    "checks": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  },
+  "$defs": {
+    "status": {"enum": ["PASS", "FAIL", "INCONCLUSIVE"]}
+  }
+}

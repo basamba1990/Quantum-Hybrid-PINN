@@ -1,0 +1,16 @@
+flowchart LR
+    Caller[Orchestrateur local] --> Temp[Contrat temperature.v1]
+    Caller --> Prov[Contrat provenance.v1]
+    Temp --> Engine[QHP Execution Engine]
+    Engine --> Result[Résultat d'exécution]
+    Result --> Builder[Evidence Package Builder]
+    Prov --> Builder
+    Temp --> Builder
+    Builder --> Validation[scientific-validation.v1\nsoftware / metrological / scientific]
+    Builder --> Hashes[SHA-256 canonique déterministe]
+    Hashes --> Package[qhp-scientific-evidence-package.v1]
+    Package --> B4[B4 registre SQLite + backup local]
+    IMT[IMT\ncontrat externe de traçabilité] -. référence contractuelle .-> Prov
+    Package -. futur adaptateur, hors B5 .-> IMT
+    Supabase[Supabase] -. interdit dans B5 .-> Package
+    Deploy[Déploiement] -. hors périmètre .-> B4

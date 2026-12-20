@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:qhp:schemas:temperature:v1",
+  "title": "qhp-temperature.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["quantity", "value", "unit", "normalized_kelvin"],
+  "properties": {
+    "quantity": {"const": "temperature"},
+    "value": {"type": "number", "exclusiveMinimum": 0},
+    "unit": {"enum": ["K", "degC"]},
+    "normalized_kelvin": {"type": "number", "exclusiveMinimum": 0}
+  }
+}
