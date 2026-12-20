@@ -25,3 +25,8 @@ python3 scripts/lame_trace_demo.py
 ```
 
 Le script écrit `phase-b-work/artifacts/lame-trace-receipt.synthetic.json` et affiche le statut, les identifiants, le résultat et l'empreinte du reçu.
+
+
+## Extension B5
+
+Les contrats B5 sont des contrats QHP distincts du contrat LAME v1 : `temperature.v1.schema.json`, `provenance.v1.schema.json` et `scientific-validation.v1.schema.json`. Le code de construction/validation se trouve dans `apps/api/scientific_evidence.py`; il ne crée aucune mesure et n'implémente pas le registre IMT.
